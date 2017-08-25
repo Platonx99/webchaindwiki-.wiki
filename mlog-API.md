@@ -214,24 +214,6 @@ output {
 | txpool | The txpool component tracks the addition and validation of transactions. |
 
 
-
-[discover]
-
-- [ping.handle.from](#ping-handle-from)
-- [ping.send.to](#ping-send-to)
-- [pong.handle.from](#pong-handle-from)
-- [pong.send.to](#pong-send-to)
-- [findnode.handle.from](#findnode-handle-from)
-- [findnode.send.to](#findnode-send-to)
-- [neighbors.handle.from](#neighbors-handle-from)
-- [neighbors.send.to](#neighbors-send-to)
-
-[state]
-
-- [state.create.object](#state-create-object)
-- [state.add_balance.object](#state-add_balance-object)
-- [state.sub_balance.object](#state-sub_balance-object)
-
 [blockchain]
 
 - [blockchain.write.block](#blockchain-write-block)
@@ -250,15 +232,548 @@ output {
 - [miner.commit.uncle](#miner-commit-uncle)
 - [miner.commit.tx](#miner-commit-tx)
 - [miner.mine.block](#miner-mine-block)
-- [miner.confirm_mid.block](#miner-confirm_mined-block)
+- [miner.confirm_mined.block](#miner-confirm_mined-block)
 
 [server]
 
 - [server.add.peer](#server-add-peer)
 - [server.remove.peer](#server-remove-peer)
 
+[discover]
+
+- [ping.handle.from](#ping-handle-from)
+- [ping.send.to](#ping-send-to)
+- [pong.handle.from](#pong-handle-from)
+- [pong.send.to](#pong-send-to)
+- [findnode.handle.from](#findnode-handle-from)
+- [findnode.send.to](#findnode-send-to)
+- [neighbors.handle.from](#neighbors-handle-from)
+- [neighbors.send.to](#neighbors-send-to)
+
+[state]
+
+- [state.create.object](#state-create-object)
+- [state.add_balance.object](#state-add_balance-object)
+- [state.sub_balance.object](#state-sub_balance-object)
+
 ----
 
+
+#### TXPOOL ADD TX
+Called once when a valid transaction is added to tx pool.
+$TO.NAME will be the account address hex or '[NEW_CONTRACT]' in case of a contract.
+
+__Key value__:
+```
+2017/08/25 08:35:19 [txpool] TXPOOL ADD TX tx.from=$STRING tx.to=$STRING tx.value=$BIGINT tx.hash=$STRING
+```
+
+__JSON__:
+```json
+{"event":"txpool.add.tx","ts":"2017-08-25T08:35:19.655174184-05:00","tx.from":"string","tx.hash":"string","tx.to":"string","tx.value":0}
+```
+
+__Plain__:
+```
+2017/08/25 08:35:19 [txpool] TXPOOL ADD TX $STRING $STRING $BIGINT $STRING
+```
+
+_4 detail values_:
+
+- `tx.from`: $STRING
+- `tx.to`: $STRING
+- `tx.value`: $BIGINT
+- `tx.hash`: $STRING
+
+
+----
+
+#### TXPOOL VALIDATE TX
+Called once when validating a single transaction.
+If transaction is invalid, TX.ERROR will be non-nil, otherwise it will be nil.
+
+__Key value__:
+```
+2017/08/25 08:35:19 [txpool] TXPOOL VALIDATE TX tx.hash=$STRING tx.error=$STRING_OR_NULL
+```
+
+__JSON__:
+```json
+{"event":"txpool.validate.tx","ts":"2017-08-25T08:35:19.655677844-05:00","tx.error":null,"tx.hash":"string"}
+```
+
+__Plain__:
+```
+2017/08/25 08:35:19 [txpool] TXPOOL VALIDATE TX $STRING $STRING_OR_NULL
+```
+
+_2 detail values_:
+
+- `tx.hash`: $STRING
+- `tx.error`: $STRING_OR_NULL
+
+
+----
+
+#### MINER START COINBASE
+Called once when the miner starts.
+
+__Key value__:
+```
+2017/08/25 08:35:19 [miner] MINER START COINBASE coinbase.address=$STRING miner.threads=$INT
+```
+
+__JSON__:
+```json
+{"coinbase.address":"string","event":"miner.start.coinbase","miner.threads":0,"ts":"2017-08-25T08:35:19.655731268-05:00"}
+```
+
+__Plain__:
+```
+2017/08/25 08:35:19 [miner] MINER START COINBASE $STRING $INT
+```
+
+_2 detail values_:
+
+- `coinbase.address`: $STRING
+- `miner.threads`: $INT
+
+
+----
+
+#### MINER STOP COINBASE
+Called once when the miner stops.
+
+__Key value__:
+```
+2017/08/25 08:35:19 [miner] MINER STOP COINBASE coinbase.address=$STRING miner.threads=$INT
+```
+
+__JSON__:
+```json
+{"coinbase.address":"string","event":"miner.stop.coinbase","miner.threads":0,"ts":"2017-08-25T08:35:19.655785237-05:00"}
+```
+
+__Plain__:
+```
+2017/08/25 08:35:19 [miner] MINER STOP COINBASE $STRING $INT
+```
+
+_2 detail values_:
+
+- `coinbase.address`: $STRING
+- `miner.threads`: $INT
+
+
+----
+
+#### MINER COMMIT_WORK BLOCK
+Called when the miner commits new work on a block.
+
+__Key value__:
+```
+2017/08/25 08:35:19 [miner] MINER COMMIT_WORK BLOCK block.number=$BIGINT commit_work.txs_count=$INT commit_work.uncles_count=$INT commit_work.time_elapsed=$DURATION
+```
+
+__JSON__:
+```json
+{"block.number":0,"commit_work.time_elapsed":63042000000,"commit_work.txs_count":0,"commit_work.uncles_count":0,"event":"miner.commit_work.block","ts":"2017-08-25T08:35:19.655828462-05:00"}
+```
+
+__Plain__:
+```
+2017/08/25 08:35:19 [miner] MINER COMMIT_WORK BLOCK $BIGINT $INT $INT $DURATION
+```
+
+_4 detail values_:
+
+- `block.number`: $BIGINT
+- `commit_work.txs_count`: $INT
+- `commit_work.uncles_count`: $INT
+- `commit_work.time_elapsed`: $DURATION
+
+
+----
+
+#### MINER COMMIT UNCLE
+Called when the miner commits an uncle.
+If $COMMIT_UNCLE is non-nil, uncle is not committed.
+
+__Key value__:
+```
+2017/08/25 08:35:19 [miner] MINER COMMIT UNCLE commit.block_number=$BIGINT uncle.hash=$STRING commit.error=$STRING_OR_NULL
+```
+
+__JSON__:
+```json
+{"commit.block_number":0,"commit.error":null,"event":"miner.commit.uncle","ts":"2017-08-25T08:35:19.655898962-05:00","uncle.hash":"string"}
+```
+
+__Plain__:
+```
+2017/08/25 08:35:19 [miner] MINER COMMIT UNCLE $BIGINT $STRING $STRING_OR_NULL
+```
+
+_3 detail values_:
+
+- `commit.block_number`: $BIGINT
+- `uncle.hash`: $STRING
+- `commit.error`: $STRING_OR_NULL
+
+
+----
+
+#### MINER COMMIT TX
+Called when the miner commits (or attempts to commit) a transaction.
+If $COMMIT.ERROR is non-nil, the transaction is not committed.
+
+__Key value__:
+```
+2017/08/25 08:35:19 [miner] MINER COMMIT TX commit.block_number=$BIGINT tx.hash=$STRING commit.error=$STRING
+```
+
+__JSON__:
+```json
+{"commit.block_number":0,"commit.error":"string","event":"miner.commit.tx","ts":"2017-08-25T08:35:19.655950652-05:00","tx.hash":"string"}
+```
+
+__Plain__:
+```
+2017/08/25 08:35:19 [miner] MINER COMMIT TX $BIGINT $STRING $STRING
+```
+
+_3 detail values_:
+
+- `commit.block_number`: $BIGINT
+- `tx.hash`: $STRING
+- `commit.error`: $STRING
+
+
+----
+
+#### MINER MINE BLOCK
+Called when the miner has mined a block.
+$BLOCK.STATUS will be either 'stale' or 'wait_confirm'. $BLOCK.WAIT_CONFIRM is an integer
+specifying _n_ blocks to wait for confirmation based on block depth, relevant only for when $BLOCK.STATUS is 'wait_confirm'.
+
+__Key value__:
+```
+2017/08/25 08:35:19 [miner] MINER MINE BLOCK block.number=$BIGINT block.hash=$STRING block.status=$STRING block.wait_confirm=$INT
+```
+
+__JSON__:
+```json
+{"block.hash":"string","block.number":0,"block.status":"string","block.wait_confirm":0,"event":"miner.mine.block","ts":"2017-08-25T08:35:19.656072287-05:00"}
+```
+
+__Plain__:
+```
+2017/08/25 08:35:19 [miner] MINER MINE BLOCK $BIGINT $STRING $STRING $INT
+```
+
+_4 detail values_:
+
+- `block.number`: $BIGINT
+- `block.hash`: $STRING
+- `block.status`: $STRING
+- `block.wait_confirm`: $INT
+
+
+----
+
+#### MINER CONFIRM_MINED BLOCK
+Called once to confirm the miner has mined a block _n_ blocks back,
+where _n_ refers to the $BLOCK.WAIT_CONFIRM value from MINER MINE BLOCK.
+This is only a logging confirmation message, and is not related to work done.
+
+__Key value__:
+```
+2017/08/25 08:35:19 [miner] MINER CONFIRM_MINED BLOCK block.number=$INT
+```
+
+__JSON__:
+```json
+{"block.number":0,"event":"miner.confirm_mined.block","ts":"2017-08-25T08:35:19.656132517-05:00"}
+```
+
+__Plain__:
+```
+2017/08/25 08:35:19 [miner] MINER CONFIRM_MINED BLOCK $INT
+```
+
+_1 detail values_:
+
+- `block.number`: $INT
+
+
+----
+
+#### SERVER ADD PEER
+Called once when a peer is added.
+
+__Key value__:
+```
+2017/08/25 08:35:19 [server] SERVER ADD PEER server.peer_count=$INT peer.id=$STRING peer.remote_addr=$STRING peer.remote_version=$STRING
+```
+
+__JSON__:
+```json
+{"event":"server.add.peer","peer.id":"string","peer.remote_addr":"string","peer.remote_version":"string","server.peer_count":0,"ts":"2017-08-25T08:35:19.656167319-05:00"}
+```
+
+__Plain__:
+```
+2017/08/25 08:35:19 [server] SERVER ADD PEER $INT $STRING $STRING $STRING
+```
+
+_4 detail values_:
+
+- `server.peer_count`: $INT
+- `peer.id`: $STRING
+- `peer.remote_addr`: $STRING
+- `peer.remote_version`: $STRING
+
+
+----
+
+#### SERVER REMOVE PEER
+Called once when a peer is removed.
+
+__Key value__:
+```
+2017/08/25 08:35:19 [server] SERVER REMOVE PEER server.peer_count=$INT peer.id=$STRING remove.reason=$QUOTEDSTRING
+```
+
+__JSON__:
+```json
+{"event":"server.remove.peer","peer.id":"string","remove.reason":"string with spaces","server.peer_count":0,"ts":"2017-08-25T08:35:19.656216171-05:00"}
+```
+
+__Plain__:
+```
+2017/08/25 08:35:19 [server] SERVER REMOVE PEER $INT $STRING $QUOTEDSTRING
+```
+
+_3 detail values_:
+
+- `server.peer_count`: $INT
+- `peer.id`: $STRING
+- `remove.reason`: $QUOTEDSTRING
+
+
+----
+
+#### PING HANDLE FROM
+Called once for each received PING request from peer FROM.
+
+__Key value__:
+```
+2017/08/25 08:35:19 [discover] PING HANDLE FROM from.udp_address=$STRING from.id=$STRING ping.bytes_transferred=$INT
+```
+
+__JSON__:
+```json
+{"event":"ping.handle.from","from.id":"string","from.udp_address":"string","ping.bytes_transferred":0,"ts":"2017-08-25T08:35:19.656268158-05:00"}
+```
+
+__Plain__:
+```
+2017/08/25 08:35:19 [discover] PING HANDLE FROM $STRING $STRING $INT
+```
+
+_3 detail values_:
+
+- `from.udp_address`: $STRING
+- `from.id`: $STRING
+- `ping.bytes_transferred`: $INT
+
+
+----
+
+#### PING SEND TO
+Called once for each outgoing PING request to peer TO.
+
+__Key value__:
+```
+2017/08/25 08:35:19 [discover] PING SEND TO to.udp_address=$STRING ping.bytes_transferred=$INT
+```
+
+__JSON__:
+```json
+{"event":"ping.send.to","ping.bytes_transferred":0,"to.udp_address":"string","ts":"2017-08-25T08:35:19.656317914-05:00"}
+```
+
+__Plain__:
+```
+2017/08/25 08:35:19 [discover] PING SEND TO $STRING $INT
+```
+
+_2 detail values_:
+
+- `to.udp_address`: $STRING
+- `ping.bytes_transferred`: $INT
+
+
+----
+
+#### PONG HANDLE FROM
+Called once for each received PONG request from peer FROM.
+
+__Key value__:
+```
+2017/08/25 08:35:19 [discover] PONG HANDLE FROM from.udp_address=$STRING from.id=$STRING pong.bytes_transferred=$INT
+```
+
+__JSON__:
+```json
+{"event":"pong.handle.from","from.id":"string","from.udp_address":"string","pong.bytes_transferred":0,"ts":"2017-08-25T08:35:19.656352738-05:00"}
+```
+
+__Plain__:
+```
+2017/08/25 08:35:19 [discover] PONG HANDLE FROM $STRING $STRING $INT
+```
+
+_3 detail values_:
+
+- `from.udp_address`: $STRING
+- `from.id`: $STRING
+- `pong.bytes_transferred`: $INT
+
+
+----
+
+#### PONG SEND TO
+Called once for each outgoing PONG request to peer TO.
+
+__Key value__:
+```
+2017/08/25 08:35:19 [discover] PONG SEND TO to.udp_address=$STRING pong.bytes_transferred=$INT
+```
+
+__JSON__:
+```json
+{"event":"pong.send.to","pong.bytes_transferred":0,"to.udp_address":"string","ts":"2017-08-25T08:35:19.656391851-05:00"}
+```
+
+__Plain__:
+```
+2017/08/25 08:35:19 [discover] PONG SEND TO $STRING $INT
+```
+
+_2 detail values_:
+
+- `to.udp_address`: $STRING
+- `pong.bytes_transferred`: $INT
+
+
+----
+
+#### FINDNODE HANDLE FROM
+Called once for each received FIND_NODE request from peer FROM.
+
+__Key value__:
+```
+2017/08/25 08:35:19 [discover] FINDNODE HANDLE FROM from.udp_address=$STRING from.id=$STRING findnode.bytes_transferred=$INT
+```
+
+__JSON__:
+```json
+{"event":"findnode.handle.from","findnode.bytes_transferred":0,"from.id":"string","from.udp_address":"string","ts":"2017-08-25T08:35:19.656433987-05:00"}
+```
+
+__Plain__:
+```
+2017/08/25 08:35:19 [discover] FINDNODE HANDLE FROM $STRING $STRING $INT
+```
+
+_3 detail values_:
+
+- `from.udp_address`: $STRING
+- `from.id`: $STRING
+- `findnode.bytes_transferred`: $INT
+
+
+----
+
+#### FINDNODE SEND TO
+Called once for each received FIND_NODE request from peer FROM.
+
+__Key value__:
+```
+2017/08/25 08:35:19 [discover] FINDNODE SEND TO to.udp_address=$STRING findnode.bytes_transferred=$INT
+```
+
+__JSON__:
+```json
+{"event":"findnode.send.to","findnode.bytes_transferred":0,"to.udp_address":"string","ts":"2017-08-25T08:35:19.656477634-05:00"}
+```
+
+__Plain__:
+```
+2017/08/25 08:35:19 [discover] FINDNODE SEND TO $STRING $INT
+```
+
+_2 detail values_:
+
+- `to.udp_address`: $STRING
+- `findnode.bytes_transferred`: $INT
+
+
+----
+
+#### NEIGHBORS HANDLE FROM
+Called once for each received NEIGHBORS request from peer FROM.
+
+__Key value__:
+```
+2017/08/25 08:35:19 [discover] NEIGHBORS HANDLE FROM from.udp_address=$STRING from.id=$STRING neighbors.bytes_transferred=$INT
+```
+
+__JSON__:
+```json
+{"event":"neighbors.handle.from","from.id":"string","from.udp_address":"string","neighbors.bytes_transferred":0,"ts":"2017-08-25T08:35:19.656518379-05:00"}
+```
+
+__Plain__:
+```
+2017/08/25 08:35:19 [discover] NEIGHBORS HANDLE FROM $STRING $STRING $INT
+```
+
+_3 detail values_:
+
+- `from.udp_address`: $STRING
+- `from.id`: $STRING
+- `neighbors.bytes_transferred`: $INT
+
+
+----
+
+#### NEIGHBORS SEND TO
+Called once for each outgoing NEIGHBORS request to peer TO.
+
+__Key value__:
+```
+2017/08/25 08:35:19 [discover] NEIGHBORS SEND TO to.udp_address=$STRING neighbors.bytes_transferred=$INT
+```
+
+__JSON__:
+```json
+{"event":"neighbors.send.to","neighbors.bytes_transferred":0,"to.udp_address":"string","ts":"2017-08-25T08:35:19.656569198-05:00"}
+```
+
+__Plain__:
+```
+2017/08/25 08:35:19 [discover] NEIGHBORS SEND TO $STRING $INT
+```
+
+_2 detail values_:
+
+- `to.udp_address`: $STRING
+- `neighbors.bytes_transferred`: $INT
+
+
+----
 
 #### STATE CREATE OBJECT
 Called once when a state object is created.
@@ -267,17 +782,17 @@ If there was an existing account with the same address, it is overwritten and it
 
 __Key value__:
 ```
-2017/08/24 13:49:03 [state] STATE CREATE OBJECT object.new=$STRING object.prev=$STRING
+2017/08/25 08:35:19 [state] STATE CREATE OBJECT object.new=$STRING object.prev=$STRING
 ```
 
 __JSON__:
 ```json
-{"event":"state.create.object","object.new":"string","object.prev":"string","ts":"2017-08-24T13:49:03.787138646-05:00"}
+{"event":"state.create.object","object.new":"string","object.prev":"string","ts":"2017-08-25T08:35:19.656610173-05:00"}
 ```
 
 __Plain__:
 ```
-2017/08/24 13:49:03 [state] STATE CREATE OBJECT $STRING $STRING
+2017/08/25 08:35:19 [state] STATE CREATE OBJECT $STRING $STRING
 ```
 
 _2 detail values_:
@@ -286,23 +801,24 @@ _2 detail values_:
 - `object.prev`: $STRING
 
 
+----
 
 #### STATE ADD_BALANCE OBJECT
 Called once when the balance of an account (state object) is added to.
 
 __Key value__:
 ```
-2017/08/24 13:49:03 [state] STATE ADD_BALANCE OBJECT object.address=$STRING object.nonce=$INT object.balance=$BIGINT add_balance.amount=$BIGINT
+2017/08/25 08:35:19 [state] STATE ADD_BALANCE OBJECT object.address=$STRING object.nonce=$INT object.balance=$BIGINT add_balance.amount=$BIGINT
 ```
 
 __JSON__:
 ```json
-{"add_balance.amount":0,"event":"state.add_balance.object","object.address":"string","object.balance":0,"object.nonce":0,"ts":"2017-08-24T13:49:03.787592656-05:00"}
+{"add_balance.amount":0,"event":"state.add_balance.object","object.address":"string","object.balance":0,"object.nonce":0,"ts":"2017-08-25T08:35:19.656643953-05:00"}
 ```
 
 __Plain__:
 ```
-2017/08/24 13:49:03 [state] STATE ADD_BALANCE OBJECT $STRING $INT $BIGINT $BIGINT
+2017/08/25 08:35:19 [state] STATE ADD_BALANCE OBJECT $STRING $INT $BIGINT $BIGINT
 ```
 
 _4 detail values_:
@@ -313,23 +829,24 @@ _4 detail values_:
 - `add_balance.amount`: $BIGINT
 
 
+----
 
 #### STATE SUB_BALANCE OBJECT
 Called once when the balance of an account (state object) is subtracted from.
 
 __Key value__:
 ```
-2017/08/24 13:49:03 [state] STATE SUB_BALANCE OBJECT object.address=$STRING object.nonce=$INT object.balance=$BIGINT sub_balance.amount=$BIGINT
+2017/08/25 08:35:19 [state] STATE SUB_BALANCE OBJECT object.address=$STRING object.nonce=$INT object.balance=$BIGINT sub_balance.amount=$BIGINT
 ```
 
 __JSON__:
 ```json
-{"event":"state.sub_balance.object","object.address":"string","object.balance":0,"object.nonce":0,"sub_balance.amount":0,"ts":"2017-08-24T13:49:03.787736283-05:00"}
+{"event":"state.sub_balance.object","object.address":"string","object.balance":0,"object.nonce":0,"sub_balance.amount":0,"ts":"2017-08-25T08:35:19.65669611-05:00"}
 ```
 
 __Plain__:
 ```
-2017/08/24 13:49:03 [state] STATE SUB_BALANCE OBJECT $STRING $INT $BIGINT $BIGINT
+2017/08/25 08:35:19 [state] STATE SUB_BALANCE OBJECT $STRING $INT $BIGINT $BIGINT
 ```
 
 _4 detail values_:
@@ -340,6 +857,7 @@ _4 detail values_:
 - `sub_balance.amount`: $BIGINT
 
 
+----
 
 #### BLOCKCHAIN WRITE BLOCK
 Called when a single block written to the chain database.
@@ -347,17 +865,17 @@ A STATUS of NONE means it was written _without_ any abnormal chain event, such a
 
 __Key value__:
 ```
-2017/08/24 13:49:03 [blockchain] BLOCKCHAIN WRITE BLOCK write.status=$STRING write.error=$STRING_OR_NULL block.number=$BIGINT block.hash=$STRING block.size=$INT64 block.transactions_count=$INT block.gas_used=$BIGINT block.coinbase=$STRING block.time=$BIGINT
+2017/08/25 08:35:19 [blockchain] BLOCKCHAIN WRITE BLOCK write.status=$STRING write.error=$STRING_OR_NULL block.number=$BIGINT block.hash=$STRING block.size=$INT64 block.transactions_count=$INT block.gas_used=$BIGINT block.coinbase=$STRING block.time=$BIGINT
 ```
 
 __JSON__:
 ```json
-{"block.coinbase":"string","block.gas_used":0,"block.hash":"string","block.number":0,"block.size":null,"block.time":0,"block.transactions_count":0,"event":"blockchain.write.block","ts":"2017-08-24T13:49:03.787808456-05:00","write.error":null,"write.status":"string"}
+{"block.coinbase":"string","block.gas_used":0,"block.hash":"string","block.number":0,"block.size":null,"block.time":0,"block.transactions_count":0,"event":"blockchain.write.block","ts":"2017-08-25T08:35:19.656782646-05:00","write.error":null,"write.status":"string"}
 ```
 
 __Plain__:
 ```
-2017/08/24 13:49:03 [blockchain] BLOCKCHAIN WRITE BLOCK $STRING $STRING_OR_NULL $BIGINT $STRING $INT64 $INT $BIGINT $STRING $BIGINT
+2017/08/25 08:35:19 [blockchain] BLOCKCHAIN WRITE BLOCK $STRING $STRING_OR_NULL $BIGINT $STRING $INT64 $INT $BIGINT $STRING $BIGINT
 ```
 
 _9 detail values_:
@@ -373,23 +891,24 @@ _9 detail values_:
 - `block.time`: $BIGINT
 
 
+----
 
 #### BLOCKCHAIN INSERT BLOCKS
 Called when a chain of blocks is inserted into the chain database.
 
 __Key value__:
 ```
-2017/08/24 13:49:03 [blockchain] BLOCKCHAIN INSERT BLOCKS blocks.count=$INT blocks.queued=$INT blocks.ignored=$INT blocks.transactions_count=$INT blocks.last_number=$BIGINT blocks.first_hash=$STRING blocks.last_hash=$STRING insert.time=$DURATION
+2017/08/25 08:35:19 [blockchain] BLOCKCHAIN INSERT BLOCKS blocks.count=$INT blocks.queued=$INT blocks.ignored=$INT blocks.transactions_count=$INT blocks.last_number=$BIGINT blocks.first_hash=$STRING blocks.last_hash=$STRING insert.time=$DURATION
 ```
 
 __JSON__:
 ```json
-{"blocks.count":0,"blocks.first_hash":"string","blocks.ignored":0,"blocks.last_hash":"string","blocks.last_number":0,"blocks.queued":0,"blocks.transactions_count":0,"event":"blockchain.insert.blocks","insert.time":63042000000,"ts":"2017-08-24T13:49:03.787961799-05:00"}
+{"blocks.count":0,"blocks.first_hash":"string","blocks.ignored":0,"blocks.last_hash":"string","blocks.last_number":0,"blocks.queued":0,"blocks.transactions_count":0,"event":"blockchain.insert.blocks","insert.time":63042000000,"ts":"2017-08-25T08:35:19.65687037-05:00"}
 ```
 
 __Plain__:
 ```
-2017/08/24 13:49:03 [blockchain] BLOCKCHAIN INSERT BLOCKS $INT $INT $INT $INT $BIGINT $STRING $STRING $DURATION
+2017/08/25 08:35:19 [blockchain] BLOCKCHAIN INSERT BLOCKS $INT $INT $INT $INT $BIGINT $STRING $STRING $DURATION
 ```
 
 _8 detail values_:
@@ -404,502 +923,6 @@ _8 detail values_:
 - `insert.time`: $DURATION
 
 
-
-#### TXPOOL ADD TX
-Called once when a valid transaction is added to tx pool.
-$TO.NAME will be the account address hex or '[NEW_CONTRACT]' in case of a contract.
-
-__Key value__:
-```
-2017/08/24 13:49:03 [txpool] TXPOOL ADD TX tx.from=$STRING tx.to=$STRING tx.value=$BIGINT tx.hash=$STRING
-```
-
-__JSON__:
-```json
-{"event":"txpool.add.tx","ts":"2017-08-24T13:49:03.788067157-05:00","tx.from":"string","tx.hash":"string","tx.to":"string","tx.value":0}
-```
-
-__Plain__:
-```
-2017/08/24 13:49:03 [txpool] TXPOOL ADD TX $STRING $STRING $BIGINT $STRING
-```
-
-_4 detail values_:
-
-- `tx.from`: $STRING
-- `tx.to`: $STRING
-- `tx.value`: $BIGINT
-- `tx.hash`: $STRING
-
-
-
-#### TXPOOL VALIDATE TX
-Called once when validating a single transaction.
-If transaction is invalid, TX.ERROR will be non-nil, otherwise it will be nil.
-
-__Key value__:
-```
-2017/08/24 13:49:03 [txpool] TXPOOL VALIDATE TX tx.hash=$STRING tx.error=$STRING_OR_NULL
-```
-
-__JSON__:
-```json
-{"event":"txpool.validate.tx","ts":"2017-08-24T13:49:03.788142391-05:00","tx.error":null,"tx.hash":"string"}
-```
-
-__Plain__:
-```
-2017/08/24 13:49:03 [txpool] TXPOOL VALIDATE TX $STRING $STRING_OR_NULL
-```
-
-_2 detail values_:
-
-- `tx.hash`: $STRING
-- `tx.error`: $STRING_OR_NULL
-
-
-
-#### MINER START COINBASE
-Called once when the miner starts.
-
-__Key value__:
-```
-2017/08/24 13:49:03 [miner] MINER START COINBASE coinbase.address=$STRING miner.threads=$INT
-```
-
-__JSON__:
-```json
-{"coinbase.address":"string","event":"miner.start.coinbase","miner.threads":0,"ts":"2017-08-24T13:49:03.788187545-05:00"}
-```
-
-__Plain__:
-```
-2017/08/24 13:49:03 [miner] MINER START COINBASE $STRING $INT
-```
-
-_2 detail values_:
-
-- `coinbase.address`: $STRING
-- `miner.threads`: $INT
-
-
-
-#### MINER STOP COINBASE
-Called once when the miner stops.
-
-__Key value__:
-```
-2017/08/24 13:49:03 [miner] MINER STOP COINBASE coinbase.address=$STRING miner.threads=$INT
-```
-
-__JSON__:
-```json
-{"coinbase.address":"string","event":"miner.stop.coinbase","miner.threads":0,"ts":"2017-08-24T13:49:03.788228452-05:00"}
-```
-
-__Plain__:
-```
-2017/08/24 13:49:03 [miner] MINER STOP COINBASE $STRING $INT
-```
-
-_2 detail values_:
-
-- `coinbase.address`: $STRING
-- `miner.threads`: $INT
-
-
-
-#### MINER COMMIT_WORK BLOCK
-Called when the miner commits new work on a block.
-
-__Key value__:
-```
-2017/08/24 13:49:03 [miner] MINER COMMIT_WORK BLOCK block.number=$BIGINT commit_work.txs_count=$INT commit_work.uncles_count=$INT commit_work.time_elapsed=$DURATION
-```
-
-__JSON__:
-```json
-{"block.number":0,"commit_work.time_elapsed":63042000000,"commit_work.txs_count":0,"commit_work.uncles_count":0,"event":"miner.commit_work.block","ts":"2017-08-24T13:49:03.788285866-05:00"}
-```
-
-__Plain__:
-```
-2017/08/24 13:49:03 [miner] MINER COMMIT_WORK BLOCK $BIGINT $INT $INT $DURATION
-```
-
-_4 detail values_:
-
-- `block.number`: $BIGINT
-- `commit_work.txs_count`: $INT
-- `commit_work.uncles_count`: $INT
-- `commit_work.time_elapsed`: $DURATION
-
-
-
-#### MINER COMMIT UNCLE
-Called when the miner commits an uncle.
-If $COMMIT_UNCLE is non-nil, uncle is not committed.
-
-__Key value__:
-```
-2017/08/24 13:49:03 [miner] MINER COMMIT UNCLE commit.block_number=$BIGINT uncle.hash=$STRING commit.error=$STRING_OR_NULL
-```
-
-__JSON__:
-```json
-{"commit.block_number":0,"commit.error":null,"event":"miner.commit.uncle","ts":"2017-08-24T13:49:03.788348731-05:00","uncle.hash":"string"}
-```
-
-__Plain__:
-```
-2017/08/24 13:49:03 [miner] MINER COMMIT UNCLE $BIGINT $STRING $STRING_OR_NULL
-```
-
-_3 detail values_:
-
-- `commit.block_number`: $BIGINT
-- `uncle.hash`: $STRING
-- `commit.error`: $STRING_OR_NULL
-
-
-
-#### MINER COMMIT TX
-Called when the miner commits (or attempts to commit) a transaction.
-If $COMMIT.ERROR is non-nil, the transaction is not committed.
-
-__Key value__:
-```
-2017/08/24 13:49:03 [miner] MINER COMMIT TX commit.block_number=$BIGINT tx.hash=$STRING commit.error=$STRING
-```
-
-__JSON__:
-```json
-{"commit.block_number":0,"commit.error":"string","event":"miner.commit.tx","ts":"2017-08-24T13:49:03.788387403-05:00","tx.hash":"string"}
-```
-
-__Plain__:
-```
-2017/08/24 13:49:03 [miner] MINER COMMIT TX $BIGINT $STRING $STRING
-```
-
-_3 detail values_:
-
-- `commit.block_number`: $BIGINT
-- `tx.hash`: $STRING
-- `commit.error`: $STRING
-
-
-
-#### MINER MINE BLOCK
-Called when the miner has mined a block.
-$BLOCK.STATUS will be either 'stale' or 'wait_confirm'. $BLOCK.WAIT_CONFIRM is an integer
-specifying _n_ blocks to wait for confirmation based on block depth, relevant only for when $BLOCK.STATUS is 'wait_confirm'.
-
-__Key value__:
-```
-2017/08/24 13:49:03 [miner] MINER MINE BLOCK block.number=$BIGINT block.hash=$STRING block.status=$STRING block.wait_confirm=$INT
-```
-
-__JSON__:
-```json
-{"block.hash":"string","block.number":0,"block.status":"string","block.wait_confirm":0,"event":"miner.mine.block","ts":"2017-08-24T13:49:03.788436062-05:00"}
-```
-
-__Plain__:
-```
-2017/08/24 13:49:03 [miner] MINER MINE BLOCK $BIGINT $STRING $STRING $INT
-```
-
-_4 detail values_:
-
-- `block.number`: $BIGINT
-- `block.hash`: $STRING
-- `block.status`: $STRING
-- `block.wait_confirm`: $INT
-
-
-
-#### MINER CONFIRM_MINED BLOCK
-Called once to confirm the miner has mined a block _n_ blocks back,
-where _n_ refers to the $BLOCK.WAIT_CONFIRM value from MINER MINE BLOCK.
-This is only a logging confirmation message, and is not related to work done.
-
-__Key value__:
-```
-2017/08/24 13:49:03 [miner] MINER CONFIRM_MINED BLOCK block.number=$INT
-```
-
-__JSON__:
-```json
-{"block.number":0,"event":"miner.confirm_mined.block","ts":"2017-08-24T13:49:03.788484285-05:00"}
-```
-
-__Plain__:
-```
-2017/08/24 13:49:03 [miner] MINER CONFIRM_MINED BLOCK $INT
-```
-
-_1 detail values_:
-
-- `block.number`: $INT
-
-
-
-#### SERVER ADD PEER
-Called once when a peer is added.
-
-__Key value__:
-```
-2017/08/24 13:49:03 [server] SERVER ADD PEER server.peer_count=$INT peer.id=$STRING peer.remote_addr=$STRING peer.remote_version=$STRING
-```
-
-__JSON__:
-```json
-{"event":"server.add.peer","peer.id":"string","peer.remote_addr":"string","peer.remote_version":"string","server.peer_count":0,"ts":"2017-08-24T13:49:03.788512046-05:00"}
-```
-
-__Plain__:
-```
-2017/08/24 13:49:03 [server] SERVER ADD PEER $INT $STRING $STRING $STRING
-```
-
-_4 detail values_:
-
-- `server.peer_count`: $INT
-- `peer.id`: $STRING
-- `peer.remote_addr`: $STRING
-- `peer.remote_version`: $STRING
-
-
-
-#### SERVER REMOVE PEER
-Called once when a peer is removed.
-
-__Key value__:
-```
-2017/08/24 13:49:03 [server] SERVER REMOVE PEER server.peer_count=$INT peer.id=$STRING remove.reason=$QUOTEDSTRING
-```
-
-__JSON__:
-```json
-{"event":"server.remove.peer","peer.id":"string","remove.reason":"string with spaces","server.peer_count":0,"ts":"2017-08-24T13:49:03.788561644-05:00"}
-```
-
-__Plain__:
-```
-2017/08/24 13:49:03 [server] SERVER REMOVE PEER $INT $STRING $QUOTEDSTRING
-```
-
-_3 detail values_:
-
-- `server.peer_count`: $INT
-- `peer.id`: $STRING
-- `remove.reason`: $QUOTEDSTRING
-
-
-
-#### PING HANDLE FROM
-Called once for each received PING request from peer FROM.
-
-__Key value__:
-```
-2017/08/24 13:49:03 [discover] PING HANDLE FROM from.udp_address=$STRING from.id=$STRING ping.bytes_transferred=$INT
-```
-
-__JSON__:
-```json
-{"event":"ping.handle.from","from.id":"string","from.udp_address":"string","ping.bytes_transferred":0,"ts":"2017-08-24T13:49:03.788618848-05:00"}
-```
-
-__Plain__:
-```
-2017/08/24 13:49:03 [discover] PING HANDLE FROM $STRING $STRING $INT
-```
-
-_3 detail values_:
-
-- `from.udp_address`: $STRING
-- `from.id`: $STRING
-- `ping.bytes_transferred`: $INT
-
-
-
-#### PING SEND TO
-Called once for each outgoing PING request to peer TO.
-
-__Key value__:
-```
-2017/08/24 13:49:03 [discover] PING SEND TO to.udp_address=$STRING ping.bytes_transferred=$INT
-```
-
-__JSON__:
-```json
-{"event":"ping.send.to","ping.bytes_transferred":0,"to.udp_address":"string","ts":"2017-08-24T13:49:03.788663795-05:00"}
-```
-
-__Plain__:
-```
-2017/08/24 13:49:03 [discover] PING SEND TO $STRING $INT
-```
-
-_2 detail values_:
-
-- `to.udp_address`: $STRING
-- `ping.bytes_transferred`: $INT
-
-
-
-#### PONG HANDLE FROM
-Called once for each received PONG request from peer FROM.
-
-__Key value__:
-```
-2017/08/24 13:49:03 [discover] PONG HANDLE FROM from.udp_address=$STRING from.id=$STRING pong.bytes_transferred=$INT
-```
-
-__JSON__:
-```json
-{"event":"pong.handle.from","from.id":"string","from.udp_address":"string","pong.bytes_transferred":0,"ts":"2017-08-24T13:49:03.788702648-05:00"}
-```
-
-__Plain__:
-```
-2017/08/24 13:49:03 [discover] PONG HANDLE FROM $STRING $STRING $INT
-```
-
-_3 detail values_:
-
-- `from.udp_address`: $STRING
-- `from.id`: $STRING
-- `pong.bytes_transferred`: $INT
-
-
-
-#### PONG SEND TO
-Called once for each outgoing PONG request to peer TO.
-
-__Key value__:
-```
-2017/08/24 13:49:03 [discover] PONG SEND TO to.udp_address=$STRING pong.bytes_transferred=$INT
-```
-
-__JSON__:
-```json
-{"event":"pong.send.to","pong.bytes_transferred":0,"to.udp_address":"string","ts":"2017-08-24T13:49:03.788744248-05:00"}
-```
-
-__Plain__:
-```
-2017/08/24 13:49:03 [discover] PONG SEND TO $STRING $INT
-```
-
-_2 detail values_:
-
-- `to.udp_address`: $STRING
-- `pong.bytes_transferred`: $INT
-
-
-
-#### FINDNODE HANDLE FROM
-Called once for each received FIND_NODE request from peer FROM.
-
-__Key value__:
-```
-2017/08/24 13:49:03 [discover] FINDNODE HANDLE FROM from.udp_address=$STRING from.id=$STRING findnode.bytes_transferred=$INT
-```
-
-__JSON__:
-```json
-{"event":"findnode.handle.from","findnode.bytes_transferred":0,"from.id":"string","from.udp_address":"string","ts":"2017-08-24T13:49:03.788776447-05:00"}
-```
-
-__Plain__:
-```
-2017/08/24 13:49:03 [discover] FINDNODE HANDLE FROM $STRING $STRING $INT
-```
-
-_3 detail values_:
-
-- `from.udp_address`: $STRING
-- `from.id`: $STRING
-- `findnode.bytes_transferred`: $INT
-
-
-
-#### FINDNODE SEND TO
-Called once for each received FIND_NODE request from peer FROM.
-
-__Key value__:
-```
-2017/08/24 13:49:03 [discover] FINDNODE SEND TO to.udp_address=$STRING findnode.bytes_transferred=$INT
-```
-
-__JSON__:
-```json
-{"event":"findnode.send.to","findnode.bytes_transferred":0,"to.udp_address":"string","ts":"2017-08-24T13:49:03.788825171-05:00"}
-```
-
-__Plain__:
-```
-2017/08/24 13:49:03 [discover] FINDNODE SEND TO $STRING $INT
-```
-
-_2 detail values_:
-
-- `to.udp_address`: $STRING
-- `findnode.bytes_transferred`: $INT
-
-
-
-#### NEIGHBORS HANDLE FROM
-Called once for each received NEIGHBORS request from peer FROM.
-
-__Key value__:
-```
-2017/08/24 13:49:03 [discover] NEIGHBORS HANDLE FROM from.udp_address=$STRING from.id=$STRING neighbors.bytes_transferred=$INT
-```
-
-__JSON__:
-```json
-{"event":"neighbors.handle.from","from.id":"string","from.udp_address":"string","neighbors.bytes_transferred":0,"ts":"2017-08-24T13:49:03.788871852-05:00"}
-```
-
-__Plain__:
-```
-2017/08/24 13:49:03 [discover] NEIGHBORS HANDLE FROM $STRING $STRING $INT
-```
-
-_3 detail values_:
-
-- `from.udp_address`: $STRING
-- `from.id`: $STRING
-- `neighbors.bytes_transferred`: $INT
-
-
-
-#### NEIGHBORS SEND TO
-Called once for each outgoing NEIGHBORS request to peer TO.
-
-__Key value__:
-```
-2017/08/24 13:49:03 [discover] NEIGHBORS SEND TO to.udp_address=$STRING neighbors.bytes_transferred=$INT
-```
-
-__JSON__:
-```json
-{"event":"neighbors.send.to","neighbors.bytes_transferred":0,"to.udp_address":"string","ts":"2017-08-24T13:49:03.788920929-05:00"}
-```
-
-__Plain__:
-```
-2017/08/24 13:49:03 [discover] NEIGHBORS SEND TO $STRING $INT
-```
-
-_2 detail values_:
-
-- `to.udp_address`: $STRING
-- `neighbors.bytes_transferred`: $INT
-
-
+----
 
 
