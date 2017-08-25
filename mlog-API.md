@@ -119,8 +119,6 @@ input {
         port => "5043"
     }
 }
-# The filter part of this file is commented out to indicate that it is
-# optional.
 filter {
     date {
         match => [ "logdate", "yyyy-MM-ddTHH:mm:ssZ"]
