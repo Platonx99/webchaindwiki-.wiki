@@ -2,7 +2,7 @@
 
 ```shell
 $ geth --help
-> 
+>
 NAME:
    gethc3.5 - the go-ethereum command line interface
 
@@ -30,7 +30,7 @@ COMMANDS:
    gpu-bench, gpubench				benchmark GPU
    version					print ethereum version numbers
    help, h					Shows a list of commands or help for one command
-   
+
 ETHEREUM OPTIONS:
   --data-dir, --datadir "/Users/ia/Library/EthereumClassic"	Data directory for the databases and keystore
   --chain value							Identifier of blockchain network to use (default='mainnet', test='morden').
@@ -46,12 +46,12 @@ ETHEREUM OPTIONS:
   --light-kdf, --lightkdf					Reduce key-derivation RAM & CPU usage at some expense of KDF strength
   --cache value							Megabytes of memory allocated to internal caching (min 16MB / database forced) (default: 128)
   --blockchain-version value, --blockchainversion value		Blockchain version (integer) (default: 3)
-  
+
 ACCOUNT OPTIONS:
   --unlock value			Comma separated list of accounts to unlock
   --password value			Password file to use for non-inteactive password input
   --index-accounts, --indexaccounts	Enable key-value db store for indexing large amounts of key files
-  
+
 API AND CONSOLE OPTIONS:
   --rpc							Enable the HTTP-RPC server
   --rpc-addr value, --rpcaddr value			HTTP-RPC server listening interface (default: "localhost")
@@ -69,7 +69,7 @@ API AND CONSOLE OPTIONS:
   --js-path loadScript, --jspath loadScript		JavaScript root path for loadScript and document root for `admin.httpGet` (default: ".")
   --exec value						Execute JavaScript statement (only in combination with console/attach)
   --preload value					Comma separated list of JavaScript files to preload into the console
-  
+
 NETWORKING OPTIONS:
   --bootnodes value				Comma separated enode URLs for P2P discovery bootstrap
   --port value					Network listening port (default: 30303)
@@ -79,7 +79,7 @@ NETWORKING OPTIONS:
   --no-discover, --nodiscover			Disables the peer discovery mechanism (manual peer addition)
   --nodekey value				P2P node key file
   --nodekey-hex value, --nodekeyhex value	P2P node key as hex (for testing)
-  
+
 MINER OPTIONS:
   --mine						Enable mining
   --miner-threads value, --minerthreads value		Number of CPU threads to use for mining (default: 2)
@@ -89,7 +89,7 @@ MINER OPTIONS:
   --target-gas-limit value, --targetgaslimit value	Target gas limit sets the artificial target gas floor for the blocks to mine (default: "4712388")
   --gas-price value, --gasprice value			Minimal gas price to accept for mining a transactions (default: "20000000000")
   --extra-data value, --extradata value			Freeform header field set by the miner
-  
+
 GAS PRICE ORACLE OPTIONS:
   --gpo-min value, --gpomin value		Minimum suggested gas price (default: "20000000000")
   --gpo-max value, --gpomax value		Maximum suggested gas price (default: "500000000000")
@@ -97,25 +97,25 @@ GAS PRICE ORACLE OPTIONS:
   --gpo-base-down value, --gpobasedown value	Suggested gas price base step down ratio (1/1000) (default: 10)
   --gpo-base-up value, --gpobaseup value	Suggested gas price base step up ratio (1/1000) (default: 100)
   --gpo-base-cf value, --gpobasecf value	Suggested gas price base correction factor (%) (default: 110)
-  
+
 LOGGING AND DEBUGGING OPTIONS:
   --verbosity value	Logging verbosity: 0=silent, 1=error, 2=warn, 3=info, 4=core, 5=debug, 6=detail (default: 3)
   --vmodule value	Per-module verbosity: comma-separated list of <pattern>=<level> (e.g. eth/*=6,p2p=5)
   --backtrace value	Request a stack trace at a specific logging statement (e.g. "block.go:271") (default: :0)
   --metrics value	Enables metrics reporting. When the value is a path, either relative or absolute, then a log is written to the respective file.
   --fake-pow, --fakepow	Disables proof-of-work verification
-  
+
 EXPERIMENTAL OPTIONS:
   --shh		Enable Whisper
   --natspec	Enable NatSpec confirmation notice
-  
+
 MISCELLANEOUS OPTIONS:
   --solc value							Solidity compiler command to be used (default: "solc")
   --doc-root, --docroot "/Users/ia"				Document Root for HTTPClient file scheme
   --log-dir, --logdir "/Users/ia/Library/EthereumClassic/logs"	Directory in which to write log files
   --oppose-dao-fork						Use classic blockchain (always set, flag is unused and exists for compatibility only)
   --help, -h							show help
-  
+
 ```
 
 Note that the default for datadir is platform-specific. See [backup & restore](./Backup-&-restore) for more information.
@@ -133,7 +133,7 @@ Import an EC privatekey into an ethereum account (prompts for password):
 
     geth account import /path/to/key.prv
 
-### Geth JavaScript Runtime Environment 
+### Geth JavaScript Runtime Environment
 
 See [Geth javascript console](./JavaScript-Console)
 
@@ -151,6 +151,16 @@ Import a blockchain from file:
 
     geth import blockchain.bin
 
+
+### Dump block state information
+
+Output a JSON-formatted array of states for all or specified accounts.
+Using the optional `unsorted` argument will require significantly less memory consumption.
+
+```bash
+$ geth dump [unsorted] [blockHash|blockNum],[blockHash|blockNum] [address],[address]
+```
+
 ### Upgrade chainblock database
 
 When the consensus algorithm is changed blocks in the blockchain must be reimported with the new algorithm. Geth will inform the user with instructions when and how to do this when it's necessary.
@@ -163,7 +173,7 @@ Start two mining nodes using different data directories listening on ports 30303
 
     geth --mine --miner-threads 4 --data-dir /usr/local/share/ethereum/30303 --port 30303
     geth --mine --miner-threads 4 --data-dir /usr/local/share/ethereum/30304 --port 30304
-    
+
 Start an rpc client on port 8000:
 
     geth --rpc --rpc-port 8000 --rpccorsdomain "*"
@@ -207,11 +217,11 @@ geth attach ws://host:8546    # connect over websocket
 
 ### --chain NAME
 
-This flag can also be used to activate the __Morden Testnet__ configuration via `--chain=morden` or `--chain=testnet`; both flag values will assume a default sub-datadir at _/morden_. This command plays nicely with `--data-dir`, too. 
+This flag can also be used to activate the __Morden Testnet__ configuration via `--chain=morden` or `--chain=testnet`; both flag values will assume a default sub-datadir at _/morden_. This command plays nicely with `--data-dir`, too.
 
 There are a couple of chain ids that are __blacklisted__, like "nodes", "chaindata", "dapp", and so forth, because they conflict with existing directory structure namespaces.
 
-Flagged values for `--chain=kittyCoin` must have a corresponding `<home>/EthereumClassic/kittyCoin/chain.json`. 
+Flagged values for `--chain=kittyCoin` must have a corresponding `<home>/EthereumClassic/kittyCoin/chain.json`.
 
 ```
 $ geth --chain morden [-flags] [command]
@@ -221,7 +231,7 @@ $ geth --chain kittyCoin [command]
 ```
 
 ### Private network
-`--chain` can be used in establishing and maintaining private blockchains and networks; configuration with an external JSON file allows fine-grained control over establishing a genesis block, implementing protocol upgrades (as fork features), and designating bootnodes. 
+`--chain` can be used in establishing and maintaining private blockchains and networks; configuration with an external JSON file allows fine-grained control over establishing a genesis block, implementing protocol upgrades (as fork features), and designating bootnodes.
 
 _Note:_ As of Geth 3.5, the chain configuration file for a private network must located at `<datadir>/custom/chain.json`.
 
@@ -231,15 +241,15 @@ Please find below the default Testnet configuration with comments (non-JSON-frie
 The __identity__ (_not_ `chain ID`, like 61, 62, or 1) of the chain; this _must_ match the parent subdirectory.
 ```
 {
-  "id": "kitty", 
+  "id": "kitty",
 ```
 
 Human readable. The only optional key/value in the file.
 ```
-  "name": "Kitty Net", 
+  "name": "Kitty Net",
 ```
 
-Establish a genesis block. `alloc` is optional; it establishes starting accounts and balances. Blank values here are also optional. 
+Establish a genesis block. `alloc` is optional; it establishes starting accounts and balances. Blank values here are also optional.
 ```
   "genesis": {
     "nonce": "0x00006d6f7264656e",
@@ -270,7 +280,7 @@ Establish a genesis block. `alloc` is optional; it establishes starting accounts
   },
 ```
 
-Designate variable specifications for fork-based protocol upgrades, ie EIP/ECIPs. 
+Designate variable specifications for fork-based protocol upgrades, ie EIP/ECIPs.
 ```
   "chainConfig": {
     "forks": [
@@ -365,7 +375,7 @@ Bootnodes for establishing a connection to a network. In `enode` format.
 
 
 #### dump-chain-config PATH
-Aids in establishing a base configuration file for a private network. 
+Aids in establishing a base configuration file for a private network.
 
 This command is only compatible with dumping _default_ configurations (currently Mainnet and Morden Testnet).
 
