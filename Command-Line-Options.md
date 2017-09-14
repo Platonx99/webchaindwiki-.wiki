@@ -155,10 +155,10 @@ Import a blockchain from file:
 ### Dump block state information
 
 Output a JSON-formatted array of states for all or specified accounts.
-Using the optional `unsorted` argument will require significantly less memory consumption.
+Using the optional `sorted` argument will require significantly more memory consumption and time.
 
 ```bash
-$ geth dump [unsorted] [blockHash|blockNum],[blockHash|blockNum] [address],[address]
+$ geth dump [sorted] [blockHash|blockNum],[blockHash|blockNum] [address],[address]
 ```
 
 ### Upgrade chainblock database
