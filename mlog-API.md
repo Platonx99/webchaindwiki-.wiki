@@ -1,9 +1,5 @@
 # mlog API
 
-* _Note_: this feature is forthcoming, and hasn't yet been included in a release.
-
-----
-
 ### Quick links
 
 - [Line reference](#lines-reference)
