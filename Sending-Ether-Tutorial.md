@@ -36,7 +36,7 @@ error: could not unlock sender account
 
 ### CLI interface
 
-The Javascript commands from above can be executed with entering the interactive Javascript console by using the `--exec` option:
+The Javascript commands from above can be executed _without_ entering the interactive Javascript console by using the `--exec` command line option:
 
 ```shell
 $ geth --exec='eth.sendTransaction({from:sender, to:receiver, value: amount})' [console|attach]
