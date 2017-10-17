@@ -1,11 +1,13 @@
 # Sending ether
 
-The basic way of sending a simple transaction of ether with the console is as follows:
+### Interative JS console
+
+The basic way of sending a simple transaction of ether with the Javascript console is as follows:
 ```js
 > eth.sendTransaction({from:sender, to:receiver, value: amount})
 ```
 
-Using the built-in JavaScript, you can easily set variables to hold these values. For example:
+Using the built-in JavaScript interpreter, you can easily set variables to hold these values. For example:
 
 ```js
 > var sender = eth.accounts[0];
@@ -28,4 +30,14 @@ The resulting transaction is `0xeeb66b211e7d9be55232ed70c2ebb1bcc5d5fd9ed01d876f
 If the password was incorrect you will instead receive an error:
 ```js
 error: could not unlock sender account
+```
+
+----
+
+### CLI interface
+
+The Javascript commands from above can be executed with entering the interactive Javascript console by using the `--exec` option:
+
+```shell
+$ geth --exec='eth.sendTransaction({from:sender, to:receiver, value: amount})' [console|attach]
 ```
