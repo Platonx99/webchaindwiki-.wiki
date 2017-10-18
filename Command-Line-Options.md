@@ -392,7 +392,20 @@ $ geth --bootnodes=enode://asdfasdf@12.123.12.12:12345 dump-external-config ./pu
 Where 42 is the _block number_ to rollback to. Uses `blockchain.SetHead()` method. __This is a destructive action!__ It will _purge block data_ antecedent to the provided block; syncing will begin with your new head block. Probably mostly useful for development and testing.
 
 
+### api MODULE METHOD JSONARGS
+Connect to a running geth instance over IPC and call any API method. Returns standard JSON-formatted response or error.
 
+For example, `eth_getBlockByNumber` could be called as:
+```shell
+# TTY1
+geth --chain example-net
+
+# TTY2
+## Use space-separated JSON-formatted raw values
+geth --chain example-net api eth getBlockByNumber '"latest"' true
+## ... or use a single JSON-formatted string
+geth --chain example-net api eth getBlockByNumber '"latest", true'
+```
 
 
 
