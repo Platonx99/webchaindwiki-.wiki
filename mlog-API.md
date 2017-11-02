@@ -9,6 +9,8 @@
 `mlog` stands for "machine logging." To read the spec for mlog implementation
 and documenation, please visit the [mlog spec](./mlog-Spec) page.
 
+WARNING: it's an experimental feature at this moment. log structure can be changed in near future 
+
 mlog has the following option flags:
 
 - `--mlog` (default:`kv`): specifies format in which mlog lines should be structured; possible format values are `kv` (key-value), `json`, and `plain` (same as key-value, but with just values), as well as `off` to disable mlog entirely
