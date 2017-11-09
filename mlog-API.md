@@ -13,11 +13,11 @@ WARNING: it's an experimental feature at this moment. log structure can be chang
 
 mlog has the following option flags:
 
-- `--mlog` (default:`kv`): specifies format in which mlog lines should be structured; possible format values are `kv` (key-value), `json`, and `plain` (same as key-value, but with just values), as well as `off` to disable mlog entirely
+- `--mlog` (default:`off`): enables mlog and specifies the format in which mlog lines should be structured; possible format values are `kv` (key-value), `json`, and `plain` (same as key-value, but with just values). Using any format value will enable mlog.
 - `--mlog-dir` (default: `<datadir>/<chain-identity>/mlogs`): directory to hold mlogs
-- `--mlog-components` (default: all available): comma-separated list of components which should be logged. For a list of available components, please see the [lines reference section](#lines-reference).
+- `--mlog-components` (default: all available): comma-separated list of components which should be logged. For a list of available components, please see the [line reference section](#lines-reference).
 
-Machine logging is enabled by default. To disable it, use `--mlog=off`.
+Machine logging is _disabled_ by default. To enable it, use `--mlog=[kv|json|plain]`.
 
 
 ### Directory and files
@@ -34,14 +34,19 @@ Machine log file names include context and time information. The latest
 mlog file will be symlinked as `<programname>.log`. For example:
 
 ```
-lrwxr-xr-x 1 ia staff   37 Aug  1 13:49 geth.log -> geth.mh.ia.mlog.20170801-134958.33641
--rw-r--r-- 1 ia staff    0 Aug  1 13:45 geth.mh.ia.mlog.20170801-134515.32147
--rw-r--r-- 1 ia staff 6.0K Aug  1 13:49 geth.mh.ia.mlog.20170801-134853.33260
--rw-r--r-- 1 ia staff 3.8K Aug  1 13:49 geth.mh.ia.mlog.20170801-134946.33525
--rw-r--r-- 1 ia staff    0 Aug  1 13:49 geth.mh.ia.mlog.20170801-134958.33641
+lrwxr-xr-x 1 ia staff   37 Nov  1 13:49 geth.log -> geth.mh.ia.mlog.20171101-134958.33641
+-rw-r--r-- 1 ia staff 3.5M Oct 25 17:47 geth.mh.ia.mlog.20171025-174603.23341
+-rw-r--r-- 1 ia staff 2.9M Oct 25 17:54 geth.mh.ia.mlog.20171025-175405.24810
+-rw-r--r-- 1 ia staff 4.2M Oct 25 17:59 geth.mh.ia.mlog.20171025-175625.25350
+-rw-r--r-- 1 ia staff 3.6M Oct 25 18:00 geth.mh.ia.mlog.20171025-175912.25899
+-rw-r--r-- 1 ia staff 3.1M Oct 25 18:01 geth.mh.ia.mlog.20171025-180101.26574
+-rw-r--r-- 1 ia staff 2.8M Oct 25 18:05 geth.mh.ia.mlog.20171025-180551.27435
+
 ```
 
-A new mlog file is generated each time a geth node is run.
+Log files are automatically rotated when they reach approximately 3 megabytes in size,
+and a new file is generated each time geth is started.
+
 
 ### Line structure
 
