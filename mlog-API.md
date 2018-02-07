@@ -9,14 +9,13 @@
 `mlog` stands for "machine logging." To read the spec for mlog implementation
 and documenation, please visit the [mlog spec](./mlog-Spec) page.
 
-WARNING: it's an experimental feature at this moment. log structure can be changed in near future 
+WARNING: it's an experimental feature at this moment. log structure can be changed in near future
 
 mlog has the following option flags:
 
 - `--mlog` (default:`off`): enables mlog and specifies the format in which mlog lines should be structured; possible format values are `kv` (key-value), `json`, and `plain` (same as key-value, but with just values). Using any format value will enable mlog.
 - `--mlog-dir` (default: `<datadir>/<chain-identity>/mlogs`): directory to hold mlogs
 - `--mlog-components` (default: all available): comma-separated list of components which should be logged. For a list of available components, please see the [line reference section](#lines-reference).
-
 Machine logging is _disabled_ by default. To enable it, use `--mlog=[kv|json|plain]`.
 
 
@@ -209,6 +208,7 @@ output {
 
 | Component | Description |
 | --- | --- |
+| client | The client component log client-session start and stop details. |
 | discover | The discover component handles low-level peer discovery requests. |
 | blockchain | The blockchain component tracks block and chain insertions into the chaindb during import and sync. |
 | server | The server component tracks peer-to-peer registrations. |
@@ -216,32 +216,6 @@ output {
 | state | The state component tracks address creation and balance changes. |
 | txpool | The txpool component tracks the addition and validation of transactions. |
 
-
-[miner]
-
-- [miner.start.coinbase](#miner-start-coinbase)
-- [miner.stop.coinbase](#miner-stop-coinbase)
-- [miner.commit_work.block](#miner-commit_work-block)
-- [miner.commit.uncle](#miner-commit-uncle)
-- [miner.commit.tx](#miner-commit-tx)
-- [miner.mine.block](#miner-mine-block)
-- [miner.confirm_mined.block](#miner-confirm_mined-block)
-
-[discover]
-
-- [ping.handle.from](#ping-handle-from)
-- [ping.send.to](#ping-send-to)
-- [pong.handle.from](#pong-handle-from)
-- [pong.send.to](#pong-send-to)
-- [findnode.handle.from](#findnode-handle-from)
-- [findnode.send.to](#findnode-send-to)
-- [neighbors.handle.from](#neighbors-handle-from)
-- [neighbors.send.to](#neighbors-send-to)
-
-[server]
-
-- [server.add.peer](#server-add-peer)
-- [server.remove.peer](#server-remove-peer)
 
 [state]
 
@@ -259,25 +233,327 @@ output {
 - [txpool.add.tx](#txpool-add-tx)
 - [txpool.validate.tx](#txpool-validate-tx)
 
+[miner]
+
+- [miner.start.coinbase](#miner-start-coinbase)
+- [miner.stop.coinbase](#miner-stop-coinbase)
+- [miner.commit_work.block](#miner-commit_work-block)
+- [miner.commit.uncle](#miner-commit-uncle)
+- [miner.commit.tx](#miner-commit-tx)
+- [miner.mine.block](#miner-mine-block)
+- [miner.confirm_mined.block](#miner-confirm_mined-block)
+
+[fetcher]
+
+- [fetcher.discard.announcement](#fetcher-discard-announcement)
+
+[discover]
+
+- [ping.handle.from](#ping-handle-from)
+- [ping.send.to](#ping-send-to)
+- [pong.handle.from](#pong-handle-from)
+- [pong.send.to](#pong-send-to)
+- [findnode.handle.from](#findnode-handle-from)
+- [findnode.send.to](#findnode-send-to)
+- [neighbors.handle.from](#neighbors-handle-from)
+- [neighbors.send.to](#neighbors-send-to)
+
+[downloader]
+
+- [downloader.register.peer](#downloader-register-peer)
+- [downloader.unregister.peer](#downloader-unregister-peer)
+- [downloader.tune.qos](#downloader-tune-qos)
+
+[client]
+
+- [client.start.session](#client-start-session)
+- [client.stop.session](#client-stop-session)
+
+[server]
+
+- [server.add.peer](#server-add-peer)
+- [server.remove.peer](#server-remove-peer)
+
 ----
 
+
+#### SERVER ADD PEER
+Called once when a peer is added.
+
+__Key value__:
+```
+2018/02/07 21:17:14 [server] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 SERVER ADD PEER server.peer_count=$INT peer.id=$STRING peer.remote_addr=$STRING peer.remote_version=$STRING
+```
+
+__JSON__:
+```json
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"server","event":"server.add.peer","peer.id":"string","peer.remote_addr":"string","peer.remote_version":"string","server.peer_count":0,"ts":"2018-02-07T21:17:14.241165533+09:00"}
+```
+
+__Plain__:
+```
+2018/02/07 21:17:14 [server] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 SERVER ADD PEER $INT $STRING $STRING $STRING
+```
+
+_4 detail values_:
+
+- `server.peer_count`: $INT
+- `peer.id`: $STRING
+- `peer.remote_addr`: $STRING
+- `peer.remote_version`: $STRING
+
+
+----
+
+#### SERVER REMOVE PEER
+Called once when a peer is removed.
+
+__Key value__:
+```
+2018/02/07 21:17:14 [server] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 SERVER REMOVE PEER server.peer_count=$INT peer.id=$STRING remove.reason=$QUOTEDSTRING
+```
+
+__JSON__:
+```json
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"server","event":"server.remove.peer","peer.id":"string","remove.reason":"string with spaces","server.peer_count":0,"ts":"2018-02-07T21:17:14.241421388+09:00"}
+```
+
+__Plain__:
+```
+2018/02/07 21:17:14 [server] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 SERVER REMOVE PEER $INT $STRING $QUOTEDSTRING
+```
+
+_3 detail values_:
+
+- `server.peer_count`: $INT
+- `peer.id`: $STRING
+- `remove.reason`: $QUOTEDSTRING
+
+
+----
+
+#### DOWNLOADER REGISTER PEER
+Called when the downloader registers a peer.
+
+__Key value__:
+```
+2018/02/07 21:17:14 [downloader] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 DOWNLOADER REGISTER PEER peer.id=$STRING peer.version=$INT register.error=$STRING_OR_NULL
+```
+
+__JSON__:
+```json
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"downloader","event":"downloader.register.peer","peer.id":"string","peer.version":0,"register.error":null,"ts":"2018-02-07T21:17:14.241470851+09:00"}
+```
+
+__Plain__:
+```
+2018/02/07 21:17:14 [downloader] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 DOWNLOADER REGISTER PEER $STRING $INT $STRING_OR_NULL
+```
+
+_3 detail values_:
+
+- `peer.id`: $STRING
+- `peer.version`: $INT
+- `register.error`: $STRING_OR_NULL
+
+
+----
+
+#### DOWNLOADER UNREGISTER PEER
+Called when the downloader unregisters a peer.
+
+__Key value__:
+```
+2018/02/07 21:17:14 [downloader] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 DOWNLOADER UNREGISTER PEER peer.id=$STRING unregister.error=$STRING_OR_NULL
+```
+
+__JSON__:
+```json
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"downloader","event":"downloader.unregister.peer","peer.id":"string","ts":"2018-02-07T21:17:14.241522382+09:00","unregister.error":null}
+```
+
+__Plain__:
+```
+2018/02/07 21:17:14 [downloader] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 DOWNLOADER UNREGISTER PEER $STRING $STRING_OR_NULL
+```
+
+_2 detail values_:
+
+- `peer.id`: $STRING
+- `unregister.error`: $STRING_OR_NULL
+
+
+----
+
+#### DOWNLOADER TUNE QOS
+Called at intervals to gather peer latency statistics. Estimates request round trip time.
+
+RTT reports the estimated Request Round Trip time, confidence is measures from 0-1 (1 is ultimately confidenct),
+and TTL reports the Timeout Allowance for a single downloader request to finish within.
+
+__Key value__:
+```
+2018/02/07 21:17:14 [downloader] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 DOWNLOADER TUNE QOS qos.rtt=$DURATION qos.confidence=$NUMBER qos.ttl=$DURATION
+```
+
+__JSON__:
+```json
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"downloader","event":"downloader.tune.qos","qos.confidence":null,"qos.rtt":63042000000,"qos.ttl":63042000000,"ts":"2018-02-07T21:17:14.241584119+09:00"}
+```
+
+__Plain__:
+```
+2018/02/07 21:17:14 [downloader] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 DOWNLOADER TUNE QOS $DURATION $NUMBER $DURATION
+```
+
+_3 detail values_:
+
+- `qos.rtt`: $DURATION
+- `qos.confidence`: $NUMBER
+- `qos.ttl`: $DURATION
+
+
+----
+
+#### CLIENT START SESSION
+Called when the geth client starts up.
+
+__Key value__:
+```
+2018/02/07 21:17:14 [client] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 CLIENT START SESSION client.server_id=$STRING client.server_name=$STRING client.server_enode=$STRING client.server_ip=$STRING client.server_maxpeers=$INT client.config_chainname=$QUOTEDSTRING client.config_chainid=$INT client.config_network=$INT
+```
+
+__JSON__:
+```json
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"client.config_chainid":0,"client.config_chainname":"string with spaces","client.config_network":0,"client.server_enode":"string","client.server_id":"string","client.server_ip":"string","client.server_maxpeers":0,"client.server_name":"string","component":"client","event":"client.start.session","ts":"2018-02-07T21:17:14.242021968+09:00"}
+```
+
+__Plain__:
+```
+2018/02/07 21:17:14 [client] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 CLIENT START SESSION $STRING $STRING $STRING $STRING $INT $QUOTEDSTRING $INT $INT
+```
+
+_8 detail values_:
+
+- `client.server_id`: $STRING
+- `client.server_name`: $STRING
+- `client.server_enode`: $STRING
+- `client.server_ip`: $STRING
+- `client.server_maxpeers`: $INT
+- `client.config_chainname`: $QUOTEDSTRING
+- `client.config_chainid`: $INT
+- `client.config_network`: $INT
+
+
+----
+
+#### CLIENT STOP SESSION
+Called when the geth client shuts down because of an interceptable signal, eg. SIGINT.
+
+__Key value__:
+```
+2018/02/07 21:17:14 [client] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 CLIENT STOP SESSION client.server_id=$STRING client.server_name=$STRING client.server_enode=$STRING client.server_ip=$STRING client.server_maxpeers=$INT client.config_chainname=$QUOTEDSTRING client.config_chainid=$INT client.config_network=$INT stop.signal=$STRING stop.error=$STRING_OR_NULL client.duration=$INT
+```
+
+__JSON__:
+```json
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"client.config_chainid":0,"client.config_chainname":"string with spaces","client.config_network":0,"client.duration":0,"client.server_enode":"string","client.server_id":"string","client.server_ip":"string","client.server_maxpeers":0,"client.server_name":"string","component":"client","event":"client.stop.session","stop.error":null,"stop.signal":"string","ts":"2018-02-07T21:17:14.24217435+09:00"}
+```
+
+__Plain__:
+```
+2018/02/07 21:17:14 [client] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 CLIENT STOP SESSION $STRING $STRING $STRING $STRING $INT $QUOTEDSTRING $INT $INT $STRING $STRING_OR_NULL $INT
+```
+
+_11 detail values_:
+
+- `client.server_id`: $STRING
+- `client.server_name`: $STRING
+- `client.server_enode`: $STRING
+- `client.server_ip`: $STRING
+- `client.server_maxpeers`: $INT
+- `client.config_chainname`: $QUOTEDSTRING
+- `client.config_chainid`: $INT
+- `client.config_network`: $INT
+- `stop.signal`: $STRING
+- `stop.error`: $STRING_OR_NULL
+- `client.duration`: $INT
+
+
+----
+
+#### TXPOOL ADD TX
+Called once when a valid transaction is added to tx pool.
+$TO.NAME will be the account address hex or '[NEW_CONTRACT]' in case of a contract.
+
+__Key value__:
+```
+2018/02/07 21:17:14 [txpool] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 TXPOOL ADD TX tx.from=$STRING tx.to=$STRING tx.value=$BIGINT tx.hash=$STRING
+```
+
+__JSON__:
+```json
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"txpool","event":"txpool.add.tx","ts":"2018-02-07T21:17:14.242309275+09:00","tx.from":"string","tx.hash":"string","tx.to":"string","tx.value":0}
+```
+
+__Plain__:
+```
+2018/02/07 21:17:14 [txpool] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 TXPOOL ADD TX $STRING $STRING $BIGINT $STRING
+```
+
+_4 detail values_:
+
+- `tx.from`: $STRING
+- `tx.to`: $STRING
+- `tx.value`: $BIGINT
+- `tx.hash`: $STRING
+
+
+----
+
+#### TXPOOL VALIDATE TX
+Called once when validating a single transaction.
+If transaction is invalid, TX.ERROR will be non-nil, otherwise it will be nil.
+
+__Key value__:
+```
+2018/02/07 21:17:14 [txpool] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 TXPOOL VALIDATE TX tx.hash=$STRING tx.error=$STRING_OR_NULL
+```
+
+__JSON__:
+```json
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"txpool","event":"txpool.validate.tx","ts":"2018-02-07T21:17:14.242379888+09:00","tx.error":null,"tx.hash":"string"}
+```
+
+__Plain__:
+```
+2018/02/07 21:17:14 [txpool] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 TXPOOL VALIDATE TX $STRING $STRING_OR_NULL
+```
+
+_2 detail values_:
+
+- `tx.hash`: $STRING
+- `tx.error`: $STRING_OR_NULL
+
+
+----
 
 #### MINER START COINBASE
 Called once when the miner starts.
 
 __Key value__:
 ```
-2017/10/18 09:01:06 [miner] MINER START COINBASE coinbase.address=$STRING miner.threads=$INT
+2018/02/07 21:17:14 [miner] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 MINER START COINBASE coinbase.address=$STRING miner.threads=$INT
 ```
 
 __JSON__:
 ```json
-{"coinbase.address":"string","event":"miner.start.coinbase","miner.threads":0,"ts":"2017-10-18T09:01:06.545389969-07:00"}
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"coinbase.address":"string","component":"miner","event":"miner.start.coinbase","miner.threads":0,"ts":"2018-02-07T21:17:14.242420843+09:00"}
 ```
 
 __Plain__:
 ```
-2017/10/18 09:01:06 [miner] MINER START COINBASE $STRING $INT
+2018/02/07 21:17:14 [miner] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 MINER START COINBASE $STRING $INT
 ```
 
 _2 detail values_:
@@ -293,17 +569,17 @@ Called once when the miner stops.
 
 __Key value__:
 ```
-2017/10/18 09:01:06 [miner] MINER STOP COINBASE coinbase.address=$STRING miner.threads=$INT
+2018/02/07 21:17:14 [miner] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 MINER STOP COINBASE coinbase.address=$STRING miner.threads=$INT
 ```
 
 __JSON__:
 ```json
-{"coinbase.address":"string","event":"miner.stop.coinbase","miner.threads":0,"ts":"2017-10-18T09:01:06.545636406-07:00"}
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"coinbase.address":"string","component":"miner","event":"miner.stop.coinbase","miner.threads":0,"ts":"2018-02-07T21:17:14.242461223+09:00"}
 ```
 
 __Plain__:
 ```
-2017/10/18 09:01:06 [miner] MINER STOP COINBASE $STRING $INT
+2018/02/07 21:17:14 [miner] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 MINER STOP COINBASE $STRING $INT
 ```
 
 _2 detail values_:
@@ -319,17 +595,17 @@ Called when the miner commits new work on a block.
 
 __Key value__:
 ```
-2017/10/18 09:01:06 [miner] MINER COMMIT_WORK BLOCK block.number=$BIGINT commit_work.txs_count=$INT commit_work.uncles_count=$INT commit_work.time_elapsed=$DURATION
+2018/02/07 21:17:14 [miner] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 MINER COMMIT_WORK BLOCK block.number=$BIGINT commit_work.txs_count=$INT commit_work.uncles_count=$INT commit_work.time_elapsed=$DURATION
 ```
 
 __JSON__:
 ```json
-{"block.number":0,"commit_work.time_elapsed":63042000000,"commit_work.txs_count":0,"commit_work.uncles_count":0,"event":"miner.commit_work.block","ts":"2017-10-18T09:01:06.545674347-07:00"}
+{"block.number":0,"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"commit_work.time_elapsed":63042000000,"commit_work.txs_count":0,"commit_work.uncles_count":0,"component":"miner","event":"miner.commit_work.block","ts":"2018-02-07T21:17:14.242512506+09:00"}
 ```
 
 __Plain__:
 ```
-2017/10/18 09:01:06 [miner] MINER COMMIT_WORK BLOCK $BIGINT $INT $INT $DURATION
+2018/02/07 21:17:14 [miner] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 MINER COMMIT_WORK BLOCK $BIGINT $INT $INT $DURATION
 ```
 
 _4 detail values_:
@@ -348,17 +624,17 @@ If $COMMIT_UNCLE is non-nil, uncle is not committed.
 
 __Key value__:
 ```
-2017/10/18 09:01:06 [miner] MINER COMMIT UNCLE uncle.block_number=$BIGINT uncle.hash=$STRING commit.error=$STRING_OR_NULL
+2018/02/07 21:17:14 [miner] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 MINER COMMIT UNCLE uncle.block_number=$BIGINT uncle.hash=$STRING commit.error=$STRING_OR_NULL
 ```
 
 __JSON__:
 ```json
-{"commit.error":null,"event":"miner.commit.uncle","ts":"2017-10-18T09:01:06.545751303-07:00","uncle.block_number":0,"uncle.hash":"string"}
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"commit.error":null,"component":"miner","event":"miner.commit.uncle","ts":"2018-02-07T21:17:14.242566404+09:00","uncle.block_number":0,"uncle.hash":"string"}
 ```
 
 __Plain__:
 ```
-2017/10/18 09:01:06 [miner] MINER COMMIT UNCLE $BIGINT $STRING $STRING_OR_NULL
+2018/02/07 21:17:14 [miner] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 MINER COMMIT UNCLE $BIGINT $STRING $STRING_OR_NULL
 ```
 
 _3 detail values_:
@@ -376,17 +652,17 @@ If $COMMIT.ERROR is non-nil, the transaction is not committed.
 
 __Key value__:
 ```
-2017/10/18 09:01:06 [miner] MINER COMMIT TX commit.block_number=$BIGINT tx.hash=$STRING commit.error=$STRING
+2018/02/07 21:17:14 [miner] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 MINER COMMIT TX commit.block_number=$BIGINT tx.hash=$STRING commit.error=$STRING
 ```
 
 __JSON__:
 ```json
-{"commit.block_number":0,"commit.error":"string","event":"miner.commit.tx","ts":"2017-10-18T09:01:06.545793431-07:00","tx.hash":"string"}
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"commit.block_number":0,"commit.error":"string","component":"miner","event":"miner.commit.tx","ts":"2018-02-07T21:17:14.242631348+09:00","tx.hash":"string"}
 ```
 
 __Plain__:
 ```
-2017/10/18 09:01:06 [miner] MINER COMMIT TX $BIGINT $STRING $STRING
+2018/02/07 21:17:14 [miner] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 MINER COMMIT TX $BIGINT $STRING $STRING
 ```
 
 _3 detail values_:
@@ -405,17 +681,17 @@ specifying _n_ blocks to wait for confirmation based on block depth, relevant on
 
 __Key value__:
 ```
-2017/10/18 09:01:06 [miner] MINER MINE BLOCK block.number=$BIGINT block.hash=$STRING block.status=$STRING block.wait_confirm=$INT
+2018/02/07 21:17:14 [miner] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 MINER MINE BLOCK block.number=$BIGINT block.hash=$STRING block.status=$STRING block.wait_confirm=$INT
 ```
 
 __JSON__:
 ```json
-{"block.hash":"string","block.number":0,"block.status":"string","block.wait_confirm":0,"event":"miner.mine.block","ts":"2017-10-18T09:01:06.545839509-07:00"}
+{"block.hash":"string","block.number":0,"block.status":"string","block.wait_confirm":0,"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"miner","event":"miner.mine.block","ts":"2018-02-07T21:17:14.24269249+09:00"}
 ```
 
 __Plain__:
 ```
-2017/10/18 09:01:06 [miner] MINER MINE BLOCK $BIGINT $STRING $STRING $INT
+2018/02/07 21:17:14 [miner] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 MINER MINE BLOCK $BIGINT $STRING $STRING $INT
 ```
 
 _4 detail values_:
@@ -435,17 +711,17 @@ This is only a logging confirmation message, and is not related to work done.
 
 __Key value__:
 ```
-2017/10/18 09:01:06 [miner] MINER CONFIRM_MINED BLOCK block.number=$INT
+2018/02/07 21:17:14 [miner] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 MINER CONFIRM_MINED BLOCK block.number=$INT
 ```
 
 __JSON__:
 ```json
-{"block.number":0,"event":"miner.confirm_mined.block","ts":"2017-10-18T09:01:06.545896705-07:00"}
+{"block.number":0,"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"miner","event":"miner.confirm_mined.block","ts":"2018-02-07T21:17:14.242749411+09:00"}
 ```
 
 __Plain__:
 ```
-2017/10/18 09:01:06 [miner] MINER CONFIRM_MINED BLOCK $INT
+2018/02/07 21:17:14 [miner] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 MINER CONFIRM_MINED BLOCK $INT
 ```
 
 _1 detail values_:
@@ -455,22 +731,50 @@ _1 detail values_:
 
 ----
 
+#### FETCHER DISCARD ANNOUNCEMENT
+Called when a block announcement is discarded.
+
+__Key value__:
+```
+2018/02/07 21:17:14 [fetcher] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 FETCHER DISCARD ANNOUNCEMENT announcement.origin=$STRING announcement.number=$INT announcement.hash=$STRING announcement.distance=$INT
+```
+
+__JSON__:
+```json
+{"announcement.distance":0,"announcement.hash":"string","announcement.number":0,"announcement.origin":"string","client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"fetcher","event":"fetcher.discard.announcement","ts":"2018-02-07T21:17:14.242785366+09:00"}
+```
+
+__Plain__:
+```
+2018/02/07 21:17:14 [fetcher] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 FETCHER DISCARD ANNOUNCEMENT $STRING $INT $STRING $INT
+```
+
+_4 detail values_:
+
+- `announcement.origin`: $STRING
+- `announcement.number`: $INT
+- `announcement.hash`: $STRING
+- `announcement.distance`: $INT
+
+
+----
+
 #### PING HANDLE FROM
 Called once for each received PING request from peer FROM.
 
 __Key value__:
 ```
-2017/10/18 09:01:06 [discover] PING HANDLE FROM from.udp_address=$STRING from.id=$STRING ping.bytes_transferred=$INT
+2018/02/07 21:17:14 [discover] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 PING HANDLE FROM from.udp_address=$STRING from.id=$STRING ping.bytes_transferred=$INT
 ```
 
 __JSON__:
 ```json
-{"event":"ping.handle.from","from.id":"string","from.udp_address":"string","ping.bytes_transferred":0,"ts":"2017-10-18T09:01:06.54592753-07:00"}
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"discover","event":"ping.handle.from","from.id":"string","from.udp_address":"string","ping.bytes_transferred":0,"ts":"2018-02-07T21:17:14.242846116+09:00"}
 ```
 
 __Plain__:
 ```
-2017/10/18 09:01:06 [discover] PING HANDLE FROM $STRING $STRING $INT
+2018/02/07 21:17:14 [discover] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 PING HANDLE FROM $STRING $STRING $INT
 ```
 
 _3 detail values_:
@@ -487,17 +791,17 @@ Called once for each outgoing PING request to peer TO.
 
 __Key value__:
 ```
-2017/10/18 09:01:06 [discover] PING SEND TO to.udp_address=$STRING ping.bytes_transferred=$INT
+2018/02/07 21:17:14 [discover] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 PING SEND TO to.udp_address=$STRING ping.bytes_transferred=$INT
 ```
 
 __JSON__:
 ```json
-{"event":"ping.send.to","ping.bytes_transferred":0,"to.udp_address":"string","ts":"2017-10-18T09:01:06.545968713-07:00"}
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"discover","event":"ping.send.to","ping.bytes_transferred":0,"to.udp_address":"string","ts":"2018-02-07T21:17:14.243303242+09:00"}
 ```
 
 __Plain__:
 ```
-2017/10/18 09:01:06 [discover] PING SEND TO $STRING $INT
+2018/02/07 21:17:14 [discover] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 PING SEND TO $STRING $INT
 ```
 
 _2 detail values_:
@@ -513,17 +817,17 @@ Called once for each received PONG request from peer FROM.
 
 __Key value__:
 ```
-2017/10/18 09:01:06 [discover] PONG HANDLE FROM from.udp_address=$STRING from.id=$STRING pong.bytes_transferred=$INT
+2018/02/07 21:17:14 [discover] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 PONG HANDLE FROM from.udp_address=$STRING from.id=$STRING pong.bytes_transferred=$INT
 ```
 
 __JSON__:
 ```json
-{"event":"pong.handle.from","from.id":"string","from.udp_address":"string","pong.bytes_transferred":0,"ts":"2017-10-18T09:01:06.54601095-07:00"}
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"discover","event":"pong.handle.from","from.id":"string","from.udp_address":"string","pong.bytes_transferred":0,"ts":"2018-02-07T21:17:14.243402623+09:00"}
 ```
 
 __Plain__:
 ```
-2017/10/18 09:01:06 [discover] PONG HANDLE FROM $STRING $STRING $INT
+2018/02/07 21:17:14 [discover] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 PONG HANDLE FROM $STRING $STRING $INT
 ```
 
 _3 detail values_:
@@ -540,17 +844,17 @@ Called once for each outgoing PONG request to peer TO.
 
 __Key value__:
 ```
-2017/10/18 09:01:06 [discover] PONG SEND TO to.udp_address=$STRING pong.bytes_transferred=$INT
+2018/02/07 21:17:14 [discover] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 PONG SEND TO to.udp_address=$STRING pong.bytes_transferred=$INT
 ```
 
 __JSON__:
 ```json
-{"event":"pong.send.to","pong.bytes_transferred":0,"to.udp_address":"string","ts":"2017-10-18T09:01:06.546055471-07:00"}
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"discover","event":"pong.send.to","pong.bytes_transferred":0,"to.udp_address":"string","ts":"2018-02-07T21:17:14.243531193+09:00"}
 ```
 
 __Plain__:
 ```
-2017/10/18 09:01:06 [discover] PONG SEND TO $STRING $INT
+2018/02/07 21:17:14 [discover] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 PONG SEND TO $STRING $INT
 ```
 
 _2 detail values_:
@@ -566,17 +870,17 @@ Called once for each received FIND_NODE request from peer FROM.
 
 __Key value__:
 ```
-2017/10/18 09:01:06 [discover] FINDNODE HANDLE FROM from.udp_address=$STRING from.id=$STRING findnode.bytes_transferred=$INT
+2018/02/07 21:17:14 [discover] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 FINDNODE HANDLE FROM from.udp_address=$STRING from.id=$STRING findnode.bytes_transferred=$INT
 ```
 
 __JSON__:
 ```json
-{"event":"findnode.handle.from","findnode.bytes_transferred":0,"from.id":"string","from.udp_address":"string","ts":"2017-10-18T09:01:06.546097414-07:00"}
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"discover","event":"findnode.handle.from","findnode.bytes_transferred":0,"from.id":"string","from.udp_address":"string","ts":"2018-02-07T21:17:14.243623443+09:00"}
 ```
 
 __Plain__:
 ```
-2017/10/18 09:01:06 [discover] FINDNODE HANDLE FROM $STRING $STRING $INT
+2018/02/07 21:17:14 [discover] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 FINDNODE HANDLE FROM $STRING $STRING $INT
 ```
 
 _3 detail values_:
@@ -593,17 +897,17 @@ Called once for each received FIND_NODE request from peer FROM.
 
 __Key value__:
 ```
-2017/10/18 09:01:06 [discover] FINDNODE SEND TO to.udp_address=$STRING findnode.bytes_transferred=$INT
+2018/02/07 21:17:14 [discover] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 FINDNODE SEND TO to.udp_address=$STRING findnode.bytes_transferred=$INT
 ```
 
 __JSON__:
 ```json
-{"event":"findnode.send.to","findnode.bytes_transferred":0,"to.udp_address":"string","ts":"2017-10-18T09:01:06.546143673-07:00"}
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"discover","event":"findnode.send.to","findnode.bytes_transferred":0,"to.udp_address":"string","ts":"2018-02-07T21:17:14.243732706+09:00"}
 ```
 
 __Plain__:
 ```
-2017/10/18 09:01:06 [discover] FINDNODE SEND TO $STRING $INT
+2018/02/07 21:17:14 [discover] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 FINDNODE SEND TO $STRING $INT
 ```
 
 _2 detail values_:
@@ -619,17 +923,17 @@ Called once for each received NEIGHBORS request from peer FROM.
 
 __Key value__:
 ```
-2017/10/18 09:01:06 [discover] NEIGHBORS HANDLE FROM from.udp_address=$STRING from.id=$STRING neighbors.bytes_transferred=$INT
+2018/02/07 21:17:14 [discover] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 NEIGHBORS HANDLE FROM from.udp_address=$STRING from.id=$STRING neighbors.bytes_transferred=$INT
 ```
 
 __JSON__:
 ```json
-{"event":"neighbors.handle.from","from.id":"string","from.udp_address":"string","neighbors.bytes_transferred":0,"ts":"2017-10-18T09:01:06.546191636-07:00"}
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"discover","event":"neighbors.handle.from","from.id":"string","from.udp_address":"string","neighbors.bytes_transferred":0,"ts":"2018-02-07T21:17:14.243832316+09:00"}
 ```
 
 __Plain__:
 ```
-2017/10/18 09:01:06 [discover] NEIGHBORS HANDLE FROM $STRING $STRING $INT
+2018/02/07 21:17:14 [discover] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 NEIGHBORS HANDLE FROM $STRING $STRING $INT
 ```
 
 _3 detail values_:
@@ -646,78 +950,23 @@ Called once for each outgoing NEIGHBORS request to peer TO.
 
 __Key value__:
 ```
-2017/10/18 09:01:06 [discover] NEIGHBORS SEND TO to.udp_address=$STRING neighbors.bytes_transferred=$INT
+2018/02/07 21:17:14 [discover] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 NEIGHBORS SEND TO to.udp_address=$STRING neighbors.bytes_transferred=$INT
 ```
 
 __JSON__:
 ```json
-{"event":"neighbors.send.to","neighbors.bytes_transferred":0,"to.udp_address":"string","ts":"2017-10-18T09:01:06.546231676-07:00"}
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"discover","event":"neighbors.send.to","neighbors.bytes_transferred":0,"to.udp_address":"string","ts":"2018-02-07T21:17:14.243945864+09:00"}
 ```
 
 __Plain__:
 ```
-2017/10/18 09:01:06 [discover] NEIGHBORS SEND TO $STRING $INT
+2018/02/07 21:17:14 [discover] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 NEIGHBORS SEND TO $STRING $INT
 ```
 
 _2 detail values_:
 
 - `to.udp_address`: $STRING
 - `neighbors.bytes_transferred`: $INT
-
-
-----
-
-#### SERVER ADD PEER
-Called once when a peer is added.
-
-__Key value__:
-```
-2017/10/18 09:01:06 [server] SERVER ADD PEER server.peer_count=$INT peer.id=$STRING peer.remote_addr=$STRING peer.remote_version=$STRING
-```
-
-__JSON__:
-```json
-{"event":"server.add.peer","peer.id":"string","peer.remote_addr":"string","peer.remote_version":"string","server.peer_count":0,"ts":"2017-10-18T09:01:06.54627334-07:00"}
-```
-
-__Plain__:
-```
-2017/10/18 09:01:06 [server] SERVER ADD PEER $INT $STRING $STRING $STRING
-```
-
-_4 detail values_:
-
-- `server.peer_count`: $INT
-- `peer.id`: $STRING
-- `peer.remote_addr`: $STRING
-- `peer.remote_version`: $STRING
-
-
-----
-
-#### SERVER REMOVE PEER
-Called once when a peer is removed.
-
-__Key value__:
-```
-2017/10/18 09:01:06 [server] SERVER REMOVE PEER server.peer_count=$INT peer.id=$STRING remove.reason=$QUOTEDSTRING
-```
-
-__JSON__:
-```json
-{"event":"server.remove.peer","peer.id":"string","remove.reason":"string with spaces","server.peer_count":0,"ts":"2017-10-18T09:01:06.546324427-07:00"}
-```
-
-__Plain__:
-```
-2017/10/18 09:01:06 [server] SERVER REMOVE PEER $INT $STRING $QUOTEDSTRING
-```
-
-_3 detail values_:
-
-- `server.peer_count`: $INT
-- `peer.id`: $STRING
-- `remove.reason`: $QUOTEDSTRING
 
 
 ----
@@ -729,17 +978,17 @@ If there was an existing account with the same address, it is overwritten and it
 
 __Key value__:
 ```
-2017/10/18 09:01:06 [state] STATE CREATE OBJECT object.new=$STRING object.prev=$STRING
+2018/02/07 21:17:14 [state] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 STATE CREATE OBJECT object.new=$STRING object.prev=$STRING
 ```
 
 __JSON__:
 ```json
-{"event":"state.create.object","object.new":"string","object.prev":"string","ts":"2017-10-18T09:01:06.546380786-07:00"}
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"state","event":"state.create.object","object.new":"string","object.prev":"string","ts":"2018-02-07T21:17:14.244045553+09:00"}
 ```
 
 __Plain__:
 ```
-2017/10/18 09:01:06 [state] STATE CREATE OBJECT $STRING $STRING
+2018/02/07 21:17:14 [state] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 STATE CREATE OBJECT $STRING $STRING
 ```
 
 _2 detail values_:
@@ -755,17 +1004,17 @@ Called once when the balance of an account (state object) is added to.
 
 __Key value__:
 ```
-2017/10/18 09:01:06 [state] STATE ADD_BALANCE OBJECT object.address=$STRING object.nonce=$INT object.balance=$BIGINT add_balance.amount=$BIGINT
+2018/02/07 21:17:14 [state] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 STATE ADD_BALANCE OBJECT object.address=$STRING object.nonce=$INT object.balance=$BIGINT add_balance.amount=$BIGINT
 ```
 
 __JSON__:
 ```json
-{"add_balance.amount":0,"event":"state.add_balance.object","object.address":"string","object.balance":0,"object.nonce":0,"ts":"2017-10-18T09:01:06.546420725-07:00"}
+{"add_balance.amount":0,"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"state","event":"state.add_balance.object","object.address":"string","object.balance":0,"object.nonce":0,"ts":"2018-02-07T21:17:14.244138376+09:00"}
 ```
 
 __Plain__:
 ```
-2017/10/18 09:01:06 [state] STATE ADD_BALANCE OBJECT $STRING $INT $BIGINT $BIGINT
+2018/02/07 21:17:14 [state] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 STATE ADD_BALANCE OBJECT $STRING $INT $BIGINT $BIGINT
 ```
 
 _4 detail values_:
@@ -783,17 +1032,17 @@ Called once when the balance of an account (state object) is subtracted from.
 
 __Key value__:
 ```
-2017/10/18 09:01:06 [state] STATE SUB_BALANCE OBJECT object.address=$STRING object.nonce=$INT object.balance=$BIGINT sub_balance.amount=$BIGINT
+2018/02/07 21:17:14 [state] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 STATE SUB_BALANCE OBJECT object.address=$STRING object.nonce=$INT object.balance=$BIGINT sub_balance.amount=$BIGINT
 ```
 
 __JSON__:
 ```json
-{"event":"state.sub_balance.object","object.address":"string","object.balance":0,"object.nonce":0,"sub_balance.amount":0,"ts":"2017-10-18T09:01:06.546473134-07:00"}
+{"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"state","event":"state.sub_balance.object","object.address":"string","object.balance":0,"object.nonce":0,"sub_balance.amount":0,"ts":"2018-02-07T21:17:14.244362517+09:00"}
 ```
 
 __Plain__:
 ```
-2017/10/18 09:01:06 [state] STATE SUB_BALANCE OBJECT $STRING $INT $BIGINT $BIGINT
+2018/02/07 21:17:14 [state] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 STATE SUB_BALANCE OBJECT $STRING $INT $BIGINT $BIGINT
 ```
 
 _4 detail values_:
@@ -812,20 +1061,20 @@ A STATUS of NONE means it was written _without_ any abnormal chain event, such a
 
 __Key value__:
 ```
-2017/10/18 09:01:06 [blockchain] BLOCKCHAIN WRITE BLOCK write.status=$STRING write.error=$STRING_OR_NULL block.number=$BIGINT block.hash=$STRING block.size=$INT64 block.transactions_count=$INT block.gas_used=$BIGINT block.coinbase=$STRING block.time=$BIGINT
+2018/02/07 21:17:14 [blockchain] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 BLOCKCHAIN WRITE BLOCK write.status=$STRING write.error=$STRING_OR_NULL block.number=$BIGINT block.hash=$STRING block.size=$INT64 block.transactions_count=$INT block.gas_used=$BIGINT block.coinbase=$STRING block.time=$BIGINT block.difficulty=$BIGINT block.uncles=$INT block.received_at=$BIGINT block.diff_parent_time=$BIGINT
 ```
 
 __JSON__:
 ```json
-{"block.coinbase":"string","block.gas_used":0,"block.hash":"string","block.number":0,"block.size":null,"block.time":0,"block.transactions_count":0,"event":"blockchain.write.block","ts":"2017-10-18T09:01:06.546529124-07:00","write.error":null,"write.status":"string"}
+{"block.coinbase":"string","block.diff_parent_time":0,"block.difficulty":0,"block.gas_used":0,"block.hash":"string","block.number":0,"block.received_at":0,"block.size":null,"block.time":0,"block.transactions_count":0,"block.uncles":0,"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"blockchain","event":"blockchain.write.block","ts":"2018-02-07T21:17:14.244500562+09:00","write.error":null,"write.status":"string"}
 ```
 
 __Plain__:
 ```
-2017/10/18 09:01:06 [blockchain] BLOCKCHAIN WRITE BLOCK $STRING $STRING_OR_NULL $BIGINT $STRING $INT64 $INT $BIGINT $STRING $BIGINT
+2018/02/07 21:17:14 [blockchain] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 BLOCKCHAIN WRITE BLOCK $STRING $STRING_OR_NULL $BIGINT $STRING $INT64 $INT $BIGINT $STRING $BIGINT $BIGINT $INT $BIGINT $BIGINT
 ```
 
-_9 detail values_:
+_13 detail values_:
 
 - `write.status`: $STRING
 - `write.error`: $STRING_OR_NULL
@@ -836,6 +1085,10 @@ _9 detail values_:
 - `block.gas_used`: $BIGINT
 - `block.coinbase`: $STRING
 - `block.time`: $BIGINT
+- `block.difficulty`: $BIGINT
+- `block.uncles`: $INT
+- `block.received_at`: $BIGINT
+- `block.diff_parent_time`: $BIGINT
 
 
 ----
@@ -845,17 +1098,17 @@ Called when a chain of blocks is inserted into the chain database.
 
 __Key value__:
 ```
-2017/10/18 09:01:06 [blockchain] BLOCKCHAIN INSERT BLOCKS blocks.count=$INT blocks.queued=$INT blocks.ignored=$INT blocks.transactions_count=$INT blocks.last_number=$BIGINT blocks.first_hash=$STRING blocks.last_hash=$STRING insert.time=$DURATION
+2018/02/07 21:17:14 [blockchain] client=source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 BLOCKCHAIN INSERT BLOCKS blocks.count=$INT blocks.queued=$INT blocks.ignored=$INT blocks.transactions_count=$INT blocks.last_number=$BIGINT blocks.first_hash=$STRING blocks.last_hash=$STRING insert.time=$DURATION
 ```
 
 __JSON__:
 ```json
-{"blocks.count":0,"blocks.first_hash":"string","blocks.ignored":0,"blocks.last_hash":"string","blocks.last_number":0,"blocks.queued":0,"blocks.transactions_count":0,"event":"blockchain.insert.blocks","insert.time":63042000000,"ts":"2017-10-18T09:01:06.54662512-07:00"}
+{"blocks.count":0,"blocks.first_hash":"string","blocks.ignored":0,"blocks.last_hash":"string","blocks.last_number":0,"blocks.queued":0,"blocks.transactions_count":0,"client":{"v":"source-v4.2.2-25-g353496c","host":"mh","user":"ia","mid":"a2c2f59f","goos":"darwin","goarch":"amd64","pid":3958},"component":"blockchain","event":"blockchain.insert.blocks","insert.time":63042000000,"ts":"2018-02-07T21:17:14.244807172+09:00"}
 ```
 
 __Plain__:
 ```
-2017/10/18 09:01:06 [blockchain] BLOCKCHAIN INSERT BLOCKS $INT $INT $INT $INT $BIGINT $STRING $STRING $DURATION
+2018/02/07 21:17:14 [blockchain] source-v4.2.2-25-g353496c_darwin_amd64_mh_ia_a2c2f59f_3958 BLOCKCHAIN INSERT BLOCKS $INT $INT $INT $INT $BIGINT $STRING $STRING $DURATION
 ```
 
 _8 detail values_:
@@ -868,62 +1121,6 @@ _8 detail values_:
 - `blocks.first_hash`: $STRING
 - `blocks.last_hash`: $STRING
 - `insert.time`: $DURATION
-
-
-----
-
-#### TXPOOL ADD TX
-Called once when a valid transaction is added to tx pool.
-$TO.NAME will be the account address hex or '[NEW_CONTRACT]' in case of a contract.
-
-__Key value__:
-```
-2017/10/18 09:01:06 [txpool] TXPOOL ADD TX tx.from=$STRING tx.to=$STRING tx.value=$BIGINT tx.hash=$STRING
-```
-
-__JSON__:
-```json
-{"event":"txpool.add.tx","ts":"2017-10-18T09:01:06.546697169-07:00","tx.from":"string","tx.hash":"string","tx.to":"string","tx.value":0}
-```
-
-__Plain__:
-```
-2017/10/18 09:01:06 [txpool] TXPOOL ADD TX $STRING $STRING $BIGINT $STRING
-```
-
-_4 detail values_:
-
-- `tx.from`: $STRING
-- `tx.to`: $STRING
-- `tx.value`: $BIGINT
-- `tx.hash`: $STRING
-
-
-----
-
-#### TXPOOL VALIDATE TX
-Called once when validating a single transaction.
-If transaction is invalid, TX.ERROR will be non-nil, otherwise it will be nil.
-
-__Key value__:
-```
-2017/10/18 09:01:06 [txpool] TXPOOL VALIDATE TX tx.hash=$STRING tx.error=$STRING_OR_NULL
-```
-
-__JSON__:
-```json
-{"event":"txpool.validate.tx","ts":"2017-10-18T09:01:06.546747336-07:00","tx.error":null,"tx.hash":"string"}
-```
-
-__Plain__:
-```
-2017/10/18 09:01:06 [txpool] TXPOOL VALIDATE TX $STRING $STRING_OR_NULL
-```
-
-_2 detail values_:
-
-- `tx.hash`: $STRING
-- `tx.error`: $STRING_OR_NULL
 
 
 ----
