@@ -212,7 +212,6 @@ output {
 
 | Component | Description |
 | --- | --- |
-| client | The client component log client-session start and stop details. |
 | discover | The discover component handles low-level peer discovery requests. |
 | blockchain | The blockchain component tracks block and chain insertions into the chaindb during import and sync. |
 | headerchain | The headerchain component tracks header chain insertions into the chaindb during import and sync. Compared to `blockchain` component, it is useful when analyzing `--fast` sync progress. |
