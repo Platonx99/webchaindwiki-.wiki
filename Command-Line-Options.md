@@ -407,6 +407,27 @@ geth --chain example-net api eth getBlockByNumber '"latest"' true
 geth --chain example-net api eth getBlockByNumber '"latest", true'
 ```
 
+#### geth atxi-build
+
+Builds address-transactions indexes for existing chaindata. The command is idempotent.
+
+Running a complete chain index from block 0 -> 5220000 on a 2009 Macbook Pro with 1GB cache took 3h30m, averaging ~300 blocks/second and ~1800 txs/second, and the `/indexes` database is 2.0GB.
+
+```shell
+$ geth atxi-build
+```
+
+##### Parameters
+1. `--start=QUANTITY` - custom floor at which to begin indexing. If unset, the build command will use it's persistent placeholder if the command has been run before.
+2. `--stop=QUANTITY` - custom ceiling at which to finish indexing. If unset, default value is blockchain head.
+3. `--step=QUANTITY` - custom increment for batching writes to db and setting persistent progress placeholder. Default value is 10000.
+
+----
+
+#### geth --atxi
+
+Flag required to enable address-transaction indexing during sync and import, and to enable associated API for a geth instance.
+
 
 
 
