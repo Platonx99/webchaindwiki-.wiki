@@ -879,7 +879,7 @@ By adding a prefix to the message makes the calculated signature recognisable as
 ##### Parameters
 
 1. `DATA`, 20 Bytes - address
-2. `DATA`, Data to sign
+2. `DATA`, N bytes - Data to sign
 
 ##### Returns
 
@@ -889,7 +889,7 @@ By adding a prefix to the message makes the calculated signature recognisable as
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"eth_sign","params":["0xd1ade25ccd3d550a7eb532ac759cac7be09c2719", "Schoolbus"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_sign","params":["0xd1ade25ccd3d550a7eb532ac759cac7be09c2719", "0xdeadbeef"],"id":1}'
 
 // Result
 {
