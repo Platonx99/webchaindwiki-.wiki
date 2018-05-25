@@ -24,7 +24,7 @@ Go.*
 ## Token contract 
 
 To avoid falling into the fallacy of useless academic examples, we're going to take the
-official [Token contract](https://ethereum.org/token) as the base for introducing the Go
+official Token contract as the base for introducing the Go
 native bindings. If you're unfamiliar with the contract, skimming the linked page should
 probably be enough, the details aren't relevant for now. *In short the contract implements
 a custom token that can be deployed on top of Webchain.* To make sure this tutorial doesn't
@@ -40,13 +40,13 @@ RPC calls and back is extremely time consuming and also extremely brittle: imple
 bugs can only be detected during runtime and it's almost impossible to evolve a contract
 as even a tiny change in Solidity can be painful to port over to Go.
 
-To avoid all this mess, the go-ethereum implementation introduces a source code generator
+To avoid all this mess, the webchaind implementation introduces a source code generator
 that can convert Webchain ABI definitions into easy to use, type-safe Go packages. Assuming
-you have a valid Go development environment set up, `godep` installed and the go-ethereum
+you have a valid Go development environment set up, `godep` installed and the webchaind
 repository checked out correctly, you can build the generator with:
 
 ```
-$ cd $GOPATH/src/github.com/ethereumproject/go-ethereum
+$ cd $GOPATH/src/github.com/webchain-network/webchaind/
 $ godep go install ./cmd/abigen
 ```
 
@@ -80,13 +80,13 @@ of the contract itself, and need to specify a `backend` through which to access 
 The binding generator provides out of the box an RPC backend through which you can attach
 to an existing Webchain node via IPC, HTTP or WebSockets.
 
-We'll use the foundation's [Unicorn](https://ethereum.org/donate) token contract deployed
+We'll use the foundation's Unicorn token contract deployed
 on the testnet to demonstrate calling contract methods. It is deployed at the address
 `0x21e6fc92f93c8a1bb41e2be64b4e1f88a54d3576`.
 
-To run the snippet below, please ensure a Geth instance is running and attached to the
+To run the snippet below, please ensure a Webchaind instance is running and attached to the
 Morden test network where the above mentioned contract was deployed. Also please update
-the path to the IPC socket below to the one reported by your own local Geth node.
+the path to the IPC socket below to the one reported by your own local Webchaind node.
 
 ```go
 package main
@@ -95,14 +95,14 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/ethereumproject/go-ethereum/accounts/abi/bind/backends"
-	"github.com/ethereumproject/go-ethereum/common"
-	"github.com/ethereumproject/go-ethereum/rpc"
+	"github.com/webchain-network/webchaind/accounts/abi/bind/backends"
+	"github.com/webchain-network/webchaind/common"
+	"github.com/webchain-network/webchaind/rpc"
 )
 
 func main() {
 	// Create an IPC based RPC connection to a remote node
-	conn, err := rpc.NewIPCClient("/home/karalabe/.ethereum/testnet/webchaind.ipc")
+	conn, err := rpc.NewIPCClient("/home/karalabe/.webchain/testnet/webchaind.ipc")
 	if err != nil {
 		log.Fatalf("Failed to connect to the Webchain client: %v", err)
 	}
@@ -143,7 +143,7 @@ kept private to DApps, and not shared (by default) between them.
 
 Thus to allow transacting with a contract, your code needs to implement a method that
 given an input transaction, signs it and returns an authorized output transaction. Since
-most users have their keys in the [Web3 Secret Storage](https://github.com/ethereumproject/wiki/wiki/Web3-Secret-Storage-Definition) format, the `bind` package contains a small utility method 
+most users have their keys in the [Web3 Secret Storage](https://github.com/webchain-network/webchaind/wiki/Web3-Secret-Storage-Definition) format, the `bind` package contains a small utility method 
 (`bind.NewTransactor(keyjson, passphrase)`) that can create an authorized transactor from
 a key file and associated password, without the user needing to implement key signing himself.
 
@@ -158,17 +158,17 @@ import (
 	"math/big"
 	"strings"
 
-	"github.com/ethereumproject/go-ethereum/accounts/abi/bind"
-	"github.com/ethereumproject/go-ethereum/accounts/abi/bind/backends"
-	"github.com/ethereumproject/go-ethereum/common"
-	"github.com/ethereumproject/go-ethereum/rpc"
+	"github.com/webchain-network/webchaind/accounts/abi/bind"
+	"github.com/webchain-network/webchaind/accounts/abi/bind/backends"
+	"github.com/webchain-network/webchaind/common"
+	"github.com/webchain-network/webchaind/rpc"
 )
 
 const key = `paste the contents of your *testnet* key json here`
 
 func main() {
 	// Create an IPC based RPC connection to a remote node and instantiate a contract binding
-	conn, err := rpc.NewIPCClient("/home/karalabe/.ethereum/testnet/webchaind.ipc")
+	conn, err := rpc.NewIPCClient("/home/karalabe/.webchain/testnet/webchaind.ipc")
 	if err != nil {
 		log.Fatalf("Failed to connect to the Webchain client: %v", err)
 	}
@@ -196,7 +196,7 @@ Transfer pending: 0x4f4aaeb29ed48e88dd653a81f0b05d4df64a86c99d4e83b5bfeb0f0006b0
 ```
 
 *Note, with high probability you won't have any testnet unicorns available to spend, so the
-above program will fail with an error. Send at least 2.014 testnet(!) Ethers to the foundation
+above program will fail with an error. Send at least 2.014 testnet(!) WEBs to the foundation
 testnet tipjar `0xDf7D0030bfed998Db43288C190b63470c2d18F50` to receive a unicorn token and
 you'll be able to see the above code run without an error!*
 
@@ -281,16 +281,16 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ethereumproject/go-ethereum/accounts/abi/bind"
-	"github.com/ethereumproject/go-ethereum/accounts/abi/bind/backends"
-	"github.com/ethereumproject/go-ethereum/rpc"
+	"github.com/webchain-network/webchaind/accounts/abi/bind"
+	"github.com/webchain-network/webchaind/accounts/abi/bind/backends"
+	"github.com/webchain-network/webchaind/rpc"
 )
 
 const key = `paste the contents of your *testnet* key json here`
 
 func main() {
 	// Create an IPC based RPC connection to a remote node and an authorized transactor
-	conn, err := rpc.NewIPCClient("/home/karalabe/.ethereum/testnet/webchaind.ipc")
+	conn, err := rpc.NewIPCClient("/home/karalabe/.webchain/testnet/webchaind.ipc")
 	if err != nil {
 		log.Fatalf("Failed to connect to the Webchain client: %v", err)
 	}
@@ -375,7 +375,7 @@ source tree via `go generate ./...`), and it will correctly generate the new bin
 
 Being able to deploy and access already deployed Webchain contracts from within native Go
 code is an extremely powerful feature, but there is one facet with developing native code
-that not even the testnet lends itself well to: *automatic unit testing*. Using go-ethereum
+that not even the testnet lends itself well to: *automatic unit testing*. Using webchaind
 internal constructs it's possible to create test chains and verify them, but it is unfeasible
 to do high level contract testing with such low level mechanisms.
 
@@ -391,10 +391,10 @@ import (
 	"log"
 	"math/big"
 
-	"github.com/ethereumproject/go-ethereum/accounts/abi/bind"
-	"github.com/ethereumproject/go-ethereum/accounts/abi/bind/backends"
-	"github.com/ethereumproject/go-ethereum/core"
-	"github.com/ethereumproject/go-ethereum/crypto"
+	"github.com/webchain-network/webchaind/accounts/abi/bind"
+	"github.com/webchain-network/webchaind/accounts/abi/bind/backends"
+	"github.com/webchain-network/webchaind/core"
+	"github.com/webchain-network/webchaind/crypto"
 )
 
 func main() {
