@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./wiki/images/ETC_LOGO_Full_Color_Black.png" width="150"/>
+  <img src="https://webchain.network/favicon.png?8af6d267d757c99783f5d076d325b257" width="150"/>
 </p>
 
 __Webchaind__ is a Go language implementation of Webchain, supporting the _original_ blockchain and its philosophy of immutability,  censorship-resistance, and resilient distributed applications.
