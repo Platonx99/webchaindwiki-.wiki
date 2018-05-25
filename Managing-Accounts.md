@@ -9,7 +9,7 @@ If you lose the password you use to encrypt your account, you will not be able t
 
 **Note**: If you're interested in managing a large number (~100k+) accounts, please check out the [Indexing Accounts Wiki page](./Indexing-Accounts).
 
-Geth provides account management via the `account` subcommand:
+Webchaind provides account management via the `account` subcommand:
 
 ```shell
 webchaind account [subcommand] [arguments...]
@@ -71,7 +71,7 @@ Account #2: {7f444580bfef4b9bc7e14eb7fb2a029336b07c9d}
 #### Import private key
 
 ```
-$ webchaind --datadir /someOtherEthDataDir  account import ./key.prv
+$ webchaind --datadir /someOtherWebchaindDataDir  account import ./key.prv
 The new account will be encrypted with a passphrase.
 Please enter a passphrase now.
 Passphrase:
@@ -106,7 +106,7 @@ $ webchaind --password /path/to/password account update b0047c606f3af7392e073ed1
 
 $ webchaind account list
 
-$ webchaind --datadir /someOtherEthDataDir --password /path/to/anotherpassword account import ./key.prv
+$ webchaind --datadir /someOtherWebchaindDataDir --password /path/to/anotherpassword account import ./key.prv
 ```
 
 # Creating accounts
@@ -158,7 +158,7 @@ webchaind --password <passwordfile> account import <keyfile>
 ```
 
 **Note**:
-Since you can directly copy your encrypted accounts to another ethereum instance, this import/export mechanism is not needed when you transfer an account between nodes.
+Since you can directly copy your encrypted accounts to another webchaind instance, this import/export mechanism is not needed when you transfer an account between nodes.
 
 **Warning:** when you copy keys into an existing node's keystore, the order of accounts you are used to may change. Therefore you make sure you either do not rely on the account order or doublecheck and update the indexes used in your scripts.
 
@@ -233,14 +233,14 @@ This order can change if you copy keyfiles from other nodes, so make sure you ei
 
 When using the console:
 ```
-> eth.accounts
+> webchain.accounts
 ['0x407d73d8a49eeb85d32cf465507dd71d507100c1']
 ```
 
 or via RPC:
 ```
 # Request
-$ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_accounts","params":[],"id":1} http://127.0.0.1:8545'
+$ curl -X POST --data '{"jsonrpc":"2.0","method":"webchain_accounts","params":[],"id":1} http://127.0.0.1:8545'
 
 # Result
 {
@@ -278,9 +278,9 @@ Note that we do NOT recommend using the password argument here, since the consol
 
 ### Checking account balances
 
-To check your the etherbase account balance:
+To check your the coinbase account balance:
 ```
-> web3.fromWei(eth.getBalance(eth.coinbase), "ether")
+> web3.fromWei(webchain.getBalance(webchain.coinbase), "ether")
 6.5
 ```
 
@@ -289,10 +289,10 @@ Print all balances with a JavaScript function:
 function checkAllBalances() {
     var totalBal = 0;
     for (var acctNum in eth.accounts) {
-        var acct = eth.accounts[acctNum];
-        var acctBal = web3.fromWei(eth.getBalance(acct), "ether");
+        var acct = webchain.accounts[acctNum];
+        var acctBal = web3.fromWei(webchain.getBalance(acct), "ether");
         totalBal += parseFloat(acctBal);
-        console.log("  eth.accounts[" + acctNum + "]: \t" + acct + " \tbalance: " + acctBal + " ether");
+        console.log("webchain.accounts[" + acctNum + "]: \t" + acct + " \tbalance: " + acctBal + " ether");
     }
     console.log("  Total balance: " + totalBal + " ether");
 };
@@ -300,10 +300,10 @@ function checkAllBalances() {
 That can then be executed with:
 ```
 > checkAllBalances();
-  eth.accounts[0]: 0xd1ade25ccd3d550a7eb532ac759cac7be09c2719 	balance: 63.11848 ether
-  eth.accounts[1]: 0xda65665fc30803cb1fb7e6d86691e20b1826dee0 	balance: 0 ether
-  eth.accounts[2]: 0xe470b1a7d2c9c5c6f03bbaa8fa20db6d404a0c32 	balance: 1 ether
-  eth.accounts[3]: 0xf4dd5c3794f1fd0cdc0327a83aa472609c806e99 	balance: 6 ether
+  webchain.accounts[0]: 0xd1ade25ccd3d550a7eb532ac759cac7be09c2719 	balance: 63.11848 ether
+  webchain.accounts[1]: 0xda65665fc30803cb1fb7e6d86691e20b1826dee0 	balance: 0 ether
+  webchain.accounts[2]: 0xe470b1a7d2c9c5c6f03bbaa8fa20db6d404a0c32 	balance: 1 ether
+  webchain.accounts[3]: 0xf4dd5c3794f1fd0cdc0327a83aa472609c806e99 	balance: 6 ether
 ```
 
 Since this function will disappear after restarting webchaind, it can be helpful to store commonly used functions to be recalled later. The [loadScript](./JavaScript-Console#loadscript) function makes this very easy.
