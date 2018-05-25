@@ -1,6 +1,6 @@
 ⟠ [Home](./Home)
 
-:telescope: [Webchain Project Wiki](https://github.com/ethereumproject/wiki/wiki)
+:telescope: [Webchain Project Wiki](https://github.com/webchain-network/webchaind/wiki)
 
 ### [Developers](./home#developers)
 
