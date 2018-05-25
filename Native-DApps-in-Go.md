@@ -196,7 +196,7 @@ Transfer pending: 0x4f4aaeb29ed48e88dd653a81f0b05d4df64a86c99d4e83b5bfeb0f0006b0
 ```
 
 *Note, with high probability you won't have any testnet unicorns available to spend, so the
-above program will fail with an error. Send at least 2.014 testnet(!) WEBs to the foundation
+above program will fail with an error. Send at least 2.014 testnet(!) Ethers to the foundation
 testnet tipjar `0xDf7D0030bfed998Db43288C190b63470c2d18F50` to receive a unicorn token and
 you'll be able to see the above code run without an error!*
 
