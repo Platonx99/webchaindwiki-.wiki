@@ -2,7 +2,7 @@
   <img src="./wiki/images/ETC_LOGO_Full_Color_Black.png" width="150"/>
 </p>
 
-__Go-Webchain__ is a Go language implementation of Webchain, supporting the _original_ blockchain and its philosophy of immutability,  censorship-resistance, and resilient distributed applications.
+__Webchaind__ is a Go language implementation of Webchain, supporting the _original_ blockchain and its philosophy of immutability,  censorship-resistance, and resilient distributed applications.
 
 :telescope: For __general information__ related to Webchain including:
 
@@ -14,14 +14,14 @@ __Go-Webchain__ is a Go language implementation of Webchain, supporting the _ori
 
 ... please see our [Webchain Project Main Wiki](https://github.com/ethereumproject/wiki/wiki) or visit [our website](https://ethereumclassic.github.io).
 
-### Geth
-The main Webchain client is called Geth (the old english third person singular conjugation of "to go". Quite appropriate given webchaind is written in [Go](https://golang.org/). Geth is a multipurpose command line tool that runs a full Webchain node. It offers three interfaces:
+### Webchaind
+The main Webchain client is called webchaind (the old english third person singular conjugation of "to go". Quite appropriate given webchaind is written in [Go](https://golang.org/). Webchaind is a multipurpose command line tool that runs a full Webchain node. It offers three interfaces:
 
 - the [command line subcommands and options](./Command-Line-Options),
 - a [JSON-RPC](./JSON-RPC) server, and
 - an interactive [Javascript console](./JavaScript-Console).
 
-__Platforms:__ Supported Platforms are Linux, Mac, and Windows. In order to install Geth, please vist our [Releases Page](github.com/ethereumproject/go-ethereum/releases). Please consider reviewing our [Disclaimer Notice](./Disclaimer) before use.
+__Platforms:__ Supported Platforms are Linux, Mac, and Windows. In order to install Webchaind, please vist our [Releases Page](github.com/ethereumproject/go-ethereum/releases). Please consider reviewing our [Disclaimer Notice](./Disclaimer) before use.
 
 __License:__ The Webchain Core Protocol licensed under the [GNU Lesser General Public License 3.0](https://www.gnu.org/licenses/lgpl.html). All frontend client software (under [cmd](https://github.com/ethereumproject/go-ethereum/tree/master/cmd)) is licensed under the [GNU General Public License](https://www.gnu.org/copyleft/gpl.html).
 
@@ -37,9 +37,6 @@ By installing and running `webchaind`, you can take part in the Webchain live ne
 - [Mining](./mining)
 - [Contracts and Transactions](./Contracts-and-Transactions)
 
-### Developers
-This is an open source project made by and for a passionate and [welcoming community](https://github.com/ethereumproject/volunteer). The ETCDEV team is lead by @splix, and __Go-Webchain__'s lead developer is @whilei (who goes by @ia on Slack). Get yourself [an invitation to Slack](http://ethereumclassic.herokuapp.com/), read the [Contributing Guidelines](https://github.com/ethereumproject/rfc/blob/master/1/README.md), and [find or make an issue](https://github.com/ethereumproject/go-ethereum/issues).
-
 #### Install dependencies and build
 Building and testing webchaind requires both Go >=1.8 and a C compiler.
 
@@ -48,7 +45,7 @@ Building and testing webchaind requires both Go >=1.8 and a C compiler.
 Get set up:
 ```bash
 # Go get it! (get it? ;-)
-go get github.com/ethereumproject/go-ethereum/...
+go get github.com/webchain-network/webchaind/...
 
 # Install binary 'webchaind' to $GOPATH/bin:
 # Note: You can run this command from $cwd.
@@ -65,7 +62,7 @@ webchaind --help
 See the [Testing Wiki page](./Testing) for information on unit, integration, and external tests.
 
 #### Logging
-Geth outputs `stderr` to the console. Output from the console can be logged or redirected:
+Webchaind outputs `stderr` to the console. Output from the console can be logged or redirected:
 ```
 webchaind 2>>webchaind.log
 ```
@@ -91,19 +88,3 @@ Please browse our [FAQ Wiki page](./FAQ) to see if there's already an answer to 
 Security issues are best sent to splix@etcdevteam.org, isaac.ardis@gmail.com, or shared in PM with devs on one of the Slack channels.
 
 Non-sensitive bug reports are welcome on Github. Please always state the version (on master) or commit of your build (if on develop), give as much detail as possible about the situation and the anomaly that occurred. Provide logs or stacktrace if you can.
-
-### Contributors
-
-Webchain is joint work of ETCDEV and the community.
-
-Name or blame = list of contributors:
-
-- [go-ethereum](https://github.com/ethereumproject/go-ethereum/graphs/contributors)
-- [cpp-ethereum](https://github.com/ethereumproject/cpp-ethereum/graphs/contributors)
-- [web3.js](https://github.com/ethereumproject/web3.js/graphs/contributors)
-- [ethash](https://github.com/ethereumproject/ethash/graphs/contributors)
-- [netstats](https://github.com/cubedro/eth-netstats/graphs/contributors),
-[netintelligence-api](https://github.com/cubedro/eth-net-intelligence-api/graphs/contributors)
-
-
-
