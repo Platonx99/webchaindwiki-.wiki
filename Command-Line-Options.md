@@ -4,10 +4,10 @@
 $ webchaind --help
 >
 NAME:
-   webchaindc3.5 - the go-ethereum command line interface
+   webchaind command line interface
 
 USAGE:
-   webchaindc3.5 [options] command [command options] [arguments...]
+   webchaind [options] command [command options] [arguments...]
 VERSION:
    v3.5.0
 COMMANDS:
@@ -18,20 +18,20 @@ COMMANDS:
    remove-db, removedb				Remove blockchain and state databases
    dump						dump a specific block from storage
    rollback, roll-back, set-head, sethead	rollback [block index number] - set current head for blockchain
-   monitor					Geth Monitor: node metrics monitoring and visualization
+   monitor					Webchaind Monitor: node metrics monitoring and visualization
    account					manage accounts
-   wallet					ethereum presale wallet
-   console					Geth Console: interactive JavaScript environment
-   attach					Geth Console: interactive JavaScript environment (connect to node)
-   js						executes the given JavaScript files in the Geth JavaScript VM
+   wallet					webchain presale wallet
+   console					Webchaind Console: interactive JavaScript environment
+   attach					Webchaind Console: interactive JavaScript environment (connect to node)
+   js						executes the given JavaScript files in the Webchaind JavaScript VM
    status					status - get the status of the current node
    make-dag, makedag				generate ethash dag (for testing)
    gpu-info, gpuinfo				gpuinfo
    gpu-bench, gpubench				benchmark GPU
-   version					print ethereum version numbers
+   version					print webchaind version numbers
    help, h					Shows a list of commands or help for one command
 
-ETHEREUM OPTIONS:
+WEBCHAIN OPTIONS:
   --data-dir, --datadir "/Users/ia/Library/Webchain"	Data directory for the databases and keystore
   --chain value							Identifier of blockchain network to use (default='mainnet', test='morden').
 											Relevant data for this blockchain will correlate to subdirectories under your base data directory (--datadir), by ie $HOME/Library/Webchain/mainnet/.
@@ -56,14 +56,14 @@ API AND CONSOLE OPTIONS:
   --rpc							Enable the HTTP-RPC server
   --rpc-addr value, --rpcaddr value			HTTP-RPC server listening interface (default: "localhost")
   --rpc-port value, --rpcport value			HTTP-RPC server listening port (default: 8545)
-  --rpc-api value, --rpcapi value			API's offered over the HTTP-RPC interface (default: "eth,net,web3")
+  --rpc-api value, --rpcapi value			API's offered over the HTTP-RPC interface (default: "webchain,net,web3")
   --ws							Enable the WS-RPC server
   --ws-addr value, --wsaddr value			WS-RPC server listening interface (default: "localhost")
   --ws-port value, --wsport value			WS-RPC server listening port (default: 8546)
-  --ws-api value, --wsapi value				API's offered over the WS-RPC interface (default: "eth,net,web3")
+  --ws-api value, --wsapi value				API's offered over the WS-RPC interface (default: "webchain,net,web3")
   --ws-origins value, --wsorigins value			Origins from which to accept websockets requests
   --ipc-disable, --ipcdisable				Disable the IPC-RPC server
-  --ipc-api value, --ipcapi value			API's offered over the IPC-RPC interface (default: "admin,debug,eth,miner,net,personal,shh,txpool,web3")
+  --ipc-api value, --ipcapi value			API's offered over the IPC-RPC interface (default: "admin,debug,webchain,miner,net,personal,shh,txpool,web3")
   --ipc-path, --ipcpath "webchaind.ipc"			Filename for IPC socket/pipe within the datadir (explicit paths escape it)
   --rpc-cors-domain value, --rpccorsdomain value	Comma separated list of domains from which to accept cross origin requests (browser enforced)
   --js-path loadScript, --jspath loadScript		JavaScript root path for loadScript and document root for `admin.httpGet` (default: ".")
@@ -125,17 +125,17 @@ Note that the default for datadir is platform-specific. See [backup & restore](.
 ### Accounts
 See [Account management](./Managing-Accounts)
 
-Import ether presale wallet into your node (prompts for password):
+Import webchain presale wallet into your node (prompts for password):
 
-    webchaind wallet import /path/to/my/etherwallet.json
+    webchaind wallet import /path/to/my/webchainwallet.json
 
-Import an EC privatekey into an ethereum account (prompts for password):
+Import an EC privatekey into an webchain account (prompts for password):
 
     webchaind account import /path/to/key.prv
 
-### Geth JavaScript Runtime Environment
+### Webchaind JavaScript Runtime Environment
 
-See [Geth javascript console](./JavaScript-Console)
+See [Webchaind javascript console](./JavaScript-Console)
 
 Bring up the webchaind javascript console:
 
@@ -163,7 +163,7 @@ $ webchaind dump [sorted] [blockHash|blockNum],[blockHash|blockNum] [address],[a
 
 ### Upgrade chainblock database
 
-When the consensus algorithm is changed blocks in the blockchain must be reimported with the new algorithm. Geth will inform the user with instructions when and how to do this when it's necessary.
+When the consensus algorithm is changed blocks in the blockchain must be reimported with the new algorithm. Webchaind will inform the user with instructions when and how to do this when it's necessary.
 
     webchaind upgradedb
 
@@ -171,8 +171,8 @@ When the consensus algorithm is changed blocks in the blockchain must be reimpor
 
 Start two mining nodes using different data directories listening on ports 30303 and 30304, respectively:
 
-    webchaind --mine --miner-threads 4 --data-dir /usr/local/share/ethereum/30303 --port 30303
-    webchaind --mine --miner-threads 4 --data-dir /usr/local/share/ethereum/30304 --port 30304
+    webchaind --mine --miner-threads 4 --data-dir /usr/local/share/webchain/30303 --port 30303
+    webchaind --mine --miner-threads 4 --data-dir /usr/local/share/webchain/30304 --port 30304
 
 Start an rpc client on port 8000:
 
@@ -186,20 +186,20 @@ Launch the client without network:
 
 Use the `rollback` command to purge blocks antecedent to genesis.  For an example above:
 
-    webchaind --data-dir /usr/local/share/ethereum/30304 rollback 0
+    webchaind --data-dir /usr/local/share/webchain/30304 rollback 0
 
 To nuke the chaindata entirely (including genesis), you can use:
 
-    rm -rf --data-dir /usr/local/share/ethereum/30304/chaindata
+    rm -rf --data-dir /usr/local/share/webchain/30304/chaindata
 
 ### Sample usage in testing environment
 
 The lines below are meant only for test network and safe environments for non-interactive scripted use.
 
 ```
-webchaind --datadir /tmp/eth/42 --password <(echo -n notsosecret) account new 2>> /tmp/eth/42.log
-webchaind --datadir /tmp/eth/42 --port 30342  js <(echo 'console.log(admin.nodeInfo().NodeUrl)') > enode 2>> /tmp/eth/42.log
-webchaind --datadir /tmp/eth/42 --port 30342 --password <(echo -n notsosecret) --unlock primary --miner-threads 4 --mine 2>> /tmp/eth/42.log
+webchaind --datadir /tmp/webchain/42 --password <(echo -n notsosecret) account new 2>> /tmp/webchain/42.log
+webchaind --datadir /tmp/webchain/42 --port 30342  js <(echo 'console.log(admin.nodeInfo().NodeUrl)') > enode 2>> /tmp/webchain/42.log
+webchaind --datadir /tmp/webchain/42 --port 30342 --password <(echo -n notsosecret) --unlock primary --miner-threads 4 --mine 2>> /tmp/webchain/42.log
 ```
 
 ### Attach
@@ -233,7 +233,7 @@ $ webchaind --chain kittyCoin [command]
 ### Private network
 `--chain` can be used in establishing and maintaining private blockchains and networks; configuration with an external JSON file allows fine-grained control over establishing a genesis block, implementing protocol upgrades (as fork features), and designating bootnodes.
 
-_Note:_ As of Geth 3.5, the chain configuration file for a private network must located at `<datadir>/custom/chain.json`.
+_Note:_ As of Webchaind 3.5, the chain configuration file for a private network must located at `<datadir>/custom/chain.json`.
 
 
 Please find below the default Testnet configuration with comments (non-JSON-friendly).
@@ -395,16 +395,16 @@ Where 42 is the _block number_ to rollback to. Uses `blockchain.SetHead()` metho
 ### api MODULE METHOD JSONARGS
 Connect to a running webchaind instance over IPC and call any API method. Returns standard JSON-formatted response or error.
 
-For example, `eth_getBlockByNumber` could be called as:
+For example, `webchain_getBlockByNumber` could be called as:
 ```shell
 # TTY1
 webchaind --chain example-net
 
 # TTY2
 ## Use space-separated JSON-formatted raw values
-webchaind --chain example-net api eth getBlockByNumber '"latest"' true
+webchaind --chain example-net api webchain getBlockByNumber '"latest"' true
 ## ... or use a single JSON-formatted string
-webchaind --chain example-net api eth getBlockByNumber '"latest", true'
+webchaind --chain example-net api webchain getBlockByNumber '"latest", true'
 ```
 
 #### webchaind atxi-build
