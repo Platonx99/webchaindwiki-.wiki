@@ -1,12 +1,12 @@
-* [Introduction to Webchain mining](https://github.com/ethereumproject/wiki/wiki/Mining#introduction) _(main wiki)_
+* [Introduction to Webchain mining](https://github.com/webchain-network/webchaind/wiki/Mining#introduction) _(main wiki)_
 
 Currently, mining reward is the full amount of 5 ether per block, with a small bonus for included uncles. Uncle miners can receive up to 7/8*5 ether. With the forthcoming ECIP-1017 changes, these rewards will change. Mining rewards are discussed in detail [here](./Mining#mining-rewards). 
 
-# CPU Mining with Geth
+# CPU Mining with Webchaind
 
-At Frontier, the first release of Webchain, you'll just need a) a GPU and b) an Webchain client, Geth. CPU mining will be possible but too inefficient to hold any value.
+At Frontier, the first release of Webchain, you'll just need a) a GPU and b) an Webchain client, Webchaind. CPU mining will be possible but too inefficient to hold any value.
 
-At the moment, Geth only includes a CPU miner, and the team is testing a [GPU miner branch](https://github.com/ethereumproject/go-ethereum/tree/gpu_miner), but this won't be part of Frontier.
+At the moment, Webchaind only includes a CPU miner, and the team is testing a [GPU miner branch](https://github.com/ethereumproject/go-ethereum/tree/gpu_miner), but this won't be part of Frontier.
 
 The C++ implementation of Webchain also offers a GPU miner, both as part of Eth (its CLI), AlethZero (its GUI) and EthMiner (the standalone miner). 
 
@@ -38,7 +38,7 @@ webchaind --etherbase '0xa4d8e9cae4d04b093aac82e6cd355b6b963fb7ff' --mine 2>> we
 
 You can reset your etherbase on the console too:
 ```
-miner.setEtherbase(eth.accounts[2])
+miner.setEtherbase(webchain.accounts[2])
 ```
 
 Note that your etherbase does not need to be an address of a local account, just an existing one. 
@@ -73,14 +73,14 @@ You can check your hashrate with [miner.hashrate](./JavaScript-Console#adminmine
 After you successfully mined some blocks, you can check the ether balance of your etherbase account. Now assuming your etherbase is a local account:
 
 ```
-> eth.getBalance(eth.coinbase).toNumber();
+> webchain.getBalance(webchain.coinbase).toNumber();
 '34698870000000' 
 ```
 
 In order to spend your earnings [on gas to transact](./Contracts-and-Transactions), you will need to have this account unlocked. 
 
 ```
-> personal.unlockAccount(eth.coinbase)
+> personal.unlockAccount(webchain.coinbase)
 Password
 true
 ```
@@ -91,11 +91,11 @@ You can check which blocks are mined by a particular miner (address) with the fo
 function minedBlocks(lastn, addr) {
   addrs = [];
   if (!addr) {
-    addr = eth.coinbase
+    addr = webchain.coinbase
   }
-  limit = eth.blockNumber - lastn
-  for (i = eth.blockNumber; i >= limit; i--) {
-    if (eth.getBlock(i).miner == addr) {
+  limit = webchain.blockNumber - lastn
+  for (i = webchain.blockNumber; i >= limit; i--) {
+    if (webchain.getBlock(i).miner == addr) {
       addrs.push(i)
     }
   }
@@ -103,7 +103,7 @@ function minedBlocks(lastn, addr) {
 }
 // scans the last 1000 blocks and returns the blocknumbers of blocks mined by your coinbase 
 // (more precisely blocks the mining reward for which is sent to your coinbase).   
-minedBlocks(1000, eth.coinbase);
+minedBlocks(1000, webchain.coinbase);
 //[352708, 352655, 352559]
 ```
 
@@ -115,7 +115,7 @@ Mining success depends on the set block difficulty. Block difficulty dynamically
 
 **INCORRECT...CHECKING**
 ```
-etm = eth.getBlock("latest").difficulty/miner.hashrate; // estimated time in seconds
+etm = webchain.getBlock("latest").difficulty/miner.hashrate; // estimated time in seconds
 Math.floor(etm / 3600.) + "h " + Math.floor((etm % 3600)/60) + "m " +  Math.floor(etm % 60) + "s";
 // 1h 3m 30s
 ```
@@ -129,9 +129,6 @@ Given a difficulty of 3 billion, a typical CPU with 800KH/s is expected to find 
 
 ## Hardware
 
-The algorithm is memory hard and in order to fit the DAG into memory, it needs 1-2GB of RAM on each GPU. If you get ` Error GPU mining. GPU memory fragmentation?` you havent got enough memory.
-
-The GPU miner is implemented in OpenCL, so AMD GPUs will be 'faster' than same-category NVIDIA GPUs.
 
 ASICs and FPGAs are relatively inefficient and therefore discouraged. 
 
@@ -186,7 +183,7 @@ You check your cooling status:
 
 ## Mining Software
 
-The official Frontier release of `webchaind` only supports a CPU miner natively. We are working on a [GPU miner](https://github.com/ethereumproject/go-ethereum/tree/gpuminer), but it may not be available for the Frontier release. Geth however can be used in conjunction with `ethminer`, using the standalone miner as workers and `webchaind` as scheduler communicating via [JSON-RPC](https://github.com/ethereumproject/wiki/wiki/JSON-RPC). 
+The official Frontier release of `webchaind` only supports a CPU miner natively. We are working on a [GPU miner](https://github.com/ethereumproject/go-ethereum/tree/gpuminer), but it may not be available for the Frontier release. Webchaind however can be used in conjunction with `ethminer`, using the standalone miner as workers and `webchaind` as scheduler communicating via [JSON-RPC](https://github.com/ethereumproject/wiki/wiki/JSON-RPC). 
 
 The [C++ implementation of Webchain](https://github.com/ethereumproject/cpp-ethereum/) (not officially released) however has a GPU miner. It can be used from `eth`, `AlethZero` (GUI) and `ethMiner` (the standalone miner). 
 
