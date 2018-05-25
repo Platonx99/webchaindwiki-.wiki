@@ -6,7 +6,7 @@ __Webchaind__ is a Go language implementation of Webchain, supporting the _origi
 
 :telescope: For __general information__ related to Webchain including:
 
-- whitepaper
+- [whitepaper](https://webchain.network/Webchain_white_paper.pdf)
 - protocol and interface specs
 - affiliated APIs
 - DAPP development guides
