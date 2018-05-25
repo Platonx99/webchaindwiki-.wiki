@@ -6,7 +6,7 @@ If you're handling a large number of files (__~10k__ -> __~100k+__, depending on
 
 ### Overview
 
-Geth allows for a large amount of leniency in managing and interacting with key files. For example, you can have a keyfile named "foobar.md", and that's just fine. The downside of this is that it presents some inefficiencies in how webchaind is able to match accounts (by address) with their respective files. Geth also keeps a live sync of your `/keystore` directory, enabling you to add/change/remove files, with those changes reflected in realtime in webchaind. These conveniences and complications towebchainder -- combined with the innate awkwardness of handling a large number of small files (try running `ls -l` for a directory with 500k files) -- present a hurdle when the number of key files grows to a high number. 
+Webchaind allows for a large amount of leniency in managing and interacting with key files. For example, you can have a keyfile named "foobar.md", and that's just fine. The downside of this is that it presents some inefficiencies in how webchaind is able to match accounts (by address) with their respective files. Webchaind also keeps a live sync of your `/keystore` directory, enabling you to add/change/remove files, with those changes reflected in realtime in webchaind. These conveniences and complications towebchainder -- combined with the innate awkwardness of handling a large number of small files (try running `ls -l` for a directory with 500k files) -- present a hurdle when the number of key files grows to a high number. 
 
 The solutions which persistent indexing uses to address these problems are 
 - disable FS watching and live reload, and
