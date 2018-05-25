@@ -23,30 +23,30 @@ Default JSON-RPC endpoints:
 
 You can start the HTTP JSON-RPC with the `--rpc` flag
 ```bash
-geth --rpc
+webchaind --rpc
 ```
 
 change the default port (8545) and listing address (localhost) with:
 
 ```bash
-geth --rpc --rpc-addr <ip> --rpc-port <portnumber>
+webchaind --rpc --rpc-addr <ip> --rpc-port <portnumber>
 ```
 
 If accessing the RPC from a browser, CORS will need to be enabled with the appropriate domain set. Otherwise, JavaScript calls are limit by the same-origin policy and requests will fail:
 
 ```bash
-geth --rpc --rpc-cors-domain "http://localhost:3000"
+webchaind --rpc --rpc-cors-domain "http://localhost:3000"
 ```
 
-The JSON RPC can also be started from the [geth console](https://github.com/ethereumproject/go-ethereum/wiki/JavaScript-Console) using the `admin.startRPC(addr, port)` command.
+The JSON RPC can also be started from the [webchaind console](https://github.com/ethereumproject/go-ethereum/wiki/JavaScript-Console) using the `admin.startRPC(addr, port)` command.
 
 Not all RPC API's are enabled by default. To enable specific APIs, use the `--rpc-api` flag:
 
 ```bash
-geth --rpc --rpc-api="admin,debug,eth,miner"
+webchaind --rpc --rpc-api="admin,debug,eth,miner"
 ```
 
-For a list of available APIs, use `geth help | grep rpc-api`.
+For a list of available APIs, use `webchaind help | grep rpc-api`.
 
 
 ### C++
@@ -167,11 +167,11 @@ The following options are possible for the defaultBlock parameter:
 * [eth_getWork](#eth_getwork)
 * [eth_submitWork](#eth_submitwork)
 * [eth_submitHashrate](#eth_submithashrate)
-* [geth_getAddressTransactions](#geth_getAddressTransactions)
+* [webchaind_getAddressTransactions](#webchaind_getAddressTransactions)
 * [db_putString](#db_putstring)
 * [db_getString](#db_getstring)
 * [db_putHex](#db_puthex)
-* [db_getHex](#db_gethex)
+* [db_getHex](#db_webchaindex)
 * [debug_accountExist](#debug_accountexist)
 * [shh_post](#shh_post)
 * [shh_version](#shh_version)
@@ -870,9 +870,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getCode","params":["0xa94f53
 
 Signs data with a given address.
 
-The sign method calculates an Ethereum specific signature with: sign(keccak256("\x19Ethereum Signed Message:\n" + len(message) + message))).
+The sign method calculates an Webchain specific signature with: sign(keccak256("\x19Webchain Signed Message:\n" + len(message) + message))).
 
-By adding a prefix to the message makes the calculated signature recognisable as an Ethereum specific signature. This prevents misuse where a malicious DApp can sign arbitrary data (e.g. transaction) and use the signature to impersonate the victim.
+By adding a prefix to the message makes the calculated signature recognisable as an Webchain specific signature. This prevents misuse where a malicious DApp can sign arbitrary data (e.g. transaction) and use the signature to impersonate the victim.
 
 **Note** the address to sign must be unlocked.
 
@@ -1914,11 +1914,11 @@ curl -X POST --data '{"jsonrpc":"2.0", "method":"eth_submitHashrate", "params":[
 
 ***
 
-#### geth_getAddressTransactions
+#### webchaind_getAddressTransactions
 
 Returns transactions for an address.
 
-Usage requires address-transaction indexes using `geth --atxi` to enable and create indexes during chain sync/import, optionally  using `geth atxi-build` to index pre-existing chain data.
+Usage requires address-transaction indexes using `webchaind --atxi` to enable and create indexes during chain sync/import, optionally  using `webchaind atxi-build` to index pre-existing chain data.
 
 
 ##### Parameters
@@ -1951,7 +1951,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"geth_getAddressTransactions","params":["0xb5C694a4cDbc1820Ba4eE8fD6f5AB71a25782534", 5000000, 0, "tf", "sc", -1, -1, false],"id":1}' :8545
+curl -X POST --data '{"jsonrpc":"2.0","method":"webchaind_getAddressTransactions","params":["0xb5C694a4cDbc1820Ba4eE8fD6f5AB71a25782534", 5000000, 0, "tf", "sc", -1, -1, false],"id":1}' :8545
 
 // Result
 {"jsonrpc":"2.0","id":1,"result":["0xbdaa803ec661db62520eab4aed8854fdea7e04b716849cc67ee7d1c9d94db2d3","0x886e2197a1a703bfed97a39b627f40d8f8beed1fc4814fe8a9618281450f1046","0x4b7f948442732719b31d35139f4269ad021984975c23c35190ac89ef225e95eb","0x35aec85ad9718e937c4e7c11b6f47eebd557cc31b46afc7e19ac888e57e6cdcc","0x0cc2cd8e2b79ef43f441666c0f9de1f06e3690dc3fe64b6fe5d41976115f9184","0x0a06510426a311056e093d1b7a9aabafcb8ce723a6c5c40a9e02824db565844a"]}

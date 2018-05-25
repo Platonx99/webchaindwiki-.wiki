@@ -12,32 +12,32 @@ To learn more about these new features, check out the [Command Line Options wiki
 
 ### Data directory migration
 
-We've renamed the base default data directory from "Ethereum" to "EthereumClassic" (or OS-sensible variants). Along with this and the implementation of `--chain` flag, chain-based data are now stored by named _subdirectories_ under the parent data dir. This means
+We've renamed the base default data directory from "Webchain" to "Webchain" (or OS-sensible variants). Along with this and the implementation of `--chain` flag, chain-based data are now stored by named _subdirectories_ under the parent data dir. This means
 
 out with the **old**:
 
 ```bash
 # morden testnet defaults
-.../Ethereum/testnet/chaindata
-.../Ethereum/testnet/nodes
-.../Ethereum/testnet/keystore
+.../Webchain/testnet/chaindata
+.../Webchain/testnet/nodes
+.../Webchain/testnet/keystore
 
 # mainnet defaults
-.../Ethereum/chaindata 
-.../Ethereum/nodes
-.../Ethereum/keystore
+.../Webchain/chaindata 
+.../Webchain/nodes
+.../Webchain/keystore
 ```
 in with the **new**: 
 ```bash
 # morden testnet defaults
-.../EthereumClassic/morden/chaindata
-.../EthereumClassic/morden/nodes
-.../EthereumClassic/morden/keystore
+.../Webchain/morden/chaindata
+.../Webchain/morden/nodes
+.../Webchain/morden/keystore
 
 # mainnet defaults
-.../EthereumClassic/mainnet/chaindata
-.../EthereumClassic/mainnet/nodes
-.../EthereumClassic/mainnet/keystore
+.../Webchain/mainnet/chaindata
+.../Webchain/mainnet/nodes
+.../Webchain/mainnet/keystore
 ```
 
 Geth will attempt to migrate (`mv`) any relevant data from the old schema to the new, __unless__:

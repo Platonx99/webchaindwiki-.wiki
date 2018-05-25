@@ -2,7 +2,7 @@ THIS WIKI IS BEING EDITED AND REVIEWED NOW. PLEASE DO NOT RELY ON IT.
 
 # Account types and transactions
 
-There are two types of accounts in Ethereum state:
+There are two types of accounts in Webchain state:
 * Normal or externally controlled accounts and
 * contracts, i.e., sinppets of code, think a class.
 
@@ -28,10 +28,10 @@ Contracts can receive transfers just like externally controlled accounts, but th
 
 # contract のコンパイル
 
-blockchain 上で有効となる contract は Ethereum 特別仕様の バイナリの形式で、EVM byte コード と呼ばれます。
+blockchain 上で有効となる contract は Webchain 特別仕様の バイナリの形式で、EVM byte コード と呼ばれます。
 しかしながら、典型的には、contract は [solidity](https://github.com/ethereumproject/wiki/wiki/Solidity-Tutorial) のような高級言語で記述され、blockchain 上に upload するために、この byte コードへコンパイルされます。
 
-flontier リリースでは、geth は Christian R. と Lefteris K が手がけた、コマンドライン [solidity コンパイラ](https://github.com/ethereumproject/cpp-ethereum/tree/develop/solc) である `solc` をシステムコールで呼び出すことを通して、solidity コンパイルをサポートしています。
+flontier リリースでは、webchaind は Christian R. と Lefteris K が手がけた、コマンドライン [solidity コンパイラ](https://github.com/ethereumproject/cpp-ethereum/tree/develop/solc) である `solc` をシステムコールで呼び出すことを通して、solidity コンパイルをサポートしています。
 以下もお試しください。
 * [Solidity realtime compiler](https://chriseth.github.io/cpp-ethereum/) (by Christian R) 
 * [Cosmo](http://meteor-dapp-cosmo.meteor.com) 
@@ -42,7 +42,7 @@ flontier リリースでは、geth は Christian R. と Lefteris K が手がけ�
 
 Note that other languages also exist, notably [serpent]() and [lll]().
 
-If you start up your `geth` node, you can check if this option is immediately available. This is what happens, if it is not:
+If you start up your `webchaind` node, you can check if this option is immediately available. This is what happens, if it is not:
 
 ```js
 eth.getCompilers()
@@ -55,7 +55,7 @@ Invalid JSON RPC response
 After you found a way to install `solc`, you make sure it's in the path, if [`eth.getCompilers()`](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethgetcompilers) still does not find it (returns an empty array), you can set a custom path to the `sol` executable on the command line using th `solc` flag.
 
 ```
-geth --datadir ~/frontier/00 --solc /usr/local/bin/solc --natspec
+webchaind --datadir ~/frontier/00 --solc /usr/local/bin/solc --natspec
 ```
 
 You can also set this option at runtime via the console:
@@ -79,7 +79,7 @@ Note that this document is not about writing interesting contracts or about the 
 
 For more information on contract language, go through [solidity tutorial](https://github.com/ethereumproject/wiki/wiki/Solidity-Tutorial), browse the contracts in our [dapp-bin](https://github.com/ethereumproject/dapp-bin/wiki), see other solidity and dapp resources. 
 
-You are ready to compile solidity code in the `geth` JS console using [`eth.compile.solidity`](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethcompilesolidity):
+You are ready to compile solidity code in the `webchaind` JS console using [`eth.compile.solidity`](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethcompilesolidity):
 
 ```js
 > contract = eth.compile.solidity(source)
@@ -115,12 +115,12 @@ You are ready to compile solidity code in the `geth` JS console using [`eth.comp
 }
 ```
 
-The compiler is also available via [RPC](https://github.com/ethereumproject/wiki/wiki/JSON-RPC) and therefore via [web3.js](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethcompilesolidity) to any in-browser Ðapp connecting to `geth` via RPC.
+The compiler is also available via [RPC](https://github.com/ethereumproject/wiki/wiki/JSON-RPC) and therefore via [web3.js](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethcompilesolidity) to any in-browser Ðapp connecting to `webchaind` via RPC.
 
-The following example shows how you interface `geth` via JSON-RPC to use the compiler.
+The following example shows how you interface `webchaind` via JSON-RPC to use the compiler.
 
 ```
-./geth --datadir ~/eth/ --loglevel 6 --logtostderr=true --rpc --rpcport 8100 --rpccorsdomain '*' --mine console  2>> ~/eth/eth.log
+./webchaind --datadir ~/eth/ --loglevel 6 --logtostderr=true --rpc --rpcport 8100 --rpccorsdomain '*' --mine console  2>> ~/eth/eth.log
 curl -X POST --data '{"jsonrpc":"2.0","method":"eth_compileSolidity","params":["contract test { function multiply(uint a) returns(uint d) { return a * 7; } }"],"id":1}' http://127.0.0.1:8100
 ```
 
@@ -131,9 +131,9 @@ The compiler output is combined into an object representing a single contract an
 * `language`: contract language (Solidity, Serpent, LLL)
 * `languageVersion`: contract language version
 * `compilerVersion`: compiler version 
-* `abiDefinition`: [Application Binary Interface Definition](https://github.com/ethereumproject/wiki/wiki/Ethereum-Contract-ABI)
-* `userDoc`: [NatSpec user Doc](https://github.com/ethereumproject/wiki/wiki/Ethereum-Natural-Specification-Format)
-* `developerDoc`: [NatSpec developer Doc](https://github.com/ethereumproject/wiki/wiki/Ethereum-Natural-Specification-Format)
+* `abiDefinition`: [Application Binary Interface Definition](https://github.com/ethereumproject/wiki/wiki/Webchain-Contract-ABI)
+* `userDoc`: [NatSpec user Doc](https://github.com/ethereumproject/wiki/wiki/Webchain-Natural-Specification-Format)
+* `developerDoc`: [NatSpec developer Doc](https://github.com/ethereumproject/wiki/wiki/Webchain-Natural-Specification-Format)
 
 The immediate structuring of the compiler output (into `code` and `info`) reflects the two very different **paths of deployment**. 
 The compiled EVM code is sent off to the blockchain with a contract creation transaction while the rest (info) will ideally live on the decentralised cloud as publicly verifiable metadata complementing the code on the blockchain.
@@ -230,7 +230,7 @@ admin.contractInfo.registerUrl(primaryAccount, hash, url)
 
 # Interacting with contracts
 
-[`eth.contract`](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethcontract) can be used to define a contract _class_ that will comply with the contract interface as described in its [ABI definition](https://github.com/ethereumproject/wiki/wiki/Ethereum-Contract-ABI).
+[`eth.contract`](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethcontract) can be used to define a contract _class_ that will comply with the contract interface as described in its [ABI definition](https://github.com/ethereumproject/wiki/wiki/Webchain-Contract-ABI).
 
 ```js
 var Multiply7 = eth.contract(contract.info.abiDefinition);
@@ -278,7 +278,7 @@ contract test {
 }
 ```
 
-The comment has expressions in between backticks which are to be evaluated at the time the transaction confirmation message is presented to the user. The variables that refer to parameters of method calls then are instantiated in accordance with the actual transaction data sent by the user (or the user's dapp). NatSpec support for confirmation notices is fully implemented in `geth`. NatSpec relies on both the abi definition as well as the userDoc component to generate the proper confirmations. Therefore in order to access that, the contract needs to have registered its contract info as described above.
+The comment has expressions in between backticks which are to be evaluated at the time the transaction confirmation message is presented to the user. The variables that refer to parameters of method calls then are instantiated in accordance with the actual transaction data sent by the user (or the user's dapp). NatSpec support for confirmation notices is fully implemented in `webchaind`. NatSpec relies on both the abi definition as well as the userDoc component to generate the proper confirmations. Therefore in order to access that, the contract needs to have registered its contract info as described above.
 
 Let us see a full example. As a very conscientious smart contract dev, you first create your contract and deploy according to the recommended steps above:
 
@@ -302,7 +302,7 @@ Now you are done as a dev, so swap seats as it were and pretend that you are a u
 You need to start the client with the `--natspec` flag to enable smart confirmations and contractInfo fetching. You can also set it on the console with `admin.contractInfo.start()` and `admin.contractInfo.stop()`.
 
 ```
-geth --natspec --unlock primary console 2>> /tmp/eth.log
+webchaind --natspec --unlock primary console 2>> /tmp/eth.log
 ```
 
 Now at the console type:

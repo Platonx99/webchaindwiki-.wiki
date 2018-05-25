@@ -4,12 +4,12 @@
 
 ## Data directory
 
-Everything `geth` persists gets written inside its data directory (except for the PoW Ethash DAG, see note below).
+Everything `webchaind` persists gets written inside its data directory (except for the PoW Ethash DAG, see note below).
 The default data directory locations are platform specific:
 
-* Mac: `~/Library/Ethereum`
+* Mac: `~/Library/Webchain`
 * Linux: `~/.ethereum`
-* Windows: `%APPDATA%\Ethereum`
+* Windows: `%APPDATA%\Webchain`
 
 Accounts are stored in the `keystore` subdirectory. The contents of this directories should be transportable between nodes, platforms, implementations (C++, Go, Python).
 
@@ -19,10 +19,10 @@ _**Note:** The [Ethash DAG](./Mining#ethash-dag) is stored at `~/.ethash` (Mac/L
 
 ## Upgrades
 
-Sometimes the internal database formats need updating (for example, when upgrade from before 0.9.20). This can be run with the following command (geth should not be otherwise running):
+Sometimes the internal database formats need updating (for example, when upgrade from before 0.9.20). This can be run with the following command (webchaind should not be otherwise running):
 
 ```
-geth upgradedb
+webchaind upgradedb
 ```
 
 ## Cleanup
@@ -30,7 +30,7 @@ geth upgradedb
 Geth's blockchain and state databases can be removed with:
 
 ```
-geth removedb
+webchaind removedb
 ```
 
 This is useful for deleting an old chain and sync'ing to a new one. It only affects data directories that can be re-created on synchronisation and does not touch the keystore.
@@ -39,20 +39,20 @@ This is useful for deleting an old chain and sync'ing to a new one. It only affe
 
 Export the blockchain in binary format with:
 ```
-geth export <filename>
+webchaind export <filename>
 ```
 
 Or if you want to back up portions of the chain over time, a first and last block can be specified. For example, to back up the first epoch:
 
 ```
-geth export <filename> 0 29999
+webchaind export <filename> 0 29999
 ```
 
 Note that when backing up a partial chain, the file will be appended rather than truncated.
 
 Import binary-format blockchain exports with:
 ```
-geth import <filename>
+webchaind import <filename>
 ```
 
 _See https://github.com/ethereumproject/wiki/wiki/Blockchain-import-export for more info_

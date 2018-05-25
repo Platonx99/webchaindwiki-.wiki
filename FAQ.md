@@ -5,14 +5,14 @@ Check and sync your clock with ntp.  [Example](http://askubuntu.com/questions/25
 If this doesn't help, please review the [Connecting To the Network Wiki page](./Connecting-to-the-network).
 
 ----
-####  I would like to run multiple geth instances but got the error "Fatal: blockchain db err: resource temporarily unavailable".
+####  I would like to run multiple webchaind instances but got the error "Fatal: blockchain db err: resource temporarily unavailable".
 
 Geth uses a datadir to store the blockchain, accounts and some additional information. This directory cannot be shared between running instances. If you would like to run multiple instances follow [these](./Setting-up-private-network-or-local-cluster) instructions.
 
 ----
-#### I sent a transaction, but it's forever 'pending'. I see no errors, but geth doesn't seem to be processing the transaction.
+#### I sent a transaction, but it's forever 'pending'. I see no errors, but webchaind doesn't seem to be processing the transaction.
 
-Check your transaction's `nonce` value. If a transaction with a nonce is submitted with a "too high" nonce value, geth will hold the transaction in memory and wait until it receives a transaction with a correct nonce to insert before yours. Nodes can receive transactions asynchronously, so there is no way to check if a nonce is (or will be) missing completely.
+Check your transaction's `nonce` value. If a transaction with a nonce is submitted with a "too high" nonce value, webchaind will hold the transaction in memory and wait until it receives a transaction with a correct nonce to insert before yours. Nodes can receive transactions asynchronously, so there is no way to check if a nonce is (or will be) missing completely.
 
 ----
 #### What is the difference between `chain id`, `chain identity`, and `network id`?

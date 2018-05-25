@@ -1,25 +1,25 @@
 # Indexing Accounts
 
-If you're handling a large number of files (__~10k__ -> __~100k+__, depending on your system capacities) it becomes advantageous for geth to implement persistent indexing of the key files. 
+If you're handling a large number of files (__~10k__ -> __~100k+__, depending on your system capacities) it becomes advantageous for webchaind to implement persistent indexing of the key files. 
 
 :rocket: This feature relatively young -- having only been included in 3.5.0 -- and we'll be very happy to hear your feedback if you've taken advantage of it. :eyeglasses: 
 
 ### Overview
 
-Geth allows for a large amount of leniency in managing and interacting with key files. For example, you can have a keyfile named "foobar.md", and that's just fine. The downside of this is that it presents some inefficiencies in how geth is able to match accounts (by address) with their respective files. Geth also keeps a live sync of your `/keystore` directory, enabling you to add/change/remove files, with those changes reflected in realtime in geth. These conveniences and complications together -- combined with the innate awkwardness of handling a large number of small files (try running `ls -l` for a directory with 500k files) -- present a hurdle when the number of key files grows to a high number. 
+Geth allows for a large amount of leniency in managing and interacting with key files. For example, you can have a keyfile named "foobar.md", and that's just fine. The downside of this is that it presents some inefficiencies in how webchaind is able to match accounts (by address) with their respective files. Geth also keeps a live sync of your `/keystore` directory, enabling you to add/change/remove files, with those changes reflected in realtime in webchaind. These conveniences and complications towebchainder -- combined with the innate awkwardness of handling a large number of small files (try running `ls -l` for a directory with 500k files) -- present a hurdle when the number of key files grows to a high number. 
 
 The solutions which persistent indexing uses to address these problems are 
 - disable FS watching and live reload, and
-- establish geth's use of `accounts.db` as its persistent cache instead of holding file indexes in memory.
+- establish webchaind's use of `accounts.db` as its persistent cache instead of holding file indexes in memory.
 
-Instead of asking geth to re-index and store all key files each time a geth instance is started, it'll instead connect with a lightweight key-value store in `/keystore/accounts.db`.
+Instead of asking webchaind to re-index and store all key files each time a webchaind instance is started, it'll instead connect with a lightweight key-value store in `/keystore/accounts.db`.
 
 ### Build an index
 
-Before running geth with the indexed accounts option, you'll first need to build the index. Run:
+Before running webchaind with the indexed accounts option, you'll first need to build the index. Run:
 
 ```shell
-$ geth --verbosity 5 --index-accounts account index
+$ webchaind --verbosity 5 --index-accounts account index
 ```
 
 to create an index store (_accounts.db_). The `--verbosity` flag in this example is optional, but may be desirable for monitoring progress. 
@@ -31,14 +31,14 @@ You may additionally use `--data-dir`, `--chain`, and `--keystore` flags to spec
 Once you've built an index, running:
 
 ```shell
-$ geth --index-accounts
+$ webchaind --index-accounts
 ```
 
 toggles the persistent index option. 
 
 ### Maintain your index
 
-All calls managing key files via geth API/RPC/CLI will be __automatically updated and persisted__ in the index file. _However_, if you make outside changes to your key files, those changes __will not be synced__ to the index. In this case, _rebuilding your index -- with the exact same command as setup)_ -- will suffice to to update the index with those changes. 
+All calls managing key files via webchaind API/RPC/CLI will be __automatically updated and persisted__ in the index file. _However_, if you make outside changes to your key files, those changes __will not be synced__ to the index. In this case, _rebuilding your index -- with the exact same command as setup)_ -- will suffice to to update the index with those changes. 
 
 ### Benchmarks
 

@@ -10,13 +10,13 @@ from other nodes.
 Geth finds peers through something called the discovery protocol. In
 the discovery protocol, nodes are gossipping with each other to find
 out about other nodes on the network. In order to get going initially,
-geth uses a set of bootstrap nodes whose endpoints are recorded in the
+webchaind uses a set of bootstrap nodes whose endpoints are recorded in the
 source code.
 
 To change the bootnodes on startup, use the `--bootnodes` option and
 separate the nodes by commas. For example:
 
-    geth --bootnodes enode://pubkey1@ip1:port1,enode://pubkey2@ip2:port2,enode://pubkey3@ip3:port3
+    webchaind --bootnodes enode://pubkey1@ip1:port1,enode://pubkey2@ip2:port2,enode://pubkey3@ip3:port3
 
 ## Common Problems With Connectivity
 
@@ -24,14 +24,14 @@ Sometimes you just can't get connected. The most common reasons are
 as follows:
 
 - Your local time might be incorrect. An accurate clock is required
-  to participate in the Ethereum network.  Check your OS for how to resync
+  to participate in the Webchain network.  Check your OS for how to resync
   your clock (example sudo ntpdate -s time.nist.gov) because even 12
   seconds too fast can lead to 0 peers.
 - Some firewall configurations can prevent UDP traffic from flowing.
   You can use the static nodes feature or `admin.addPeer()` on the console
   to configure connections by hand.
 
-To start geth without the discovery protocol, you can use the `--nodiscover` parameter. You only want this is you are running a test node or an experimental test network with fixed nodes.
+To start webchaind without the discovery protocol, you can use the `--nodiscover` parameter. You only want this is you are running a test node or an experimental test network with fixed nodes.
 
 ## Checking Connectivity
 
@@ -76,7 +76,7 @@ To get more information about the connected peers, such as IP address and port n
 
 ```
 
-To check the ports used by geth and also find your enode URI run:
+To check the ports used by webchaind and also find your enode URI run:
 ```
 > admin.nodeInfo
 {
@@ -101,7 +101,7 @@ to test the technology, because you won't have to compete with other
 miners and will easily generate a lot of test ether to play around
 (replace 12345 with any non-negative number):
 
-	geth -—networkid="12345" console
+	webchaind -—networkid="12345" console
 
 ## Static nodes
 

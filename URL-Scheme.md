@@ -56,7 +56,7 @@ in the browser, the following steps need to happen:
 - the bzz protocol handler first retrieves the content for the hash (with integrity check) which it interprets as a manifest file (`application/bzz-sitemap+json`),
 - this manifest file is then parsed, read and the json array element with the longest prefix `p` of `<path>` is looked up. I.e., `p` is the longest prefix such that `<path> == p'/p''`. (If the longest prefix is 0 length, the row with `<path> == ""` (or left out) is chosen.)
 - as a special case, trailing forward slashes are ignored so all variants will match the directory,
-- the protocol then looks up content for `p'` and serves it to the browser together with the status code and content type. 
+- the protocol then looks up content for `p'` and serves it to the browser towebchainder with the status code and content type. 
 - if content is of type manifest, bzz retrieves it and repeats the steps using `p''` to match the manifest's `<path>` values against,
 - the url relative path is set to `p''` 
 - if the url looked up is an old-world http site, then a standard http client call is sufficient.

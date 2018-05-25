@@ -1,20 +1,20 @@
-* [Introduction to Ethereum mining](https://github.com/ethereumproject/wiki/wiki/Mining#introduction) _(main wiki)_
+* [Introduction to Webchain mining](https://github.com/ethereumproject/wiki/wiki/Mining#introduction) _(main wiki)_
 
 Currently, mining reward is the full amount of 5 ether per block, with a small bonus for included uncles. Uncle miners can receive up to 7/8*5 ether. With the forthcoming ECIP-1017 changes, these rewards will change. Mining rewards are discussed in detail [here](./Mining#mining-rewards). 
 
 # CPU Mining with Geth
 
-At Frontier, the first release of Ethereum, you'll just need a) a GPU and b) an Ethereum client, Geth. CPU mining will be possible but too inefficient to hold any value.
+At Frontier, the first release of Webchain, you'll just need a) a GPU and b) an Webchain client, Geth. CPU mining will be possible but too inefficient to hold any value.
 
 At the moment, Geth only includes a CPU miner, and the team is testing a [GPU miner branch](https://github.com/ethereumproject/go-ethereum/tree/gpu_miner), but this won't be part of Frontier.
 
-The C++ implementation of Ethereum also offers a GPU miner, both as part of Eth (its CLI), AlethZero (its GUI) and EthMiner (the standalone miner). 
+The C++ implementation of Webchain also offers a GPU miner, both as part of Eth (its CLI), AlethZero (its GUI) and EthMiner (the standalone miner). 
 
 _**NOTE:** Ensure your blockchain is fully synchronised with the main chain before starting to mine, otherwise you will not be mining on the main chain._
 
-When you start up your ethereum node with `geth` it is not mining by default. To start it in mining mode, you use the `--mine` [command line option](./Command-Line-Options). The `-minerthreads` parameter can be used to set the number parallel mining threads (defaulting to the total number of processor cores). 
+When you start up your ethereum node with `webchaind` it is not mining by default. To start it in mining mode, you use the `--mine` [command line option](./Command-Line-Options). The `-minerthreads` parameter can be used to set the number parallel mining threads (defaulting to the total number of processor cores). 
 
-`geth --mine --minerthreads=4`
+`webchaind --mine --minerthreads=4`
 
 You can also start and stop CPU mining at runtime using the [console](./JavaScript-Console#adminminerstart). `miner.start` takes an optional parameter for the number of miner threads. 
 
@@ -27,13 +27,13 @@ true
 
 Note that mining for real ether only makes sense if you are in sync with the network (since you mine on top of the consensus block). Therefore the eth blockchain downloader/synchroniser will delay mining until syncing is complete, and after that mining automatically starts unless you cancel your intention with `miner.stop()`.
 
-In order to earn ether you must have your **etherbase** (or **coinbase**) address set. This etherbase defaults to your [primary account](./Managing-Accounts). If you don't have an etherbase address, then `geth --mine` will not start up.
+In order to earn ether you must have your **etherbase** (or **coinbase**) address set. This etherbase defaults to your [primary account](./Managing-Accounts). If you don't have an etherbase address, then `webchaind --mine` will not start up.
 
 You can set your etherbase on the command line:
 
 ```
-geth --etherbase 1 --mine  2>> geth.log // 1 is index: second account by creation order OR
-geth --etherbase '0xa4d8e9cae4d04b093aac82e6cd355b6b963fb7ff' --mine 2>> geth.log
+webchaind --etherbase 1 --mine  2>> webchaind.log // 1 is index: second account by creation order OR
+webchaind --etherbase '0xa4d8e9cae4d04b093aac82e6cd355b6b963fb7ff' --mine 2>> webchaind.log
 ```
 
 You can reset your etherbase on the console too:
@@ -186,9 +186,9 @@ You check your cooling status:
 
 ## Mining Software
 
-The official Frontier release of `geth` only supports a CPU miner natively. We are working on a [GPU miner](https://github.com/ethereumproject/go-ethereum/tree/gpuminer), but it may not be available for the Frontier release. Geth however can be used in conjunction with `ethminer`, using the standalone miner as workers and `geth` as scheduler communicating via [JSON-RPC](https://github.com/ethereumproject/wiki/wiki/JSON-RPC). 
+The official Frontier release of `webchaind` only supports a CPU miner natively. We are working on a [GPU miner](https://github.com/ethereumproject/go-ethereum/tree/gpuminer), but it may not be available for the Frontier release. Geth however can be used in conjunction with `ethminer`, using the standalone miner as workers and `webchaind` as scheduler communicating via [JSON-RPC](https://github.com/ethereumproject/wiki/wiki/JSON-RPC). 
 
-The [C++ implementation of Ethereum](https://github.com/ethereumproject/cpp-ethereum/) (not officially released) however has a GPU miner. It can be used from `eth`, `AlethZero` (GUI) and `ethMiner` (the standalone miner). 
+The [C++ implementation of Webchain](https://github.com/ethereumproject/cpp-ethereum/) (not officially released) however has a GPU miner. It can be used from `eth`, `AlethZero` (GUI) and `ethMiner` (the standalone miner). 
 
 [You can install this](https://github.com/ethereumproject/cpp-ethereum/wiki/Installing-clients) via ppa on linux, brew tap on MacOS or from source. 
 
@@ -223,19 +223,19 @@ make install
 
 To set up GPU mining you need a coinbase account. It can be an account created locally or remotely. 
 
-### Using ethminer with geth
+### Using ethminer with webchaind
 
 ```
-geth account new
-geth --rpc --rpccorsdomain localhost 2>> geth.log &
+webchaind account new
+webchaind --rpc --rpccorsdomain localhost 2>> webchaind.log &
 ethminer -G  // -G for GPU, -M for benchmark
-tail -f geth.log
+tail -f webchaind.log
 ```
 
-`ethminer` communicates with geth on port 8545 (the default RPC port in geth). You can change this by giving the [`--rpcport` option](https://github.com/ethereumproject/go-ethereum/Command-Line-Options) to `geth`.
+`ethminer` communicates with webchaind on port 8545 (the default RPC port in webchaind). You can change this by giving the [`--rpcport` option](https://github.com/ethereumproject/go-ethereum/Command-Line-Options) to `webchaind`.
 Ethminer will find get on any port. Note that you need to set the CORS header with `--rpccorsdomain localhost`. You can also set port on `ethminer` with `-F http://127.0.0.1:3301`. Setting the ports is necessary if you want several instances mining on the same computer,  although this is somewhat pointless. If you are testing on a private cluster, we recommend you use CPU mining instead. 
 
-Also note that you do **not** need to give `geth` the `--mine` option or start the miner in the console unless you want to do CPU mining on TOP of GPU mining. 
+Also note that you do **not** need to give `webchaind` the `--mine` option or start the miner in the console unless you want to do CPU mining on TOP of GPU mining. 
 
 If the default for `ethminer` does not work try to specify the OpenCL device with: `--opencl-device X` where X is 0, 1, 2, etc.
 When running `ethminer` with `-M` (benchmark), you should see something like:
@@ -245,10 +245,10 @@ When running `ethminer` with `-M` (benchmark), you should see something like:
 
     Benchmarking on platform: { "platform": "Apple", "device": "Intel(R) Xeon(R) CPU E5-1620 v2 @ 3.70GHz", "version": "OpenCL 1.2 " }
 
-To debug `geth`:
+To debug `webchaind`:
 
 ```
-geth  --rpccorsdomain "localhost" --verbosity 6 2>> geth.log
+webchaind  --rpccorsdomain "localhost" --verbosity 6 2>> webchaind.log
 ```
 
 To debug the miner: 
@@ -258,7 +258,7 @@ make -DCMAKE_BUILD_TYPE=Debug -DETHASHCL=1 -DGUI=0
 gdb --args ethminer -G -M
 ```
 
-**Note** hashrate info is not available in `geth` when GPU mining. Check your hashrate with `ethminer`, `miner.hashrate` will always report 0. 
+**Note** hashrate info is not available in `webchaind` when GPU mining. Check your hashrate with `ethminer`, `miner.hashrate` will always report 0. 
 
 
 ### ethminer and eth
@@ -268,7 +268,7 @@ gdb --args ethminer -G -M
 ```
 eth -i -v 8 -j // -j for rpc
 ethminer -G -M // -G for GPU, -M for benchmark
-tail -f geth.log
+tail -f webchaind.log
 ```
 
 or you can use `eth` to GPU mine by itself:

@@ -1,6 +1,6 @@
 # Account types and transactions
 
-There are two types of accounts in Ethereum state:
+There are two types of accounts in Webchain state:
 * Normal or externally controlled accounts and
 * contracts, i.e., snippets of code, think a class.
 
@@ -26,7 +26,7 @@ Contracts can receive transfers just like externally controlled accounts, but th
 
 # Writing a contract
 
-Contracts live on the blockchain in an Ethereum-specific binary format (Ethereum Virtual Machine (=EVM) bytecode). However, contracts are typically written in some high level language such as [solidity](https://github.com/ethereumproject/wiki/wiki/Solidity-Tutorial) and then compiled into byte code to be uploaded on the blockchain.
+Contracts live on the blockchain in an Webchain-specific binary format (Webchain Virtual Machine (=EVM) bytecode). However, contracts are typically written in some high level language such as [solidity](https://github.com/ethereumproject/wiki/wiki/Solidity-Tutorial) and then compiled into byte code to be uploaded on the blockchain.
 
 Note that other languages also exist, notably [serpent](https://github.com/ethereumproject/wiki/wiki/Serpent) and [LLL](https://github.com/ethereumproject/cpp-ethereum/wiki/LLL). Legacy Mutan (an early c-like language) is no longer officially maintained.
 
@@ -35,14 +35,14 @@ Note that other languages also exist, notably [serpent](https://github.com/ether
 ### Solidity
 
 #### Docs and tutorials 
-* [Ethereum wiki tutorial](https://github.com/ethereumproject/wiki/wiki/Solidity-Tutorial)
-* [Solidity FAQ - Ethereum forum](https://forum.ethereum.org/discussion/1460/solidity-faq)
+* [Webchain wiki tutorial](https://github.com/ethereumproject/wiki/wiki/Solidity-Tutorial)
+* [Solidity FAQ - Webchain forum](https://forum.ethereum.org/discussion/1460/solidity-faq)
 * [The Solidity Programming Language · ethereum/wiki](https://github.com/ethereumproject/wiki/wiki/The-Solidity-Programming-Language)
-* [Ethereum ÐΞVcon-0: Solidity, Vision and Roadmap - YouTube Video](https://www.youtube.com/watch?v=DIqGDNPO5YM)
+* [Webchain ÐΞVcon-0: Solidity, Vision and Roadmap - YouTube Video](https://www.youtube.com/watch?v=DIqGDNPO5YM)
 * [Dapps for beginners](https://dappsforbeginners.wordpress.com/)
 * [Tutorial 1](https://forum.ethereum.org/discussion/1634/tutorial-1-your-first-contract/p1)
 * [Tutorial 2](https://forum.ethereum.org/discussion/1635/tutorial-2-rainbow-coin)
-* [Tutorial 3 (JavaScript API for Ethereum)](https://forum.ethereum.org/discussion/1636/tutorial-3-introduction-to-the-javascript-api) (Outdated)
+* [Tutorial 3 (JavaScript API for Webchain)](https://forum.ethereum.org/discussion/1636/tutorial-3-introduction-to-the-javascript-api) (Outdated)
 * [Solidity tutorial 1 by Eris Industries](https://eng.erisindustries.com/tutorials/2015/03/11/solidity-1/)
 * [Dapp tutorials by Andreas Olofsson (Eris Industries)](https://www.youtube.com/playlist?list=PL_kFomDrqPoZBu5uxd8OBGColQPYbuz3i)
 * [Eris Solidity resources](https://github.com/eris-ltd/solidity-resources)
@@ -50,8 +50,8 @@ Note that other languages also exist, notably [serpent](https://github.com/ether
 
 #### Examples
 * [a dapp listing](https://github.com/ethereumproject/wiki/wiki/FAQ#where-can-i-find-example-%C3%90apps)
-* [Solidity Contracts on Ethereum - Ether.Fund](https://ether.fund/contracts/solidity)
-* [Ethereum dapp bin](https://github.com/ethereumproject/dapp-bin/)
+* [Solidity Contracts on Webchain - Ether.Fund](https://ether.fund/contracts/solidity)
+* [Webchain dapp bin](https://github.com/ethereumproject/dapp-bin/)
 * [Solidity Standard Library](https://github.com/ethereumproject/wiki/wiki/Solidity-standard-library)
 * [Whisper chat Dapp](https://github.com/ethereumproject/meteor-dapp-whisper-chat-client/tree/master/dist/deploy) written in meteor
 * [order statistic tree](https://github.com/drcode/ethereum-order-statistic-tree) by Conrad Bars
@@ -68,17 +68,17 @@ Note that other languages also exist, notably [serpent](https://github.com/ether
 ## Contract/Dapp development environments and frameworks
 
 * [Mix standalone IDE](https://github.com/ethereumproject/wiki/wiki/Mix:-The-DApp-IDE) by ETHDEV
-* in-browser [Cosmo](http://meteor-dapp-cosmo.meteor.com) that connects to `geth` via RPC. By Nick Dodson
+* in-browser [Cosmo](http://meteor-dapp-cosmo.meteor.com) that connects to `webchaind` via RPC. By Nick Dodson
 * [embark framework](https://github.com/iurimatias/embark-framework/) by Iuri Mathias
 * [truffle](https://github.com/ConsenSys/truffle) by  Tim Coulter
 
 # Compiling a contract
 
-Contracts live on the blockchain in an Ethereum-specific binary format (Ethereum Virtual Machine (=EVM) bytecode). However, contracts are typically written in some high level language such as [solidity](https://github.com/ethereumproject/wiki/wiki/Solidity-Tutorial) and then compiled into byte code to be uploaded on the blockchain.
+Contracts live on the blockchain in an Webchain-specific binary format (Webchain Virtual Machine (=EVM) bytecode). However, contracts are typically written in some high level language such as [solidity](https://github.com/ethereumproject/wiki/wiki/Solidity-Tutorial) and then compiled into byte code to be uploaded on the blockchain.
 
-For the frontier release, `geth` supports solidity compilation through system call to `solc`, the command line [solidity compiler](https://github.com/ethereumproject/cpp-ethereum/tree/develop/solc) by Christian R. and Lefteris K. You can try [Solidity realtime compiler](https://chriseth.github.io/cpp-ethereum/) (by Christian R) or [Cosmo](http://meteor-dapp-cosmo.meteor.com) or [Mix](https://github.com/ethereumproject/wiki/wiki/Mix:-The-DApp-IDE). 
+For the frontier release, `webchaind` supports solidity compilation through system call to `solc`, the command line [solidity compiler](https://github.com/ethereumproject/cpp-ethereum/tree/develop/solc) by Christian R. and Lefteris K. You can try [Solidity realtime compiler](https://chriseth.github.io/cpp-ethereum/) (by Christian R) or [Cosmo](http://meteor-dapp-cosmo.meteor.com) or [Mix](https://github.com/ethereumproject/wiki/wiki/Mix:-The-DApp-IDE). 
 
-If you start up your `geth` node, you can check if the solidity compiler is available. This is what happens, if it is not:
+If you start up your `webchaind` node, you can check if the solidity compiler is available. This is what happens, if it is not:
 
 ```js
 > eth.compile.solidity("")
@@ -92,7 +92,7 @@ eth_compileSolidity method not available: solc (solidity compiler) not found
 After you found a way to install `solc`, you make sure it's in the path. If [`eth.getCompilers()`](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethgetcompilers) still does not find it (returns an empty array), you can set a custom path to the `solc` executable on the command line using th `solc` flag.
 
 ```
-geth --datadir ~/frontier/00 --solc /usr/local/bin/solc --natspec
+webchaind --datadir ~/frontier/00 --solc /usr/local/bin/solc --natspec
 ```
 
 You can also set this option at runtime via the console:
@@ -113,7 +113,7 @@ Let us take this simple contract source:
 
 This contract offers a unary method: called with a positive integer `a`, it returns `a * 7`. 
 
-You are ready to compile solidity code in the `geth` JS console using [`eth.compile.solidity`](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethcompilesolidity):
+You are ready to compile solidity code in the `webchaind` JS console using [`eth.compile.solidity`](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethcompilesolidity):
 
 ```js
 > contract = eth.compile.solidity(source).test
@@ -149,12 +149,12 @@ You are ready to compile solidity code in the `geth` JS console using [`eth.comp
 }
 ```
 
-The compiler is also available via [RPC](https://github.com/ethereumproject/wiki/wiki/JSON-RPC) and therefore via [web3.js](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethcompilesolidity) to any in-browser Ðapp connecting to `geth` via RPC/IPC.
+The compiler is also available via [RPC](https://github.com/ethereumproject/wiki/wiki/JSON-RPC) and therefore via [web3.js](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethcompilesolidity) to any in-browser Ðapp connecting to `webchaind` via RPC/IPC.
 
-The following example shows how you interface `geth` via JSON-RPC to use the compiler.
+The following example shows how you interface `webchaind` via JSON-RPC to use the compiler.
 
 ```
-./geth --datadir ~/eth/ --loglevel 6 --logtostderr=true --rpc --rpcport 8100 --rpccorsdomain '*' --mine console  2>> ~/eth/eth.log
+./webchaind --datadir ~/eth/ --loglevel 6 --logtostderr=true --rpc --rpcport 8100 --rpccorsdomain '*' --mine console  2>> ~/eth/eth.log
 curl -X POST --data '{"jsonrpc":"2.0","method":"eth_compileSolidity","params":["contract test { function multiply(uint a) returns(uint d) { return a * 7; } }"],"id":1}' http://127.0.0.1:8100
 ```
 
@@ -166,9 +166,9 @@ The compiler output for one source will give you contract objects each represent
   * `language`: contract language (Solidity, Serpent, LLL)
   * `languageVersion`: contract language version
   * `compilerVersion`: compiler version 
-  * `abiDefinition`: [Application Binary Interface Definition](https://github.com/ethereumproject/wiki/wiki/Ethereum-Contract-ABI)
-  * `userDoc`: [NatSpec user Doc](https://github.com/ethereumproject/wiki/wiki/Ethereum-Natural-Specification- Format)
-  * `developerDoc`: [NatSpec developer Doc](https://github.com/ethereumproject/wiki/wiki/Ethereum-Natural-Specification-Format)
+  * `abiDefinition`: [Application Binary Interface Definition](https://github.com/ethereumproject/wiki/wiki/Webchain-Contract-ABI)
+  * `userDoc`: [NatSpec user Doc](https://github.com/ethereumproject/wiki/wiki/Webchain-Natural-Specification- Format)
+  * `developerDoc`: [NatSpec developer Doc](https://github.com/ethereumproject/wiki/wiki/Webchain-Natural-Specification-Format)
 
 The immediate structuring of the compiler output (into `code` and `info`) reflects the two very different **paths of deployment**. 
 The compiled EVM code is sent off to the blockchain with a contract creation transaction while the rest (info) will ideally live on the decentralised cloud as publicly verifiable metadata complementing the code on the blockchain.
@@ -281,7 +281,7 @@ MyContract.new({from: primaryAccount, data: contract.code}, function(error, cont
 
 # Interacting with contracts
 
-[`eth.contract`](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethcontract) can be used to define a contract _class_ that will comply with the contract interface as described in its [ABI definition](https://github.com/ethereumproject/wiki/wiki/Ethereum-Contract-ABI).
+[`eth.contract`](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethcontract) can be used to define a contract _class_ that will comply with the contract interface as described in its [ABI definition](https://github.com/ethereumproject/wiki/wiki/Webchain-Contract-ABI).
 
 ```js
 var Multiply7 = eth.contract(contract.info.abiDefinition);
@@ -324,7 +324,7 @@ contract test {
 }
 ```
 
-The comment has expressions in between backticks which are to be evaluated at the time the transaction confirmation message is presented to the user. The variables that refer to parameters of method calls then are instantiated in accordance with the actual transaction data sent by the user (or the user's dapp). NatSpec support for confirmation notices is fully implemented in `geth`. NatSpec relies on both the abi definition as well as the userDoc component to generate the proper confirmations. Therefore in order to access that, the contract needs to have registered its contract info as described above.
+The comment has expressions in between backticks which are to be evaluated at the time the transaction confirmation message is presented to the user. The variables that refer to parameters of method calls then are instantiated in accordance with the actual transaction data sent by the user (or the user's dapp). NatSpec support for confirmation notices is fully implemented in `webchaind`. NatSpec relies on both the abi definition as well as the userDoc component to generate the proper confirmations. Therefore in order to access that, the contract needs to have registered its contract info as described above.
 
 Let us see a full example. As a very conscientious smart contract dev, you first create your contract and deploy according to the recommended steps above:
 
@@ -360,7 +360,7 @@ Now you are done as a dev, so swap seats as it were and pretend that you are a u
 You need to start the client with the `--natspec` flag to enable smart confirmations and contractInfo fetching. You can also set it on the console with `admin.startNatSpec()` and `admin.stopNatSpec()`.
 
 ```
-geth --natspec --unlock primary console 2>> /tmp/eth.log
+webchaind --natspec --unlock primary console 2>> /tmp/eth.log
 ```
 
 Now at the console type:
@@ -409,10 +409,10 @@ eth.resend(tx, newGasPrice, newGasLimit)
 Often you need to resort to a low level strategy of testing and debugging contracts and transactions.
 This section introduces some debug tools and practices you can use.
 In order to test contracts and transactions without real-word consequences, you best test it on a private blockchain. This can be achieved with configuring an alternative network id (select a unique integer) and/or disable peers. It is recommended practice that for testing you use an alternative data directory and ports so that you never even accidentally clash with your live running node (assuming that runs using the defaults.
-Starting your `geth` with in VM debug mode with profiling and highest logging verbosity level is recommended:
+Starting your `webchaind` with in VM debug mode with profiling and highest logging verbosity level is recommended:
 
 ```js
-geth --datadir ~/dapps/testing/00/ --port 30310 --rpcport 8110 --networkid 4567890 --nodiscover --maxpeers 0 --vmdebug --verbosity 6 --pprof --pprofport 6110 console 2>> ~/dapp/testint/00/00.log
+webchaind --datadir ~/dapps/testing/00/ --port 30310 --rpcport 8110 --networkid 4567890 --nodiscover --maxpeers 0 --vmdebug --verbosity 6 --pprof --pprofport 6110 console 2>> ~/dapp/testint/00/00.log
 ```
 
 Before you can submit any transactions, you need mine some ether on your private chain and for that you need an account. See the sections on [Mining](./Mining) and [Accounts](./Managing-Your-Accounts)
@@ -604,10 +604,10 @@ url = urlHint._url(contenthash);
 
 # Example script
 
-The example script below demonstrates most features discussed in this tutorial. You can run it with the [JSRE](./JavaScript-Console) as `geth js script.js 2>>geth.log` . If you want to run this test on a local private chain, then start geth with:
+The example script below demonstrates most features discussed in this tutorial. You can run it with the [JSRE](./JavaScript-Console) as `webchaind js script.js 2>>webchaind.log` . If you want to run this test on a local private chain, then start webchaind with:
 
 ```
-geth --maxpeers 0 --networkid 123456 --nodiscover --unlock primary js script.js 2>> geth.log
+webchaind --maxpeers 0 --networkid 123456 --nodiscover --unlock primary js script.js 2>> webchaind.log
 ```
 
 Note that `networkid` can be any arbitrary non-negative integer, 0 is always the live net.

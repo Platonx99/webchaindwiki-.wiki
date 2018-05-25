@@ -1,8 +1,8 @@
 # Introduction
 
-From version 1.4 geth has **_experimental_** support for pub/sub using subscriptions as defined in the JSON-RPC 2.0 specification. This allows clients to wait for events instead of polling for them.
+From version 1.4 webchaind has **_experimental_** support for pub/sub using subscriptions as defined in the JSON-RPC 2.0 specification. This allows clients to wait for events instead of polling for them.
 
-It works by subscribing to particular events. The node will return a subscription id. For each event that matches the subscription a notification with relevant data is send together with the subscription id.
+It works by subscribing to particular events. The node will return a subscription id. For each event that matches the subscription a notification with relevant data is send towebchainder with the subscription id.
 
 Example:
 
@@ -49,7 +49,7 @@ Subscriptions are cancelled with a regular RPC call with `eth_unsubscribe` as me
 # Supported subscriptions
 
 ## newBlocks (deprecated, see newHeads)
-From geth release 1.5 newBlocks is removed. Light clients won't download full blocks and thus cannot notify the client with full blocks. This subscription is succeeded by the newHeads subscription that only give header information back when the chain is extended with one block in case of a full client or header in case of a light client.
+From webchaind release 1.5 newBlocks is removed. Light clients won't download full blocks and thus cannot notify the client with full blocks. This subscription is succeeded by the newHeads subscription that only give header information back when the chain is extended with one block in case of a full client or header in case of a light client.
 
 Fires a notification each time a new block added to the chain, including chain reorganizations.
 

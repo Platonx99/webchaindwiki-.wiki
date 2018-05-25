@@ -1,12 +1,12 @@
 # mlog Spec v0.1.0
 
-The purpose of `mlog` is to enable programmatic reporting and analysis of geth behavior through machine-readable log files.
+The purpose of `mlog` is to enable programmatic reporting and analysis of webchaind behavior through machine-readable log files.
 
-> _Note on naming_: __mlog__ stands for `machine log`, and echoes the existing Google Log package `glog`, which is currently implemented as the primary user-facing logging system for geth.
+> _Note on naming_: __mlog__ stands for `machine log`, and echoes the existing Google Log package `glog`, which is currently implemented as the primary user-facing logging system for webchaind.
 
-### Usage across geth components
+### Usage across webchaind components
 
-An `mlog` instance of type `*logger.Logger` should be implemented separately for each geth component package, _eg_ `p2p`, `node`, `eth`... This allows us to keep the system modular, use component-specific log line prefixes, and "rollout" implementations for each package as the work is completed.
+An `mlog` instance of type `*logger.Logger` should be implemented separately for each webchaind component package, _eg_ `p2p`, `node`, `eth`... This allows us to keep the system modular, use component-specific log line prefixes, and "rollout" implementations for each package as the work is completed.
 
 The `mlog` implementation will begin with a focus on peer discovery, within package `p2p`.
 
@@ -29,7 +29,7 @@ Log levels should __not__ be used. In the code, this means all `mlog` verbosity 
 
 Log lines are intended to interact as efficiently as possible with both commercial and custom file parsing software.
 
-A guideline specification should be established as a common reference across geth components. This will build common language for placeholder names and suggestions for value ordering.
+A guideline specification should be established as a common reference across webchaind components. This will build common language for placeholder names and suggestions for value ordering.
 
 Each component `mlog` implementation should create and document a line format specification for each available log line. For example: _log lines should always begin with a value `$DATE`, where `$DATE` is of the form `%Y/%m/%d`_.
 
@@ -51,12 +51,12 @@ _Generally_:
 
 _Example_:
 ```
-/Users/ia/Library/EthereumClassic/mlogs/
+/Users/ia/Library/Webchain/mlogs/
 ```
 
 #### Files
 
-All geth components will log to the same file.
+All webchaind components will log to the same file.
 
 The file name should include an alphabetically-sortable timestamp. Each file name should be of the form:
 
@@ -67,11 +67,11 @@ _Generally_:
 
 _Example_:
 ```
-geth.mh.ia.mlog.20170731-154537.76710
+webchaind.mh.ia.mlog.20170731-154537.76710
 ```
 
 Log files should automatically include a header detailing
-available runtime and geth context information, for example:
+available runtime and webchaind context information, for example:
 
 ```
 Log file created at: 2017/08/03 09:30:36
@@ -108,7 +108,7 @@ This _does not imply_ that errors will not be logged OR that priority data can n
 
 ### Filesystem directory configuration
 
-- [ ] __Piggy-back existing flag__ `--log-dir`. For example, if `--log-dir=/var/log/geth-classic` flag is passed, then machine logs will be stored in `/var/log/geth-classic/mlog/`.
+- [ ] __Piggy-back existing flag__ `--log-dir`. For example, if `--log-dir=/var/log/webchaind-classic` flag is passed, then machine logs will be stored in `/var/log/webchaind-classic/mlog/`.
 - [x] __Create flag__ `--mlog-dir`.
 
 ### General log line formatting

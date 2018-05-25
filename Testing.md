@@ -31,7 +31,7 @@ Geth uses [sstephenson/bats: Bash Automated Testing System](sstephenson/bats: Ba
 Run the bats tests with:
 ```shell
 cd $GOPATH/src/github.com/ethereumproject/go-ethereum
-bats cmd/geth
+bats cmd/webchaind
 ```
 
 ### Ethtest
@@ -85,6 +85,6 @@ go test ./tests/block_test.go
 
 1. Load test JSON with
     ```shell
-    geth blocktest <pathToTheTestRepo>/BlockTests/bcRPC_API_Test.json RPC_API_Test rpc
+    webchaind blocktest <pathToTheTestRepo>/BlockTests/bcRPC_API_Test.json RPC_API_Test rpc
     ```
 2. Run rpc-tests (https://github.com/ethereumproject/rpc-tests#usage)

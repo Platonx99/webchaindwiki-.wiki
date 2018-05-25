@@ -2,9 +2,9 @@
   <img src="./wiki/images/ETC_LOGO_Full_Color_Black.png" width="150"/>
 </p>
 
-__Go-Ethereum__ is a Go language implementation of Ethereum Classic, supporting the _original_ blockchain and its philosophy of immutability,  censorship-resistance, and resilient distributed applications.
+__Go-Webchain__ is a Go language implementation of Webchain, supporting the _original_ blockchain and its philosophy of immutability,  censorship-resistance, and resilient distributed applications.
 
-:telescope: For __general information__ related to Ethereum Classic including:
+:telescope: For __general information__ related to Webchain including:
 
 - whitepaper
 - yellow paper
@@ -12,10 +12,10 @@ __Go-Ethereum__ is a Go language implementation of Ethereum Classic, supporting 
 - affiliated APIs
 - DAPP development guides
 
-... please see our [Ethereum Project Main Wiki](https://github.com/ethereumproject/wiki/wiki) or visit [our website](https://ethereumclassic.github.io).
+... please see our [Webchain Project Main Wiki](https://github.com/ethereumproject/wiki/wiki) or visit [our website](https://ethereumclassic.github.io).
 
 ### Geth
-The main Ethereum Classic client is called Geth (the old english third person singular conjugation of "to go". Quite appropriate given geth is written in [Go](https://golang.org/). Geth is a multipurpose command line tool that runs a full Ethereum Classic node. It offers three interfaces:
+The main Webchain client is called Geth (the old english third person singular conjugation of "to go". Quite appropriate given webchaind is written in [Go](https://golang.org/). Geth is a multipurpose command line tool that runs a full Webchain node. It offers three interfaces:
 
 - the [command line subcommands and options](./Command-Line-Options),
 - a [JSON-RPC](./JSON-RPC) server, and
@@ -23,9 +23,9 @@ The main Ethereum Classic client is called Geth (the old english third person si
 
 __Platforms:__ Supported Platforms are Linux, Mac, and Windows. In order to install Geth, please vist our [Releases Page](github.com/ethereumproject/go-ethereum/releases). Please consider reviewing our [Disclaimer Notice](./Disclaimer) before use.
 
-__License:__ The Ethereum Classic Core Protocol licensed under the [GNU Lesser General Public License 3.0](https://www.gnu.org/licenses/lgpl.html). All frontend client software (under [cmd](https://github.com/ethereumproject/go-ethereum/tree/master/cmd)) is licensed under the [GNU General Public License](https://www.gnu.org/copyleft/gpl.html).
+__License:__ The Webchain Core Protocol licensed under the [GNU Lesser General Public License 3.0](https://www.gnu.org/licenses/lgpl.html). All frontend client software (under [cmd](https://github.com/ethereumproject/go-ethereum/tree/master/cmd)) is licensed under the [GNU General Public License](https://www.gnu.org/copyleft/gpl.html).
 
-By installing and running `geth`, you can take part in the Ethereum Classic live network and
+By installing and running `webchaind`, you can take part in the Webchain live network and
 - mine real ether
 - transfer funds between addresses
 - create contracts and send transactions
@@ -38,10 +38,10 @@ By installing and running `geth`, you can take part in the Ethereum Classic live
 - [Contracts and Transactions](./Contracts-and-Transactions)
 
 ### Developers
-This is an open source project made by and for a passionate and [welcoming community](https://github.com/ethereumproject/volunteer). The ETCDEV team is lead by @splix, and __Go-Ethereum__'s lead developer is @whilei (who goes by @ia on Slack). Get yourself [an invitation to Slack](http://ethereumclassic.herokuapp.com/), read the [Contributing Guidelines](https://github.com/ethereumproject/rfc/blob/master/1/README.md), and [find or make an issue](https://github.com/ethereumproject/go-ethereum/issues).
+This is an open source project made by and for a passionate and [welcoming community](https://github.com/ethereumproject/volunteer). The ETCDEV team is lead by @splix, and __Go-Webchain__'s lead developer is @whilei (who goes by @ia on Slack). Get yourself [an invitation to Slack](http://ethereumclassic.herokuapp.com/), read the [Contributing Guidelines](https://github.com/ethereumproject/rfc/blob/master/1/README.md), and [find or make an issue](https://github.com/ethereumproject/go-ethereum/issues).
 
 #### Install dependencies and build
-Building and testing geth requires both Go >=1.8 and a C compiler.
+Building and testing webchaind requires both Go >=1.8 and a C compiler.
 
 > [Installing Go Wiki page](./Installing-Go)
 
@@ -50,15 +50,15 @@ Get set up:
 # Go get it! (get it? ;-)
 go get github.com/ethereumproject/go-ethereum/...
 
-# Install binary 'geth' to $GOPATH/bin:
+# Install binary 'webchaind' to $GOPATH/bin:
 # Note: You can run this command from $cwd.
 # Note: Ensure $GOPATH/bin is added to your $PATH.
-go install github.com/ethereumproject/go-ethereum/cmd/geth
-# Or, install all executables, including geth:
+go install github.com/ethereumproject/go-ethereum/cmd/webchaind
+# Or, install all executables, including webchaind:
 go install github.com/ethereumproject/go-ethereum/cmd/...
 
 # check it out!
-geth --help
+webchaind --help
 ```
 
 #### Testing
@@ -67,15 +67,15 @@ See the [Testing Wiki page](./Testing) for information on unit, integration, and
 #### Logging
 Geth outputs `stderr` to the console. Output from the console can be logged or redirected:
 ```
-geth 2>>geth.log
+webchaind 2>>webchaind.log
 ```
 
-Additionally, you may can use `--log-dir=PATH` to specify a directly in which geth will write it's logs to a timestamped file.
+Additionally, you may can use `--log-dir=PATH` to specify a directly in which webchaind will write it's logs to a timestamped file.
 
-You can also use `geth attach` to begin a Javascript console session with an already-running instance of geth; just use a second terminal.
+You can also use `webchaind attach` to begin a Javascript console session with an already-running instance of webchaind; just use a second terminal.
 
 #### Further
-- If you're integrating another application or service with geth:
+- If you're integrating another application or service with webchaind:
     + [Management API](./Management-APIs)
     + [JSON-RPC](./JSON-RPC)
     + [Contracts and Transactions](https://github.com/ethereumproject/wiki/wiki/Contracts-and-Transactions)
@@ -94,7 +94,7 @@ Non-sensitive bug reports are welcome on Github. Please always state the version
 
 ### Contributors
 
-Ethereum is joint work of ETCDEV and the community.
+Webchain is joint work of ETCDEV and the community.
 
 Name or blame = list of contributors:
 

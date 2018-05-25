@@ -1,45 +1,45 @@
 # JavaScript Runtime Environment
 
-Ethereum implements a **javascript runtime environment** (JSRE) that can be used in either interactive (console) or non-interactive (script) mode.
+Webchain implements a **javascript runtime environment** (JSRE) that can be used in either interactive (console) or non-interactive (script) mode.
 
-Ethereum's Javascript console exposes the full [web3 JavaScript Dapp API](https://github.com/ethereumproject/wiki/wiki/JavaScript-API) and the [admin API](./JavaScript-Console#javascript-console-api).
+Webchain's Javascript console exposes the full [web3 JavaScript Dapp API](https://github.com/ethereumproject/wiki/wiki/JavaScript-API) and the [admin API](./JavaScript-Console#javascript-console-api).
 
 ## Interactive use: the JSRE REPL  Console
 
-The `ethereum CLI` executable `geth` has a JavaScript console (a **Read, Evaluate & Print Loop** = REPL exposing the JSRE), which can be started with the `console` or `attach` subcommand. The `console` subcommands starts the geth node and then opens the console. The `attach` subcommand will not start the geth node but instead tries to open the console on a running geth instance.
+The `ethereum CLI` executable `webchaind` has a JavaScript console (a **Read, Evaluate & Print Loop** = REPL exposing the JSRE), which can be started with the `console` or `attach` subcommand. The `console` subcommands starts the webchaind node and then opens the console. The `attach` subcommand will not start the webchaind node but instead tries to open the console on a running webchaind instance.
 
 ```shell
-$ geth 2>>out.log console # redirect logs to a file and begin interactive console session
+$ webchaind 2>>out.log console # redirect logs to a file and begin interactive console session
 ```
 
 ```shell
-$ geth # terminal 1
-$ geth attach # terminal 2
+$ webchaind # terminal 1
+$ webchaind attach # terminal 2
 ```
 
-The attach node accepts an endpoint in case the geth node is running with a non default ipc endpoint or you would like to connect over the rpc interface.
+The attach node accepts an endpoint in case the webchaind node is running with a non default ipc endpoint or you would like to connect over the rpc interface.
 
-    $ geth attach ipc:/some/custom/path
-    $ geth attach http://191.168.1.1:8545
-    $ geth attach ws://191.168.1.1:8546
+    $ webchaind attach ipc:/some/custom/path
+    $ webchaind attach http://191.168.1.1:8545
+    $ webchaind attach ws://191.168.1.1:8546
 
-Note that by default the geth node doesn't start the http and weboscket service and not all functionality is provided over these interfaces due to security reasons. These defaults can be overridden when the `--rpcapi` and `--wsapi` arguments when the geth node is started, or with [admin.startRPC](admin_startRPC) and [admin.startWS](admin_startWS).
+Note that by default the webchaind node doesn't start the http and weboscket service and not all functionality is provided over these interfaces due to security reasons. These defaults can be overridden when the `--rpcapi` and `--wsapi` arguments when the webchaind node is started, or with [admin.startRPC](admin_startRPC) and [admin.startWS](admin_startWS).
 
 If you need log information, start with:
 
-    $ geth --verbosity 5 console 2>> /tmp/eth.log
+    $ webchaind --verbosity 5 console 2>> /tmp/eth.log
 
 Otherwise mute your logs, so that it does not pollute your console:
 
-    $ geth console 2>> /dev/null
+    $ webchaind console 2>> /dev/null
 
 or
 
-    $ geth --verbosity 0 console
+    $ webchaind --verbosity 0 console
 
 Geth has support to load custom JavaScript files into the console through the `--preload` argument. This can be used to load often used functions, setup web3 contract objects, or ...
 ```
-geth --preload "/my/scripts/folder/utils.js,/my/scripts/folder/contracts.js" console
+webchaind --preload "/my/scripts/folder/utils.js,/my/scripts/folder/contracts.js" console
 ```
 
 
@@ -47,14 +47,14 @@ geth --preload "/my/scripts/folder/utils.js,/my/scripts/folder/contracts.js" con
 
 It's also possible to execute files to the JavaScript interpreter. The `console` and `attach` subcommand accept the `--exec` argument which is a javascript statement.
 
-    $ geth --exec "eth.blockNumber" attach
+    $ webchaind --exec "eth.blockNumber" attach
 
-This prints the current block number of a running geth instance.
+This prints the current block number of a running webchaind instance.
 
 Or execute a local script with more complex statements on a remote node over http:
 
-    $ geth --exec 'loadScript("/tmp/checkbalances.js")' attach http://123.123.123.123:8545
-    $ geth --jspath "/tmp" --exec 'loadScript("checkbalances.js")' attach http://123.123.123.123:8545
+    $ webchaind --exec 'loadScript("/tmp/checkbalances.js")' attach http://123.123.123.123:8545
+    $ webchaind --jspath "/tmp" --exec 'loadScript("checkbalances.js")' attach http://123.123.123.123:8545
 
 Find an example script [here](./Contracts-and-Transactions#example-script)
 
@@ -69,7 +69,7 @@ The go-ethereum JSRE uses the [Otto JS VM](https://github.com/robertkrimen/otto)
 * "use strict" will parse, but does nothing.
 * The regular expression engine (re2/regexp) is not fully compatible with the ECMA5 specification.
 
-Note that the other known limitation of Otto (namely the lack of timers) is taken care of. Ethereum JSRE implements both `setTimeout` and `setInterval`. In addition to this, the console provides `admin.sleep(seconds)` as well as a "blocktime sleep" method `admin.sleepBlocks(number)`.
+Note that the other known limitation of Otto (namely the lack of timers) is taken care of. Webchain JSRE implements both `setTimeout` and `setInterval`. In addition to this, the console provides `admin.sleep(seconds)` as well as a "blocktime sleep" method `admin.sleepBlocks(number)`.
 
 Since `web3.js` uses the [`bignumber.js`](https://github.com/MikeMcl/bignumber.js) library (MIT Expat Licence), it is also autoloded.
 
@@ -84,16 +84,16 @@ Beside the official [DApp API](https://github.com/ethereumproject/wiki/wiki/JSON
 # How to
 It is possible to specify the set of API's which are offered over an interface with the `--${interface}api` command line argument for the go ethereum daemon. Where `${interface}` can be `rpc` for the `http` interface or `ipc` for an unix socket on unix or named pipe on Windows.
 
-For example, `geth --ipcapi "admin,eth,miner" --rpcapi "eth,web3"` will
+For example, `webchaind --ipcapi "admin,eth,miner" --rpcapi "eth,web3"` will
 * enable the admin, official DApp and miner API over the IPC interface
 * enable the eth and web3 API over the RPC interface
 
-Please note that offering an API over the `rpc` interface will give everyone access to the API who can access this interface (e.g. DApp's). So be careful which API's you enable. By default geth enables all API's over the `ipc` interface and only the eth,net and web3 API's over the `rpc` and `ws` interface.
+Please note that offering an API over the `rpc` interface will give everyone access to the API who can access this interface (e.g. DApp's). So be careful which API's you enable. By default webchaind enables all API's over the `ipc` interface and only the eth,net and web3 API's over the `rpc` and `ws` interface.
 
 To determine which API's an interface provides the `modules` transaction can be used, e.g. over an `ipc` interface on unix systems:
 
 ```
-echo '{"jsonrpc":"2.0","method":"rpc_modules","params":[],"id":1}' | socat -,ignoreeof  UNIX-CONNECT:$HOME/.ethereum/geth.ipc
+echo '{"jsonrpc":"2.0","method":"rpc_modules","params":[],"id":1}' | socat -,ignoreeof  UNIX-CONNECT:$HOME/.ethereum/webchaind.ipc
 ```
 will give all enabled modules including the version number:
 ```
@@ -110,7 +110,7 @@ will give all enabled modules including the version number:
     "rpc": "1.0",
     "txpool": "1.0",
     "web3": "1.0",
-    "geth": "1.0"
+    "webchaind": "1.0"
   }
 }
 
@@ -125,7 +125,7 @@ The different functions are split into multiple smaller logically grouped API's.
 
 * Console: `miner.start()`
 
-* IPC: `echo '{"jsonrpc":"2.0","method":"miner_start","params":[],"id":1}' | socat -,ignoreeof  UNIX-CONNECT:$HOME/.ethereum/geth.ipc`
+* IPC: `echo '{"jsonrpc":"2.0","method":"miner_start","params":[],"id":1}' | socat -,ignoreeof  UNIX-CONNECT:$HOME/.ethereum/webchaind.ipc`
 
 * RPC: `curl -X POST --data '{"jsonrpc":"2.0","method":"miner_start","params":[],"id":74}' localhost:8545`
 
@@ -133,7 +133,7 @@ With the number of THREADS as an arguments:
 
 * Console: `miner.start(4)`
 
-* IPC: `echo '{"jsonrpc":"2.0","method":"miner_start","params":["0x04"],"id":1}' | socat -,ignoreeof  UNIX-CONNECT:$HOME/.ethereum/geth.ipc`
+* IPC: `echo '{"jsonrpc":"2.0","method":"miner_start","params":["0x04"],"id":1}' | socat -,ignoreeof  UNIX-CONNECT:$HOME/.ethereum/webchaind.ipc`
 
 * RPC: `curl -X POST --data '{"jsonrpc":"2.0","method":"miner_start","params":["0x04"],"id":74}' localhost:8545`
 
@@ -143,8 +143,8 @@ With the number of THREADS as an arguments:
   * [sign](#eth-sign)
   * [pendingTransactions](#eth-pendingtransactions)
   * [resend](#eth-resend)
-* [geth](#geth)
-  * [getAddressTransactions](#geth-getAddressTransactions)
+* [webchaind](#webchaind)
+  * [getAddressTransactions](#webchaind-getAddressTransactions)
 * [admin](#admin)
   * [addPeer](#admin-addpeer)
   * [peers](#admin-peers)
@@ -252,11 +252,11 @@ Unlock the account with the given address, password and an optional duration (in
 
 ### Geth
 
-#### geth_getAddressTransactions
+#### webchaind_getAddressTransactions
 
 Returns transactions for an address.
 
-Usage requires address-transaction indexes using `geth --atxi` to enable and create indexes during chain sync/import, optionally  using `geth atxi-build` to index pre-existing chain data.
+Usage requires address-transaction indexes using `webchaind --atxi` to enable and create indexes during chain sync/import, optionally  using `webchaind atxi-build` to index pre-existing chain data.
 
 
 ##### Parameters
@@ -288,7 +288,7 @@ params: [
 
 ##### Example
 ```js
-> geth.getAddressTransactions("0xf4e6FeA8C10C05fe9E2C2FA7545e4c9dd3993a26", 0, 0, "tf", "sc", -1, -1, true)
+> webchaind.getAddressTransactions("0xf4e6FeA8C10C05fe9E2C2FA7545e4c9dd3993a26", 0, 0, "tf", "sc", -1, -1, true)
 
 ["0x148809a063efc39e66e35a27a72a82747905071bc2c3b7fc12370dd979eac650", "0x5649e7346ed868bde9ef3a532f8140aeb4171392d278da8e030b26540e248f8a", "0x11bc379dd4f42db7bce759e89dbfda8420fa489e785b1989374f719dac1923dd", "0xdc983ced410b96a95d9a27c9ed88c20ddf735c45797237a34c8f103bbad30caa", "0x58532fa1492a77df622fac57e5e4853f417dcbc3c92940c9df0a2bde72b303f9", "0x223c8589024914b293b92b1fbda08636dd1d3a121fc75532aaa046d579ff641d", "0xd5332daa2e8cb8621912ada4ce09bb1ed8d5831844f8260c4bd07e39677f1201", "0x15bced756880910783272beafc644b9d755291e9fa643ae7c305c6cae961fa26", "0x099e6323f5f9a09197fa5032a546f0f0706b3b8e31404e297e80fcea89210ccd", "0xb5c8b065561e1ee144c2999786accdb5626c10b31c691e01b3c94f22380c0143", "0x743156d73d92595d6005124b6130e4ed85e52312af08aa1303e7ea53741c8cff", "0x38d4128c12c1c4b7a0aab8ab028f95860e2a5a5deb4cd9c992d6cea5f3c45c2b", "0xf87d4e67aa21fda8e749fbedf2e6a6f9bb499d9e4f94e2faae65b473718d6905", "0x4aa8bb43108488e247d52e57ae50ba115b5e95452b89aa4cee92458cb2c9e148", "0x13dc8baa1f4bc0076095e7d73a9aa22e049a30e064e7ea13b34d1498f108730c", "0x351f388bd8271feef0b3b81dcbc500b1f8a0b16064722fca76612a6d04e37378", "0x02ecebe4cc15179991c202b249f358bbc81c26613c66d16bdcc201a550557a7b", "0xd5a50c70909b9f494495449df6cd3e3f5621de41ff5ab4174b066b61468ddbcc"]
 ```
@@ -332,7 +332,7 @@ information on the node.
 ```
 > admin.nodeInfo
 {
-   Name: 'Ethereum(G)/v0.9.36/darwin/go1.4.1',
+   Name: 'Webchain(G)/v0.9.36/darwin/go1.4.1',
    NodeUrl: 'enode://c32e13952965e5f7ebc85b02a2eb54b09d55f553161c6729695ea34482af933d0a4b035efb5600fc5c3ea9306724a8cbd83845bb8caaabe0b599fc444e36db7e@89.42.0.12:30303',
    NodeID: '0xc32e13952965e5f7ebc85b02a2eb54b09d55f553161c6729695ea34482af933d0a4b035efb5600fc5c3ea9306724a8cbd83845bb8caaabe0b599fc444e36db7e',
    IP: '89.42.0.12',
@@ -351,7 +351,7 @@ To connect to a node, use the [enode-format](https://github.com/ethereumproject/
 
     admin.addPeer(nodeURL)
 
-Pass a `nodeURL` to connect a to a peer on the network. The `nodeURL` needs to be in [enode URL format](https://github.com/ethereumproject/wiki/wiki/enode-url-format). geth will maintain the connection until it
+Pass a `nodeURL` to connect a to a peer on the network. The `nodeURL` needs to be in [enode URL format](https://github.com/ethereumproject/wiki/wiki/enode-url-format). webchaind will maintain the connection until it
 shuts down and attempt to reconnect if the connection drops intermittently.
 
 You can find out your own node URL by using [nodeInfo](#adminnodeinfo) or looking at the logs when the node boots up e.g.:
@@ -384,7 +384,7 @@ an array of objects with information about connected peers.
 
 ```
 > admin.peers
-[ { ID: '0x6cdd090303f394a1cac34ecc9f7cda18127eafa2a3a06de39f6d920b0e583e062a7362097c7c65ee490a758b442acd5c80c6fce4b148c6a391e946b45131365b', Name: 'Ethereum(G)/v0.9.0/linux/go1.4.1', Caps: 'eth/56, shh/2', RemoteAddress: '54.169.166.226:30303', LocalAddress: '10.1.4.216:58888' } { ID: '0x4f06e802d994aaea9b9623308729cf7e4da61090ffb3615bc7124c5abbf46694c4334e304be4314392fafcee46779e506c6e00f2d31371498db35d28adf85f35', Name: 'Mist/v0.9.0/linux/go1.4.2', Caps: 'eth/58, shh/2', RemoteAddress: '37.142.103.9:30303', LocalAddress: '10.1.4.216:62393' } ]
+[ { ID: '0x6cdd090303f394a1cac34ecc9f7cda18127eafa2a3a06de39f6d920b0e583e062a7362097c7c65ee490a758b442acd5c80c6fce4b148c6a391e946b45131365b', Name: 'Webchain(G)/v0.9.0/linux/go1.4.1', Caps: 'eth/56, shh/2', RemoteAddress: '54.169.166.226:30303', LocalAddress: '10.1.4.216:58888' } { ID: '0x4f06e802d994aaea9b9623308729cf7e4da61090ffb3615bc7124c5abbf46694c4334e304be4314392fafcee46779e506c6e00f2d31371498db35d28adf85f35', Name: 'Mist/v0.9.0/linux/go1.4.2', Caps: 'eth/58, shh/2', RemoteAddress: '37.142.103.9:30303', LocalAddress: '10.1.4.216:62393' } ]
 ```
 ***
 
@@ -533,7 +533,7 @@ directory on success
 
 ```javascript
 admin.datadir
-'/Users/username/Library/Ethereum'
+'/Users/username/Library/Webchain'
 ```
 
 ***

@@ -9,7 +9,7 @@ To offer these APIs over the Geth RPC endpoints, please specify them with the `-
 command line argument (where `${interface}` can be `rpc` for the HTTP endpoint, `ws` for the WebSocket
 endpoint and `ipc` for the unix socket (Unix) or named pipe (Windows) endpoint).
 
-For example: `geth --ipcapi admin,eth,miner --rpcapi eth,web3 --rpc`
+For example: `webchaind --ipcapi admin,eth,miner --rpcapi eth,web3 --rpc`
 
 * Enables the admin, official DApp and miner API over the IPC interface
 * Enables the official DApp and web3 API over the HTTP interface
@@ -25,7 +25,7 @@ To determine which APIs an interface provides, the `modules` JSON-RPC method can
 example over an `ipc` interface on unix systems:
 
 ```
-echo '{"jsonrpc":"2.0","method":"modules","params":[],"id":1}' | nc -U $datadir/geth.ipc
+echo '{"jsonrpc":"2.0","method":"modules","params":[],"id":1}' | nc -U $datadir/webchaind.ipc
 ```
 
 will give all enabled modules including the version number:
@@ -62,7 +62,7 @@ can easily be converted to an RPC request.
 
 * Console: `miner.start()`
 
-* IPC: `echo '{"jsonrpc":"2.0","method":"miner_start","params":[],"id":1}' | nc -U $datadir/geth.ipc`
+* IPC: `echo '{"jsonrpc":"2.0","method":"miner_start","params":[],"id":1}' | nc -U $datadir/webchaind.ipc`
 
 * HTTP: `curl -X POST --data '{"jsonrpc":"2.0","method":"miner_start","params":[],"id":74}' localhost:8545`
 
@@ -70,7 +70,7 @@ With the number of THREADS as an arguments:
 
 * Console: `miner.start(4)`
 
-* IPC: `echo '{"jsonrpc":"2.0","method":"miner_start","params":[4],"id":1}' | nc -U $datadir/geth.ipc`
+* IPC: `echo '{"jsonrpc":"2.0","method":"miner_start","params":[4],"id":1}' | nc -U $datadir/webchaind.ipc`
 
 * HTTP: `curl -X POST --data '{"jsonrpc":"2.0","method":"miner_start","params":[4],"id":74}' localhost:8545`
 
@@ -967,7 +967,7 @@ Returns the address of the new account.
 
 ### personal_listAccounts
 
-Returns all the Ethereum account addresses of all keys
+Returns all the Webchain account addresses of all keys
 in the key store.
 
 | Client    | Method invocation                                   |
@@ -998,7 +998,7 @@ Generates a new private key and stores it in the key store directory.
 The key file is encrypted with the given passphrase.
 Returns the address of the new account.
 
-At the geth console, `newAccount` will prompt for a passphrase when 
+At the webchaind console, `newAccount` will prompt for a passphrase when 
 it is not supplied as the argument.
 
 | Client    | Method invocation                                       |
@@ -1032,7 +1032,7 @@ the passphrase interactively.
 
 The unencrypted key will be held in memory until the unlock duration expires.
 If the unlock duration defaults to 300 seconds. An explicit duration
-of zero seconds unlocks the key until geth exits.
+of zero seconds unlocks the key until webchaind exits.
 
 The account can be used with `eth_sign` and `eth_sendTransaction` while it is unlocked.
  

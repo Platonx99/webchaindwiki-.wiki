@@ -21,10 +21,10 @@ Machine logging is _disabled_ by default. To enable it, use `--mlog=[kv|json|pla
 
 ### Directory and files
 
-Machine log files are automatically generated in the `/mlogs` subdirectory of the chain data directory of the running geth instance, for example:
+Machine log files are automatically generated in the `/mlogs` subdirectory of the chain data directory of the running webchaind instance, for example:
 
 ```
-$HOME/Library/EthereumClassic/mainnet/mlogs/
+$HOME/Library/Webchain/mainnet/mlogs/
 ```
 
 To customize this location, use `--mlog-dir=/path/to/mlogs`, where `/path/to/mlogs` may be an absolute or relative path to a directory. This directory will be created if it doesn't exist.
@@ -33,19 +33,19 @@ Machine log file names include context and time information. The latest
 mlog file will be symlinked as `<programname>.log`. For example:
 
 ```
--rw-r--r-- 1 ia staff  22K Mar  6 13:39 geth.mlog.yANl.20180306-133841.90181.log
--rw-r--r-- 1 ia staff  17K Mar  6 13:52 geth.mlog.xjrm.20180306-135219.92948.log
--rw-r--r-- 1 ia staff  44M Mar  7 13:43 geth.mlog.UXKo.20180307-133949.19013.log
--rw-r--r-- 1 ia staff 4.0M Mar  8 00:35 geth.mlog.XVlB.20180308-003542.55744.log
--rw-r--r-- 1 ia staff 4.0M Mar  8 00:36 geth.mlog.XVlB.20180308-003628.56020.log
-lrwxr-xr-x 1 ia staff   40 Mar  8 00:36 geth.log -> geth.mlog.XVlB.20180308-003644.56179.log
--rw-r--r-- 1 ia staff 4.0M Mar  8 00:36 geth.mlog.XVlB.20180308-003644.56179.log
+-rw-r--r-- 1 ia staff  22K Mar  6 13:39 webchaind.mlog.yANl.20180306-133841.90181.log
+-rw-r--r-- 1 ia staff  17K Mar  6 13:52 webchaind.mlog.xjrm.20180306-135219.92948.log
+-rw-r--r-- 1 ia staff  44M Mar  7 13:43 webchaind.mlog.UXKo.20180307-133949.19013.log
+-rw-r--r-- 1 ia staff 4.0M Mar  8 00:35 webchaind.mlog.XVlB.20180308-003542.55744.log
+-rw-r--r-- 1 ia staff 4.0M Mar  8 00:36 webchaind.mlog.XVlB.20180308-003628.56020.log
+lrwxr-xr-x 1 ia staff   40 Mar  8 00:36 webchaind.log -> webchaind.mlog.XVlB.20180308-003644.56179.log
+-rw-r--r-- 1 ia staff 4.0M Mar  8 00:36 webchaind.mlog.XVlB.20180308-003644.56179.log
 ```
 
 Log files are automatically rotated when they reach approximately 3 megabytes in size,
-and a new file is generated each time geth is started.
+and a new file is generated each time webchaind is started.
 
-In the example above, `XVlB` and `UXKo` are "session" identifiers. A new session identifier is created each time geth starts, and the session identifier value is included in each log line.
+In the example above, `XVlB` and `UXKo` are "session" identifiers. A new session identifier is created each time webchaind starts, and the session identifier value is included in each log line.
 
 
 ### Line structure
@@ -107,12 +107,12 @@ from.udp_address=123.45.67.89:30303 from.id=7909d51011d8a153 ping.bytes_transfer
 An example configuration for parsing key-value logs using Filebeat with an ELK (Elasticsearch, Logstash, Kibana) stack might look something like this:
 
 ```yml
-# filebeath.geth.mlog.json
+# filebeath.webchaind.mlog.json
 filebeat.prospectors:
 - input_type: log
   paths:
   # can also use wildcards, eg. *.log
-    - /Users/ia/Library/EthereumClassic/mlogs/geth.log
+    - /Users/ia/Library/Webchain/mlogs/webchaind.log
   symlinks: true
 output.logstash:
   hosts: ["localhost:5043"]
@@ -181,11 +181,11 @@ the line will prefer a format like:
 An example configuration for parsing JSON logs using Filebeat with an ELK (Elasticsearch, Logstash, Kibana) stack might look something like this:
 
 ```yml
-# filebeat.geth.mlog.json.yml
+# filebeat.webchaind.mlog.json.yml
 filebeat.prospectors:
 - input_type: log
   paths:
-    - /Users/ia/Library/EthereumClassic/mlogs/geth.log
+    - /Users/ia/Library/Webchain/mlogs/webchaind.log
   symlinks: true
   json.message_key: event
   json.keys_under_root: true
@@ -924,7 +924,7 @@ _8 detail values_:
 ----
 
 #### CLIENT START SESSION
-Called when the geth client starts up.
+Called when the webchaind client starts up.
 
 __Key value__:
 ```
@@ -958,7 +958,7 @@ _10 detail values_:
 ----
 
 #### CLIENT STOP SESSION
-Called when the geth client shuts down because of an interceptable signal, eg. SIGINT.
+Called when the webchaind client shuts down because of an interceptable signal, eg. SIGINT.
 
 __Key value__:
 ```

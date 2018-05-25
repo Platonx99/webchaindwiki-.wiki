@@ -1,7 +1,7 @@
 **[Please note, events are not yet implemented as they need some RPC subscription
 features that are still under review. They will hopefully get pushed out in a few days.]**
 
-The original roadmap and/or dream of the Ethereum platform was to provide a solid, high
+The original roadmap and/or dream of the Webchain platform was to provide a solid, high
 performing client implementation of the consensus protocol in various languages, which
 would provide an RPC interface for JavaScript DApps to communicate with, pushing towards
 the direction of the Mist browser, through which users can interact with the blockchain.
@@ -12,13 +12,13 @@ it eludes the server side (backend, fully automated, devops) use cases where Jav
 usually not the language of choice given its dynamic nature.
 
 This page introduces the concept of server side native Dapps: Go language bindings to any
-Ethereum contract that is compile time type safe, highly performant and best of all, can
+Webchain contract that is compile time type safe, highly performant and best of all, can
 be generated fully automatically from a contract ABI and optionally the EVM bytecode.
 
 *This page is written in a more beginner friendly tutorial style to make it easier for
 people to start out with writing Go native Dapps. The used concepts will be introduced
 gradually as a developer would need/encounter them. However, we do assume the reader
-is familiar with Ethereum in general, has a fair understanding of Solidity and can code
+is familiar with Webchain in general, has a fair understanding of Solidity and can code
 Go.*
 
 ## Token contract 
@@ -27,21 +27,21 @@ To avoid falling into the fallacy of useless academic examples, we're going to t
 official [Token contract](https://ethereum.org/token) as the base for introducing the Go
 native bindings. If you're unfamiliar with the contract, skimming the linked page should
 probably be enough, the details aren't relevant for now. *In short the contract implements
-a custom token that can be deployed on top of Ethereum.* To make sure this tutorial doesn't
+a custom token that can be deployed on top of Webchain.* To make sure this tutorial doesn't
 go stale if the linked website changes, the Solidity source code of the Token contract is
 also available at [`token.sol`](https://gist.github.com/karalabe/08f4b780e01c8452d989).
 
 ### Go binding generator
 
-Interacting with a contract on the Ethereum blockchain from Go (or any other language for
-a matter of fact) is already possible via the RPC interfaces exposed by Ethereum clients.
+Interacting with a contract on the Webchain blockchain from Go (or any other language for
+a matter of fact) is already possible via the RPC interfaces exposed by Webchain clients.
 However, writing the boilerplate code that translates decent Go language constructs into
 RPC calls and back is extremely time consuming and also extremely brittle: implementation
 bugs can only be detected during runtime and it's almost impossible to evolve a contract
 as even a tiny change in Solidity can be painful to port over to Go.
 
 To avoid all this mess, the go-ethereum implementation introduces a source code generator
-that can convert Ethereum ABI definitions into easy to use, type-safe Go packages. Assuming
+that can convert Webchain ABI definitions into easy to use, type-safe Go packages. Assuming
 you have a valid Go development environment set up, `godep` installed and the go-ethereum
 repository checked out correctly, you can build the generator with:
 
@@ -52,7 +52,7 @@ $ godep go install ./cmd/abigen
 
 ### Generating the bindings
 
-The single essential thing needed to generate a Go binding to an Ethereum contract is the
+The single essential thing needed to generate a Go binding to an Webchain contract is the
 contract's ABI definition `JSON` file. For our `Token` contract tutorial you can obtain this
 either by compiling the Solidity code yourself (e.g. via @chriseth's [online Solidity compiler](https://chriseth.github.io/browser-solidity/)), or you can download our pre-compiled [`token.abi`](https://gist.github.com/karalabe/b8dfdb6d301660f56c1b).
 
@@ -73,12 +73,12 @@ This will generate a type-safe Go binding for the Token contract. The generated 
 look something like [`token.go`](https://gist.github.com/karalabe/5839509295afa4f7e2215bc4116c7a8f),
 but please generate your own as this will change as more work is put into the generator.
 
-### Accessing an Ethereum contract
+### Accessing an Webchain contract
 
 To interact with a contract deployed on the blockchain, you'll need to know the `address`
-of the contract itself, and need to specify a `backend` through which to access Ethereum.
+of the contract itself, and need to specify a `backend` through which to access Webchain.
 The binding generator provides out of the box an RPC backend through which you can attach
-to an existing Ethereum node via IPC, HTTP or WebSockets.
+to an existing Webchain node via IPC, HTTP or WebSockets.
 
 We'll use the foundation's [Unicorn](https://ethereum.org/donate) token contract deployed
 on the testnet to demonstrate calling contract methods. It is deployed at the address
@@ -102,9 +102,9 @@ import (
 
 func main() {
 	// Create an IPC based RPC connection to a remote node
-	conn, err := rpc.NewIPCClient("/home/karalabe/.ethereum/testnet/geth.ipc")
+	conn, err := rpc.NewIPCClient("/home/karalabe/.ethereum/testnet/webchaind.ipc")
 	if err != nil {
-		log.Fatalf("Failed to connect to the Ethereum client: %v", err)
+		log.Fatalf("Failed to connect to the Webchain client: %v", err)
 	}
 	// Instantiate the contract and display its name
 	token, err := NewToken(common.HexToAddress("0x21e6fc92f93c8a1bb41e2be64b4e1f88a54d3576"), backends.NewRPCBackend(conn))
@@ -132,13 +132,13 @@ is a `*bind.CallOpts` type, which can be used to fine tune the call.
  * `Pending`: Whether to access pending contract state or the current stable one
  * `GasLimit`: Place a limit on the computing resources the call might consume
 
-### Transacting with an Ethereum contract
+### Transacting with an Webchain contract
 
 Invoking a method that changes contract state (i.e. transacting) is a bit more involved,
 as a live transaction needs to be authorized and broadcast into the network. **Opposed
 to the conventional way of storing accounts and keys in the node we attach to, Go bindings
 require signing transactions locally and do not delegate this to a remote node.** This is
-done so to facilitate the general direction of the Ethereum community where accounts are
+done so to facilitate the general direction of the Webchain community where accounts are
 kept private to DApps, and not shared (by default) between them.
 
 Thus to allow transacting with a contract, your code needs to implement a method that
@@ -168,9 +168,9 @@ const key = `paste the contents of your *testnet* key json here`
 
 func main() {
 	// Create an IPC based RPC connection to a remote node and instantiate a contract binding
-	conn, err := rpc.NewIPCClient("/home/karalabe/.ethereum/testnet/geth.ipc")
+	conn, err := rpc.NewIPCClient("/home/karalabe/.ethereum/testnet/webchaind.ipc")
 	if err != nil {
-		log.Fatalf("Failed to connect to the Ethereum client: %v", err)
+		log.Fatalf("Failed to connect to the Webchain client: %v", err)
 	}
 	token, err := NewToken(common.HexToAddress("0x21e6fc92f93c8a1bb41e2be64b4e1f88a54d3576"), backends.NewRPCBackend(conn))
 	if err != nil {
@@ -247,10 +247,10 @@ session.Name()
 session.Transfer("0x0000000000000000000000000000000000000000"), big.NewInt(1))
 ```
 
-### Deploying contracts to Ethereum
+### Deploying contracts to Webchain
 
 Interacting with existing contracts is nice, but let's take it up a notch and deploy
-a brand new contract onto the Ethereum blockchain! To do so however, the contract ABI
+a brand new contract onto the Webchain blockchain! To do so however, the contract ABI
 we used to generate the binding is not enough. We need the compiled bytecode too to
 allow deploying it.
 
@@ -266,10 +266,10 @@ $ abigen --abi token.abi --pkg main --type Token --out token.go --bin token.bin
 This will generate something similar to [`token.go`](https://gist.github.com/karalabe/2153b087c1f80f651fd87dd4c439fac4).
 If you quickly skim this file, you'll find an extra `DeployToken` function that was just
 injected compared to the previous code. Beside all the parameters specified by Solidity,
-it also needs the usual authorization options to deploy the contract with and the Ethereum
+it also needs the usual authorization options to deploy the contract with and the Webchain
 backend to deploy the contract through.
 
-Putting it all together would result in:
+Putting it all towebchainder would result in:
 
 ```go
 package main
@@ -290,9 +290,9 @@ const key = `paste the contents of your *testnet* key json here`
 
 func main() {
 	// Create an IPC based RPC connection to a remote node and an authorized transactor
-	conn, err := rpc.NewIPCClient("/home/karalabe/.ethereum/testnet/geth.ipc")
+	conn, err := rpc.NewIPCClient("/home/karalabe/.ethereum/testnet/webchaind.ipc")
 	if err != nil {
-		log.Fatalf("Failed to connect to the Ethereum client: %v", err)
+		log.Fatalf("Failed to connect to the Webchain client: %v", err)
 	}
 	auth, err := bind.NewTransactor(strings.NewReader(key), "my awesome super secret password")
 	if err != nil {
@@ -318,7 +318,7 @@ func main() {
 ```
 
 And the code performs as expected: it requests the creation of a brand new Token contract
-on the Ethereum blockchain, which we can either wait for to be mined or as in the above code
+on the Webchain blockchain, which we can either wait for to be mined or as in the above code
 start calling methods on it in the pending state :)
 
 ```
@@ -356,8 +356,8 @@ Token solidity file results in [`token.go`](https://gist.github.com/karalabe/c22
 
 ### Project integration (i.e. `go generate`)
 
-The `abigen` command was made in such a way as to play beautifully together with existing
-Go toolchains: instead of having to remember the exact command needed to bind an Ethereum
+The `abigen` command was made in such a way as to play beautifully towebchainder with existing
+Go toolchains: instead of having to remember the exact command needed to bind an Webchain
 contract into a Go project, we can leverage `go generate` to remember all the nitty-gritty
 details.
 
@@ -373,7 +373,7 @@ source tree via `go generate ./...`), and it will correctly generate the new bin
 
 ## Blockchain simulator
 
-Being able to deploy and access already deployed Ethereum contracts from within native Go
+Being able to deploy and access already deployed Webchain contracts from within native Go
 code is an extremely powerful feature, but there is one facet with developing native code
 that not even the testnet lends itself well to: *automatic unit testing*. Using go-ethereum
 internal constructs it's possible to create test chains and verify them, but it is unfeasible

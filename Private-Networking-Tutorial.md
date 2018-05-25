@@ -2,7 +2,7 @@ This page describes how to set up a local cluster of nodes, advise how to make i
 
 A fully controlled ethereum network is useful as a backend for network integration testing (e.g. core developers working on issues related to networking/blockchain synching/message propagation, etc), or DAPP developers testing multi-block and multi-user scenarios.
 
-We assume you've been able to build `geth` following the [install and build instructions](./home#Developers).
+We assume you've been able to build `webchaind` following the [install and build instructions](./home#Developers).
 
 ## Private network 
 
@@ -17,23 +17,23 @@ An external chain configuration file is recommended in order to ensure, persist,
 For the sake of example, we'll set up a private network called "__privatenet__."
 
 #### Overview
-Chains can be configured and customized via a JSON file `datadir/privatenet/chain.json`. With a valid config, you can then use `geth --chain=privatenet` to toggle the implementation of that chain. 
+Chains can be configured and customized via a JSON file `datadir/privatenet/chain.json`. With a valid config, you can then use `webchaind --chain=privatenet` to toggle the implementation of that chain. 
 
 #### Customize `chain.json`
-If you run `geth --chain=privatenet` _without_ having set up a configuration file, geth will help you out a little:
+If you run `webchaind --chain=privatenet` _without_ having set up a configuration file, webchaind will help you out a little:
 ```
-$ geth --data-dir $HOME/eth/privatenet1 --chain privatenet
+$ webchaind --data-dir $HOME/eth/privatenet1 --chain privatenet
 
-F0611 20:44:25.302614 cmd/geth/flag.go:629] chain config not found: /Users/ia/eth/privatenet1/privatenet/chain.json
+F0611 20:44:25.302614 cmd/webchaind/flag.go:629] chain config not found: /Users/ia/eth/privatenet1/privatenet/chain.json
         It looks like you haven't set up your custom chain yet...
         Here's a possible workflow for that:
 
-        $ geth --chain morden dump-chain-config /Users/ia/eth/privatenet1/privatenet/chain.json
+        $ webchaind --chain morden dump-chain-config /Users/ia/eth/privatenet1/privatenet/chain.json
         $ sed -i.bak s/morden/privatenet/ /Users/ia/eth/privatenet1/privatenet/chain.json
         $ vi /Users/ia/eth/privatenet1/privatenet/chain.json # <- make your customizations
 ```
 
-Here, geth suggests to use `morden`'s chain dump; this is only because it's a _lot_ smaller than `mainnet` (with 4 genesis allocations instead of thousands).
+Here, webchaind suggests to use `morden`'s chain dump; this is only because it's a _lot_ smaller than `mainnet` (with 4 genesis allocations instead of thousands).
 
 Please see the [README#Operating a private/custom network](https://github.com/ethereumproject/go-ethereum/blob/master/README.md#operating-a-privatecustom-network) for detailed information about each configurable JSON field.
 
@@ -50,13 +50,13 @@ In order to run multiple ethereum nodes locally, you have to make sure:
 
 Start the first node. For this example, we'll make `port` explicit and disable the ipc interface:
 ```bash
-geth --datadir="$HOME/eth/privatenet1"\
+webchaind --datadir="$HOME/eth/privatenet1"\
   --chain privatenet \
   --verbosity 6 \
   --ipc-disable \
   --port 30301 \
   --rpc-port 8101 \
-  console 2>> $HOME/geth-privatenet-node-01.log
+  console 2>> $HOME/webchaind-privatenet-node-01.log
 ```
 
 We started the node with the __console__ (redirecting stderr output), so that we can grab the enode url for instance:
@@ -80,18 +80,18 @@ Now you can launch a second node with:
 ```bash
 cp -a $HOME/eth/privatenet1 $HOME/eth/privatenet2
 
-geth --datadir="$HOME/eth/privatenet2" \
+webchaind --datadir="$HOME/eth/privatenet2" \
   --chain privatenet \
   --verbosity 6 \
   --ipcdisable \
   --port 30302 \
   --rpcport 8102 \
-  console 2>> $HOME/geth-privatenet-node-02.log 
+  console 2>> $HOME/webchaind-privatenet-node-02.log 
 ```
 
 To connect this instance to the previously started node, you can add it as a peer from the console with `admin.addPeer(enodeUrlOfFirstInstance)`.
 
-Test the connection by typing in either geth console:
+Test the connection by typing in either webchaind console:
 
 ```javascript
 > net.listening
@@ -105,11 +105,11 @@ true
 ## Local cluster
 
 As an extention of the above, you can spawn a local cluster of nodes easily. It can also be scripted including account creation which is needed for mining. 
-See [`gethcluster.sh`](https://github.com/ethersphere/eth-utils) script, and the README there for usage and examples.
+See [`webchaindcluster.sh`](https://github.com/ethersphere/eth-utils) script, and the README there for usage and examples.
 
 ## Monitoring your nodes
 
-[This page](https://github.com/ethereumproject/wiki/wiki/Network-Status) describes how to use the [The Ethereum (centralised) network status monitor (known sometimes as "eth-netstats")](http://stats.ethdev.com) to monitor your nodes.
+[This page](https://github.com/ethereumproject/wiki/wiki/Network-Status) describes how to use the [The Webchain (centralised) network status monitor (known sometimes as "eth-netstats")](http://stats.ethdev.com) to monitor your nodes.
 
 [This page](./Setting-up-monitoring-on-local-cluster) or [this README](https://github.com/ethersphere/eth-utils) 
 describes how you set up your own monitoring service for a (private or public) local cluster.

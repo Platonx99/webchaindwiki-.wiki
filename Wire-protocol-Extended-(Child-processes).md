@@ -1,4 +1,4 @@
-Ethereum Child processes allow any node to connect to an existing node and share it's parent process to handle all network communication and data persisting. This will allow for multiple Ethereum light nodes on the same host with full access to the block chain through the parent process.
+Webchain Child processes allow any node to connect to an existing node and share it's parent process to handle all network communication and data persisting. This will allow for multiple Webchain light nodes on the same host with full access to the block chain through the parent process.
 
 ### Message Type
 

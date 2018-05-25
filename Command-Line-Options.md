@@ -1,13 +1,13 @@
 # Command line options
 
 ```shell
-$ geth --help
+$ webchaind --help
 >
 NAME:
-   gethc3.5 - the go-ethereum command line interface
+   webchaindc3.5 - the go-ethereum command line interface
 
 USAGE:
-   gethc3.5 [options] command [command options] [arguments...]
+   webchaindc3.5 [options] command [command options] [arguments...]
 VERSION:
    v3.5.0
 COMMANDS:
@@ -32,9 +32,9 @@ COMMANDS:
    help, h					Shows a list of commands or help for one command
 
 ETHEREUM OPTIONS:
-  --data-dir, --datadir "/Users/ia/Library/EthereumClassic"	Data directory for the databases and keystore
+  --data-dir, --datadir "/Users/ia/Library/Webchain"	Data directory for the databases and keystore
   --chain value							Identifier of blockchain network to use (default='mainnet', test='morden').
-											Relevant data for this blockchain will correlate to subdirectories under your base data directory (--datadir), by ie $HOME/Library/EthereumClassic/mainnet/.
+											Relevant data for this blockchain will correlate to subdirectories under your base data directory (--datadir), by ie $HOME/Library/Webchain/mainnet/.
 											If using a custom identity (i.e. --chain=custom), there must be a valid JSON chain configuration file at <datadir>/custom/chain.json
 											 (default: "mainnet")
   --keystore 							Directory for the keystore (default = inside the datadir)
@@ -64,7 +64,7 @@ API AND CONSOLE OPTIONS:
   --ws-origins value, --wsorigins value			Origins from which to accept websockets requests
   --ipc-disable, --ipcdisable				Disable the IPC-RPC server
   --ipc-api value, --ipcapi value			API's offered over the IPC-RPC interface (default: "admin,debug,eth,miner,net,personal,shh,txpool,web3")
-  --ipc-path, --ipcpath "geth.ipc"			Filename for IPC socket/pipe within the datadir (explicit paths escape it)
+  --ipc-path, --ipcpath "webchaind.ipc"			Filename for IPC socket/pipe within the datadir (explicit paths escape it)
   --rpc-cors-domain value, --rpccorsdomain value	Comma separated list of domains from which to accept cross origin requests (browser enforced)
   --js-path loadScript, --jspath loadScript		JavaScript root path for loadScript and document root for `admin.httpGet` (default: ".")
   --exec value						Execute JavaScript statement (only in combination with console/attach)
@@ -112,7 +112,7 @@ EXPERIMENTAL OPTIONS:
 MISCELLANEOUS OPTIONS:
   --solc value							Solidity compiler command to be used (default: "solc")
   --doc-root, --docroot "/Users/ia"				Document Root for HTTPClient file scheme
-  --log-dir, --logdir "/Users/ia/Library/EthereumClassic/logs"	Directory in which to write log files
+  --log-dir, --logdir "/Users/ia/Library/Webchain/logs"	Directory in which to write log files
   --oppose-dao-fork						Use classic blockchain (always set, flag is unused and exists for compatibility only)
   --help, -h							show help
 
@@ -127,29 +127,29 @@ See [Account management](./Managing-Accounts)
 
 Import ether presale wallet into your node (prompts for password):
 
-    geth wallet import /path/to/my/etherwallet.json
+    webchaind wallet import /path/to/my/etherwallet.json
 
 Import an EC privatekey into an ethereum account (prompts for password):
 
-    geth account import /path/to/key.prv
+    webchaind account import /path/to/key.prv
 
 ### Geth JavaScript Runtime Environment
 
 See [Geth javascript console](./JavaScript-Console)
 
-Bring up the geth javascript console:
+Bring up the webchaind javascript console:
 
-    geth --verbosity 5 --jspath /mydapp/js console 2>> /path/to/logfile
+    webchaind --verbosity 5 --jspath /mydapp/js console 2>> /path/to/logfile
 
 Execute `test.js` javascript using js API and log Debug-level messages to `/path/to/logfile`:
 
-    geth --verbosity 6 js test.js  2>> /path/to/logfile
+    webchaind --verbosity 6 js test.js  2>> /path/to/logfile
 
 ### Import/export chains and dump blocks
 
 Import a blockchain from file:
 
-    geth import blockchain.bin
+    webchaind import blockchain.bin
 
 
 ### Dump block state information
@@ -158,35 +158,35 @@ Output a JSON-formatted array of states for all or specified accounts.
 Using the optional `sorted` argument will require significantly more memory consumption and time.
 
 ```bash
-$ geth dump [sorted] [blockHash|blockNum],[blockHash|blockNum] [address],[address]
+$ webchaind dump [sorted] [blockHash|blockNum],[blockHash|blockNum] [address],[address]
 ```
 
 ### Upgrade chainblock database
 
 When the consensus algorithm is changed blocks in the blockchain must be reimported with the new algorithm. Geth will inform the user with instructions when and how to do this when it's necessary.
 
-    geth upgradedb
+    webchaind upgradedb
 
 ### Mining and networking
 
 Start two mining nodes using different data directories listening on ports 30303 and 30304, respectively:
 
-    geth --mine --miner-threads 4 --data-dir /usr/local/share/ethereum/30303 --port 30303
-    geth --mine --miner-threads 4 --data-dir /usr/local/share/ethereum/30304 --port 30304
+    webchaind --mine --miner-threads 4 --data-dir /usr/local/share/ethereum/30303 --port 30303
+    webchaind --mine --miner-threads 4 --data-dir /usr/local/share/ethereum/30304 --port 30304
 
 Start an rpc client on port 8000:
 
-    geth --rpc --rpc-port 8000 --rpccorsdomain "*"
+    webchaind --rpc --rpc-port 8000 --rpccorsdomain "*"
 
 Launch the client without network:
 
-    geth --maxpeers 0 --no-discover --networdid 3301 js justwannarunthis.js
+    webchaind --maxpeers 0 --no-discover --networdid 3301 js justwannarunthis.js
 
 #### Resetting the blockchain
 
 Use the `rollback` command to purge blocks antecedent to genesis.  For an example above:
 
-    geth --data-dir /usr/local/share/ethereum/30304 rollback 0
+    webchaind --data-dir /usr/local/share/ethereum/30304 rollback 0
 
 To nuke the chaindata entirely (including genesis), you can use:
 
@@ -197,20 +197,20 @@ To nuke the chaindata entirely (including genesis), you can use:
 The lines below are meant only for test network and safe environments for non-interactive scripted use.
 
 ```
-geth --datadir /tmp/eth/42 --password <(echo -n notsosecret) account new 2>> /tmp/eth/42.log
-geth --datadir /tmp/eth/42 --port 30342  js <(echo 'console.log(admin.nodeInfo().NodeUrl)') > enode 2>> /tmp/eth/42.log
-geth --datadir /tmp/eth/42 --port 30342 --password <(echo -n notsosecret) --unlock primary --miner-threads 4 --mine 2>> /tmp/eth/42.log
+webchaind --datadir /tmp/eth/42 --password <(echo -n notsosecret) account new 2>> /tmp/eth/42.log
+webchaind --datadir /tmp/eth/42 --port 30342  js <(echo 'console.log(admin.nodeInfo().NodeUrl)') > enode 2>> /tmp/eth/42.log
+webchaind --datadir /tmp/eth/42 --port 30342 --password <(echo -n notsosecret) --unlock primary --miner-threads 4 --mine 2>> /tmp/eth/42.log
 ```
 
 ### Attach
-Attach a console to a running geth instance. By default this happens over IPC on the default IPC endpoint but when necessary a custom endpoint could be specified:
+Attach a console to a running webchaind instance. By default this happens over IPC on the default IPC endpoint but when necessary a custom endpoint could be specified:
 
 ```
-geth attach                   # connect over IPC on default endpoint
-geth attach ipc:/some/path    # connect over IPC on custom endpoint
-geth --chain=morden attach    # connect to default Morden IPC endpoint
-geth attach http://host:8545  # connect over HTTP
-geth attach ws://host:8546    # connect over websocket
+webchaind attach                   # connect over IPC on default endpoint
+webchaind attach ipc:/some/path    # connect over IPC on custom endpoint
+webchaind --chain=morden attach    # connect to default Morden IPC endpoint
+webchaind attach http://host:8545  # connect over HTTP
+webchaind attach ws://host:8546    # connect over websocket
 ```
 
 ### External chain configuration and handling multiple chains
@@ -221,13 +221,13 @@ This flag can also be used to activate the __Morden Testnet__ configuration via 
 
 There are a couple of chain ids that are __blacklisted__, like "nodes", "chaindata", "dapp", and so forth, because they conflict with existing directory structure namespaces.
 
-Flagged values for `--chain=kittyCoin` must have a corresponding `<home>/EthereumClassic/kittyCoin/chain.json`.
+Flagged values for `--chain=kittyCoin` must have a corresponding `<home>/Webchain/kittyCoin/chain.json`.
 
 ```
-$ geth --chain morden [-flags] [command]
-$ geth --chain morden --data-dir path/to/etc/data [command]
+$ webchaind --chain morden [-flags] [command]
+$ webchaind --chain morden --data-dir path/to/etc/data [command]
 
-$ geth --chain kittyCoin [command]
+$ webchaind --chain kittyCoin [command]
 ```
 
 ### Private network
@@ -380,11 +380,11 @@ Aids in establishing a base configuration file for a private network.
 This command is only compatible with dumping _default_ configurations (currently Mainnet and Morden Testnet).
 
 ```
-$ geth [-flags] dump-external-config put/it/here/customnet.json
+$ webchaind [-flags] dump-external-config put/it/here/customnet.json
 
-$ geth --data-dir my/etc/data dump-external-config put/it/here/customnet.json
-$ geth --chain=morden dump-external-config put/it/here/customnet.json
-$ geth --bootnodes=enode://asdfasdf@12.123.12.12:12345 dump-external-config ./put/it/here/customnet.json
+$ webchaind --data-dir my/etc/data dump-external-config put/it/here/customnet.json
+$ webchaind --chain=morden dump-external-config put/it/here/customnet.json
+$ webchaind --bootnodes=enode://asdfasdf@12.123.12.12:12345 dump-external-config ./put/it/here/customnet.json
 ```
 
 ### rollback NUMBER
@@ -393,28 +393,28 @@ Where 42 is the _block number_ to rollback to. Uses `blockchain.SetHead()` metho
 
 
 ### api MODULE METHOD JSONARGS
-Connect to a running geth instance over IPC and call any API method. Returns standard JSON-formatted response or error.
+Connect to a running webchaind instance over IPC and call any API method. Returns standard JSON-formatted response or error.
 
 For example, `eth_getBlockByNumber` could be called as:
 ```shell
 # TTY1
-geth --chain example-net
+webchaind --chain example-net
 
 # TTY2
 ## Use space-separated JSON-formatted raw values
-geth --chain example-net api eth getBlockByNumber '"latest"' true
+webchaind --chain example-net api eth getBlockByNumber '"latest"' true
 ## ... or use a single JSON-formatted string
-geth --chain example-net api eth getBlockByNumber '"latest", true'
+webchaind --chain example-net api eth getBlockByNumber '"latest", true'
 ```
 
-#### geth atxi-build
+#### webchaind atxi-build
 
 Builds address-transactions indexes for existing chaindata. The command is idempotent.
 
 Running a complete chain index from block 0 -> 5220000 on a 2009 Macbook Pro with 1GB cache took 3h30m, averaging ~300 blocks/second and ~1800 txs/second, and the `/indexes` database is 2.0GB.
 
 ```shell
-$ geth atxi-build
+$ webchaind atxi-build
 ```
 
 ##### Parameters
@@ -424,9 +424,9 @@ $ geth atxi-build
 
 ----
 
-#### geth --atxi
+#### webchaind --atxi
 
-Flag required to enable address-transaction indexing during sync and import, and to enable associated API for a geth instance.
+Flag required to enable address-transaction indexing during sync and import, and to enable associated API for a webchaind instance.
 
 
 

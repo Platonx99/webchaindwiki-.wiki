@@ -34,7 +34,7 @@ timer.UpdateSince(time) // Record an event that started at `time`
 timer.Time(function)    // Measure and record the execution of `function`
 ```
 
-Note, metrics collection is disabled by default in order not to incur reporting overhead for the average user. To enable it please specify the `--metrics` flag to geth.
+Note, metrics collection is disabled by default in order not to incur reporting overhead for the average user. To enable it please specify the `--metrics` flag to webchaind.
 
 ## Querying metrics
 
@@ -81,14 +81,14 @@ By default, the reported metrics are scaled and formatted in a user friendly way
 
 ## Monitoring metrics
 
-Although inspecting metrics via the console is very useful to gain an insight into the internal state of Geth, it falls short of visualizing how these metrics evolve over time, possibly under different circumstances and events. To overcome this limitation, Geth introduces a monitoring tool (`geth monitor`) that periodically queries a node for the requested metrics and plots them on a terminal based UI.
+Although inspecting metrics via the console is very useful to gain an insight into the internal state of Geth, it falls short of visualizing how these metrics evolve over time, possibly under different circumstances and events. To overcome this limitation, Geth introduces a monitoring tool (`webchaind monitor`) that periodically queries a node for the requested metrics and plots them on a terminal based UI.
 
 ![Monitoring tool](http://i.imgur.com/Nug0sPG.png)
 
 Monitoring can be started via:
 
 ```
-geth monitor [--attach=api-endpoint] metric1 metric2 ... metricN
+webchaind monitor [--attach=api-endpoint] metric1 metric2 ... metricN
 ```
 
 Where a metric may be:
@@ -100,11 +100,11 @@ Not yet supported but planned:
  * Wildcard pattern (e.g. `system/memory/*/AvgRate01Min`)
  * Exclusion pattern (e.g. `system/memory/allocs/!AvgRate01Min`)
 
-By default `geth monitor` uses 5 chart rows. This makes comparative charts easy as meters have 5 components, and timers 10 (out of which 5 are throughput and 5 percentiles). For custom layout you can override with `--rows`.
+By default `webchaind monitor` uses 5 chart rows. This makes comparative charts easy as meters have 5 components, and timers 10 (out of which 5 are throughput and 5 percentiles). For custom layout you can override with `--rows`.
 
 ## Available metrics
 
-Metrics are a debugging tool, with every developer being free to add, remove or modify them as seen fit. As they can change between commits, the exactly available ones can be queried via `geth monitor` or via `debug.metrics(false)` in the console. A few however may warrant longevity, so feel free to add to the below list if you feel it's worth a more general audience:
+Metrics are a debugging tool, with every developer being free to add, remove or modify them as seen fit. As they can change between commits, the exactly available ones can be queried via `webchaind monitor` or via `debug.metrics(false)` in the console. A few however may warrant longevity, so feel free to add to the below list if you feel it's worth a more general audience:
 
  * system/memory/
    * allocs: number of memory allocations made

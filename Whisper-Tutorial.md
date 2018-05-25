@@ -59,9 +59,9 @@ whisper.Watch(Filter{
 })
 ```
 
-## Connecting it all together
+## Connecting it all towebchainder
 
-Now if we tie it all together and supply whisper as a sub-protocol to the DEV's P2P service we have whisper including peer handling and message propagation.
+Now if we tie it all towebchainder and supply whisper as a sub-protocol to the DEV's P2P service we have whisper including peer handling and message propagation.
 
 ```go
 package main
