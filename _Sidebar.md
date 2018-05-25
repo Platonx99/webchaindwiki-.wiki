@@ -49,10 +49,3 @@
 [Private Networking Tutorial](./Private-Networking-Tutorial)
 
 [Local Cluster Monitoring](./Local-Cluster-Monitoring-Tutorial)
-
-
-### Release Notes
-
-[Geth 3.5](./Release-3.5.0-Notes)
-
-[Geth 3.4](./Release-3.4.0-Notes)
