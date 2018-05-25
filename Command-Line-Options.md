@@ -9,7 +9,8 @@ NAME:
 USAGE:
    webchaind [options] command [command options] [arguments...]
 VERSION:
-   v3.5.0
+    v0.1.0
+
 COMMANDS:
    import					import a blockchain file
    export					export blockchain into file
