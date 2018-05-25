@@ -7,12 +7,9 @@ __Webchaind__ is a Go language implementation of Webchain, supporting the _origi
 :telescope: For __general information__ related to Webchain including:
 
 - whitepaper
-- yellow paper
 - protocol and interface specs
 - affiliated APIs
 - DAPP development guides
-
-... please see our [Webchain Project Main Wiki](https://github.com/ethereumproject/wiki/wiki) or visit [our website](https://ethereumclassic.github.io).
 
 ### Webchaind
 The main Webchain client is called webchaind (the old english third person singular conjugation of "to go". Quite appropriate given webchaind is written in [Go](https://golang.org/). Webchaind is a multipurpose command line tool that runs a full Webchain node. It offers three interfaces:
@@ -26,7 +23,7 @@ __Platforms:__ Supported Platforms are Linux, Mac, and Windows. In order to inst
 __License:__ The Webchain Core Protocol licensed under the [GNU Lesser General Public License 3.0](https://www.gnu.org/licenses/lgpl.html). All frontend client software (under [cmd](https://github.com/ethereumproject/go-ethereum/tree/master/cmd)) is licensed under the [GNU General Public License](https://www.gnu.org/copyleft/gpl.html).
 
 By installing and running `webchaind`, you can take part in the Webchain live network and
-- mine real ether
+- mine WEB coins
 - transfer funds between addresses
 - create contracts and send transactions
 - explore block history
@@ -50,9 +47,9 @@ go get github.com/webchain-network/webchaind/...
 # Install binary 'webchaind' to $GOPATH/bin:
 # Note: You can run this command from $cwd.
 # Note: Ensure $GOPATH/bin is added to your $PATH.
-go install github.com/ethereumproject/go-ethereum/cmd/webchaind
+go install github.com/webchain-network/webchaind/cmd/webchaind
 # Or, install all executables, including webchaind:
-go install github.com/ethereumproject/go-ethereum/cmd/...
+go install github.com//webchain-network/webchaind/cmd/...
 
 # check it out!
 webchaind --help
