@@ -27,7 +27,7 @@ Keys are stored under `<DATADIR>/keystore`. Make sure you backup your keys regul
 
 The newest format of the keyfiles is: `UTC--<created_at UTC ISO8601>-<address hex>`. The order of accounts when listing, is lexicographic, but as a consequence of the timespamp format, it is actually order of creation. 
 
-It is safe to transfer the entire directory or the individual keys therein between ethereum nodes. Note that in case you are adding keys to your node from a different node, the order of accounts may change. So make sure you do not rely or change the index in your scripts or code snippets.
+It is safe to transfer the entire directory or the individual keys therein between webchain nodes. Note that in case you are adding keys to your node from a different node, the order of accounts may change. So make sure you do not rely or change the index in your scripts or code snippets.
 
 And finally. **DO NOT FORGET YOUR PASSWORD** :non-potable_water:
 
@@ -208,7 +208,7 @@ Importing your presale wallet is very easy. If you remember your password that i
 webchaind wallet import /path/to/my/presale.wallet
 ```
 
-will prompt for your password and imports your ether presale account.
+will prompt for your password and imports your webchain presale account.
 It can be used non-interactively with the --password option taking a 
 passwordfile as argument containing the wallet password in cleartext.
 
