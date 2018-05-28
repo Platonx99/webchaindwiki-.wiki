@@ -27,7 +27,7 @@ Note that by default the webchaind node doesn't start the http and weboscket ser
 
 If you need log information, start with:
 
-    $ webchaind --verbosity 5 console 2>> /tmp/eth.log
+    $ webchaind --verbosity 5 console 2>> /tmp/webchain.log
 
 Otherwise mute your logs, so that it does not pollute your console:
 
@@ -47,7 +47,7 @@ webchaind --preload "/my/scripts/folder/utils.js,/my/scripts/folder/contracts.js
 
 It's also possible to execute files to the JavaScript interpreter. The `console` and `attach` subcommand accept the `--exec` argument which is a javascript statement.
 
-    $ webchaind --exec "eth.blockNumber" attach
+    $ webchaind --exec "webchain.blockNumber" attach
 
 This prints the current block number of a running webchaind instance.
 
@@ -246,7 +246,7 @@ Unlock the account with the given address, password and an optional duration (in
 `boolean` indication if the account was unlocked
 
 #### Example
-` personal.unlockAccount(eth.coinbase, "mypasswd", 300)`
+` personal.unlockAccount(webchain.coinbase, "mypasswd", 300)`
 
 ***
 
@@ -273,7 +273,7 @@ Usage requires address-transaction indexes using `webchaind --atxi` to enable an
 params: [
    '0x407d73d8a49eeb85d32cf465507dd71d507100c1',
    123, // earliest block
-   456, // latest block, use 0 for "undefined", ie. eth.blockNumber
+   456, // latest block, use 0 for "undefined", ie. webchain.blockNumber
    't', // only transactions to this address
    '', // both standard and contract transactions
    -1, // do not trim transactions for pagination (start)
@@ -614,10 +614,10 @@ source = "contract test {\n" +
 "      return a * 7;\n" +
 "   }\n" +
 "} ";
-contract = eth.compile.solidity(source).test;
-txhash = eth.sendTransaction({from: primary, data: contract.code });
+contract = webchain.compile.solidity(source).test;
+txhash = webchain.sendTransaction({from: primary, data: contract.code });
 // after it is uncluded
-contractaddress = eth.getTransactionReceipt(txhash);
+contractaddress = webchain.getTransactionReceipt(txhash);
 filename = "/tmp/info.json";
 contenthash = admin.saveInfo(contract.info, filename);
 ```
@@ -642,10 +642,10 @@ source = "contract test {\n" +
 "      return a * 7;\n" +
 "   }\n" +
 "} ";
-contract = eth.compile.solidity(source).test;
-txhash = eth.sendTransaction({from: primary, data: contract.code });
+contract = webchain.compile.solidity(source).test;
+txhash = webchain.sendTransaction({from: primary, data: contract.code });
 // after it is uncluded
-contractaddress = eth.getTransactionReceipt(txhash);
+contractaddress = webchain.getTransactionReceipt(txhash);
 filename = "/tmp/info.json";
 contenthash = admin.saveInfo(contract.info, filename);
 admin.register(primary, contractaddress, contenthash);
@@ -673,10 +673,10 @@ source = "contract test {\n" +
 "      return a * 7;\n" +
 "   }\n" +
 "} ";
-contract = eth.compile.solidity(source).test;
-txhash = eth.sendTransaction({from: primary, data: contract.code });
+contract = webchain.compile.solidity(source).test;
+txhash = webchain.sendTransaction({from: primary, data: contract.code });
 // after it is uncluded
-contractaddress = eth.getTransactionReceipt(txhash);
+contractaddress = webchain.getTransactionReceipt(txhash);
 filename = "/tmp/info.json";
 contenthash = admin.saveInfo(contract.info, filename);
 admin.register(primary, contractaddress, contenthash);
@@ -798,7 +798,7 @@ If `dir` is the empty string, then ethash will use the default directories `~/.e
     debug.setHead(blockNumber)
 
 **Sets** the current head of the blockchain to the block referred to by _blockNumber_.
-See [web3.eth.getBlock](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethgetblock) for more details on block fields and lookup by number or hash.
+See [web3.webchain.getBlock](https://github.com/webchain-network/webchaind/wiki/JavaScript-API#web3ethgetblock) for more details on block fields and lookup by number or hash.
 
 ##### Returns
 
@@ -806,7 +806,7 @@ See [web3.eth.getBlock](https://github.com/ethereumproject/wiki/wiki/JavaScript-
 
 ##### Example
 
-    debug.setHead(eth.blockNumber-1000)
+    debug.setHead(webchain.blockNumber-1000)
 
 ***
 
@@ -822,7 +822,7 @@ hash in hex format
 
 ##### Example
 
-    > debug.seedHash(eth.blockNumber)
+    > debug.seedHash(webchain.blockNumber)
     '0xf2e59013a0a379837166b59f871b20a8a0d101d1c355ea85d35329360e69c000'
 
 ***
@@ -832,7 +832,7 @@ hash in hex format
     debug.getBlockRlp(blockNumber)
 
 Returns the hexadecimal representation of the RLP encoding of the block.
-See [web3.eth.getBlock](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethgetblock) for more details on block fields and lookup by number or hash.
+See [web3.webchain.getBlock](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethgetblock) for more details on block fields and lookup by number or hash.
 
 ##### Returns
 
@@ -852,7 +852,7 @@ The hex representation of the RLP encoding of the block.
 
 Prints information about the block such as size, total difficulty, as well as header fields properly formatted.
 
-See [web3.eth.getBlock](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethgetblock) for more details on block fields and lookup by number or hash.
+See [web3.webchain.getBlock](https://github.com/webchain-network/webchaind/wiki/JavaScript-API#web3ethgetblock) for more details on block fields and lookup by number or hash.
 
 ##### Returns
 
@@ -903,13 +903,13 @@ Uncles:
 ##### Returns
 
 the raw dump of a block referred to by block number or block hash or undefined if the block is not found.
-see [web3.eth.getBlock](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethgetblock) for more details on block fields and lookup by number or hash.
+see [web3.webchain.getBlock](https://github.com/webchain-network/webchaind/wiki/JavaScript-API#web3ethgetblock) for more details on block fields and lookup by number or hash.
 
 ##### Example
 
 
 ```js
-> debug.dumpBlock(eth.blockNumber)
+> debug.dumpBlock(webchain.blockNumber)
 ```
 
 
@@ -986,30 +986,30 @@ The `eth` is a shortcut for [web3.eth](https://github.com/ethereumproject/wiki/w
 
 ***
 
-#### eth.sign
+#### webchain.sign
 
-    eth.sign(signer, data)
+    webchain.sign(signer, data)
 
-#### eth.pendingTransactions
+#### webchain.pendingTransactions
 
-    eth.pendingTransactions
+    webchain.pendingTransactions
 
-Returns pending transactions that belong to one of the users `eth.accounts`.
+Returns pending transactions that belong to one of the users `webchain.accounts`.
 
 ***
 
-#### eth.resend
+#### webchain.resend
 
-    eth.resend(tx, <optional gas price>, <optional gas limit>)
+    webchain.resend(tx, <optional gas price>, <optional gas limit>)
 
 Resends the given transaction returned by `pendingTransactions()` and allows you to overwrite the gas price and gas limit of the transaction.
 
 ##### Example
 
 ```javascript
-eth.sendTransaction({from: eth.accounts[0], to: "...", gasPrice: "1000"})
-var tx = eth.pendingTransactions[0]
-eth.resend(tx, web3.toWei(10, "szabo"))
+webchain.sendTransaction({from: webchain.accounts[0], to: "...", gasPrice: "1000"})
+var tx = webchain.pendingTransactions[0]
+webchain.resend(tx, web3.toWei(10, "szabo"))
 ```
 
 ***
