@@ -38,7 +38,7 @@ If accessing the RPC from a browser, CORS will need to be enabled with the appro
 webchaind --rpc --rpc-cors-domain "http://localhost:3000"
 ```
 
-The JSON RPC can also be started from the [webchaind console](https://github.com/ethereumproject/go-ethereum/wiki/JavaScript-Console) using the `admin.startRPC(addr, port)` command.
+The JSON RPC can also be started from the [webchaind console](https://github.com/webchain-network/webchaind/wiki/JavaScript-Console) using the `admin.startRPC(addr, port)` command.
 
 Not all RPC API's are enabled by default. To enable specific APIs, use the `--rpc-api` flag:
 
@@ -70,7 +70,7 @@ You can change the port and listen address by giving a config option.
 
 ## JSON-RPC support
 
-| | cpp-ethereum | go-ethereum | py-ethereum|
+| | cpp-webchain | go-webchain | py-webchain |
 |-------|:------------:|:-----------:|:-----------:|
 | JSON-RPC 1.0 | &#x2713; | | |
 | JSON-RPC 2.0 | &#x2713; | &#x2713; | &#x2713; |
@@ -95,7 +95,7 @@ When encoding **UNFORMATTED DATA** (byte arrays, account addresses, hashes, byte
 - WRONG: 0xf0f0f (must be even number of digits)
 - WRONG: 004200 (must be prefixed 0x)
 
-Currently [cpp-ethereum](https://github.com/ethereumproject/cpp-ethereum) and [go-ethereum](https://github.com/ethereumproject/go-ethereum) provides JSON-RPC communication only over http.
+Currently [cpp-ethereum](https://github.com/ethereumproject/cpp-ethereum) and [webchaind](https://github.com/webchain-network/webchaind) provides JSON-RPC communication only over http.
 
 ## The default block parameter
 
@@ -107,7 +107,7 @@ The following methods have a extra default block parameter:
 - [eth_getStorageAt](#eth_getstorageat)
 - [eth_call](#eth_call)
 
-When requests are made that act on the state of ethereum, the last default block parameter determines the height of the block.
+When requests are made that act on the state of webchaind, the last default block parameter determines the height of the block.
 
 The following options are possible for the defaultBlock parameter:
 
@@ -327,14 +327,14 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"net_peerCount","params":[],"id":
 
 #### eth_protocolVersion
 
-Returns the current ethereum protocol version.
+Returns the current webchain protocol version.
 
 ##### Parameters
 none
 
 ##### Returns
 
-`String` - The current ethereum protocol version
+`String` - The current webchain protocol version
 
 ##### Example
 ```js
