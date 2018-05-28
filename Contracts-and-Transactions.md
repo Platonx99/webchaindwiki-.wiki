@@ -154,7 +154,7 @@ The compiler is also available via [RPC](https://github.com/webchain-network/web
 The following example shows how you interface `webchaind` via JSON-RPC to use the compiler.
 
 ```
-./webchaind --datadir ~/eth/ --loglevel 6 --logtostderr=true --rpc --rpcport 8100 --rpccorsdomain '*' --mine console  2>> ~/eth/webchain.log
+./webchaind --datadir ~/.webchain/ --loglevel 6 --logtostderr=true --rpc --rpcport 8100 --rpccorsdomain '*' --mine console  2>> ~/.webchain/webchain.log
 curl -X POST --data '{"jsonrpc":"2.0","method":"eth_compileSolidity","params":["contract test { function multiply(uint a) returns(uint d) { return a * 7; } }"],"id":1}' http://127.0.0.1:8100
 ```
 
