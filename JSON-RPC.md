@@ -6,7 +6,7 @@
 
 ## JavaScript API
 
-To talk to an ethereum node from inside a JavaScript application use the [web3.js](https://github.com/ethereumproject/web3.js) library, which gives an convenient interface for the RPC methods.
+To talk to an webchain node from inside a JavaScript application use the [web3.js](https://github.com/ethereumproject/web3.js) library, which gives an convenient interface for the RPC methods.
 See the [JavaScript API](./JavaScript-API) for more.
 
 ## JSON-RPC Endpoint
@@ -15,8 +15,8 @@ Default JSON-RPC endpoints:
 
 | Client | URL |
 |---|---|
-| C++ | http://localhost:8545 |
-| Go | http://localhost:8545 |
+| C++ | http://localhost:39573 |
+| Go | http://localhost:39573 |
 | Py | http://localhost:4000 |
 
 ### Go
@@ -26,7 +26,7 @@ You can start the HTTP JSON-RPC with the `--rpc` flag
 webchaind --rpc
 ```
 
-change the default port (8545) and listing address (localhost) with:
+change the default port (39573) and listing address (localhost) with:
 
 ```bash
 webchaind --rpc --rpc-addr <ip> --rpc-port <portnumber>
@@ -56,7 +56,7 @@ You can start it by running `eth` application with `-j` option:
 ./eth -j
 ```
 
-You can also specify JSON-RPC port (default is 8545):
+You can also specify JSON-RPC port (default is 39573):
 ```bash
 ./eth -j --json-rpc-port 8079
 ```
