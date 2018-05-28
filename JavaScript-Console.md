@@ -20,8 +20,8 @@ $ webchaind attach # terminal 2
 The attach node accepts an endpoint in case the webchaind node is running with a non default ipc endpoint or you would like to connect over the rpc interface.
 
     $ webchaind attach ipc:/some/custom/path
-    $ webchaind attach http://191.168.1.1:8545
-    $ webchaind attach ws://191.168.1.1:8546
+    $ webchaind attach http://191.168.1.1:39573
+    $ webchaind attach ws://191.168.1.1:39573
 
 Note that by default the webchaind node doesn't start the http and weboscket service and not all functionality is provided over these interfaces due to security reasons. These defaults can be overridden when the `--rpcapi` and `--wsapi` arguments when the webchaind node is started, or with [admin.startRPC](admin_startRPC) and [admin.startWS](admin_startWS).
 
@@ -53,8 +53,8 @@ This prints the current block number of a running webchaind instance.
 
 Or execute a local script with more complex statements on a remote node over http:
 
-    $ webchaind --exec 'loadScript("/tmp/checkbalances.js")' attach http://123.123.123.123:8545
-    $ webchaind --jspath "/tmp" --exec 'loadScript("checkbalances.js")' attach http://123.123.123.123:8545
+    $ webchaind --exec 'loadScript("/tmp/checkbalances.js")' attach http://123.123.123.123:39573
+    $ webchaind --jspath "/tmp" --exec 'loadScript("checkbalances.js")' attach http://123.123.123.123:39573
 
 Find an example script [here](./Contracts-and-Transactions#example-script)
 
@@ -127,7 +127,7 @@ The different functions are split into multiple smaller logically grouped API's.
 
 * IPC: `echo '{"jsonrpc":"2.0","method":"miner_start","params":[],"id":1}' | socat -,ignoreeof  UNIX-CONNECT:$HOME/.ethereum/webchaind.ipc`
 
-* RPC: `curl -X POST --data '{"jsonrpc":"2.0","method":"miner_start","params":[],"id":74}' localhost:8545`
+* RPC: `curl -X POST --data '{"jsonrpc":"2.0","method":"miner_start","params":[],"id":74}' localhost:39573`
 
 With the number of THREADS as an arguments:
 
@@ -135,7 +135,7 @@ With the number of THREADS as an arguments:
 
 * IPC: `echo '{"jsonrpc":"2.0","method":"miner_start","params":["0x04"],"id":1}' | socat -,ignoreeof  UNIX-CONNECT:$HOME/.ethereum/webchaind.ipc`
 
-* RPC: `curl -X POST --data '{"jsonrpc":"2.0","method":"miner_start","params":["0x04"],"id":74}' localhost:8545`
+* RPC: `curl -X POST --data '{"jsonrpc":"2.0","method":"miner_start","params":["0x04"],"id":74}' localhost:39573`
 
 ## Management API Reference
 
@@ -440,7 +440,7 @@ Starts the HTTP server for the [JSON-RPC](https://github.com/ethereumproject/wik
 ##### Example
 
 ```javascript
-admin.startRPC("127.0.0.1", 8545, "*", "web3,net,eth")
+admin.startRPC("127.0.0.1", 39573, "*", "web3,net,eth")
 // true
 ```
 
@@ -478,7 +478,7 @@ Starts the websocket server for the [JSON-RPC](https://github.com/ethereumprojec
 ##### Example
 
 ```javascript
-admin.startWS("127.0.0.1", 8546, "*", "web3,net,eth")
+admin.startWS("127.0.0.1", 39573, "*", "web3,net,eth")
 // true
 ```
 
