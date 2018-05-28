@@ -37,7 +37,7 @@ or
 
     $ webchaind --verbosity 0 console
 
-Geth has support to load custom JavaScript files into the console through the `--preload` argument. This can be used to load often used functions, setup web3 contract objects, or ...
+Webchaind has support to load custom JavaScript files into the console through the `--preload` argument. This can be used to load often used functions, setup web3 contract objects, or ...
 ```
 webchaind --preload "/my/scripts/folder/utils.js,/my/scripts/folder/contracts.js" console
 ```
@@ -250,7 +250,7 @@ Unlock the account with the given address, password and an optional duration (in
 
 ***
 
-### Geth
+### Webchaind
 
 #### webchaind_getAddressTransactions
 
