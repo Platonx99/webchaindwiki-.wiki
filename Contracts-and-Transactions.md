@@ -4,18 +4,18 @@ There are two types of accounts in Webchain state:
 * Normal or externally controlled accounts and
 * contracts, i.e., snippets of code, think a class.
 
-Both types of accounts have an ether balance.
+Both types of accounts have an webchaind balance.
 
-Transactions can be fired from both types of accounts, though contracts only fire transactions in response to other transactions that they have received. Therefore, all action on the ethereum block chain is set in motion by transactions fired from externally-controlled accounts.
+Transactions can be fired from both types of accounts, though contracts only fire transactions in response to other transactions that they have received. Therefore, all action on the webchain block chain is set in motion by transactions fired from externally-controlled accounts.
 
-The simplest transactions are ether transfer transactions. But before we go into that you should read up on [accounts](./Managing-Accounts) and perhaps on [mining](./Mining).
+The simplest transactions are webchain transfer transactions. But before we go into that you should read up on [accounts](./Managing-Accounts) and perhaps on [mining](./Mining).
 
-# Ether transfer
+# Webchain transfer
 
-Assuming the account you are using as sender has sufficient funds, sending ether couldn't be easier. Which is also why you should probably be careful with this! You have been warned.
+Assuming the account you are using as sender has sufficient funds, sending coins couldn't be easier. Which is also why you should probably be careful with this! You have been warned.
 
 ```js
-eth.sendTransaction({from: '0x036a03fc47084741f83938296a1c8ef67f6e34fa', to: '0xa8ade7feab1ece71446bed25fa0cf6745c19c3d5', value: web3.toWei(1, "ether")})
+webchain.sendTransaction({from: '0x036a03fc47084741f83938296a1c8ef67f6e34fa', to: '0xa8ade7feab1ece71446bed25fa0cf6745c19c3d5', value: web3.toWei(1, "ether")})
 ```
 
 Note the unit conversion in the `value` field. Transaction values are expressed in weis, the most granular units of value. If you want to use some other unit (like `ether` in the example above), use the function `web3.toWei` for conversion.
@@ -26,18 +26,18 @@ Contracts can receive transfers just like externally controlled accounts, but th
 
 # Writing a contract
 
-Contracts live on the blockchain in an Webchain-specific binary format (Webchain Virtual Machine (=EVM) bytecode). However, contracts are typically written in some high level language such as [solidity](https://github.com/ethereumproject/wiki/wiki/Solidity-Tutorial) and then compiled into byte code to be uploaded on the blockchain.
+Contracts live on the blockchain in an Webchain-specific binary format (Webchain Virtual Machine (=EVM) bytecode). However, contracts are typically written in some high level language such as [solidity](https://github.com/webchain-network/webchaind/wiki/Solidity-Tutorial) and then compiled into byte code to be uploaded on the blockchain.
 
-Note that other languages also exist, notably [serpent](https://github.com/ethereumproject/wiki/wiki/Serpent) and [LLL](https://github.com/ethereumproject/cpp-ethereum/wiki/LLL). Legacy Mutan (an early c-like language) is no longer officially maintained.
+Note that other languages also exist, notably [serpent](https://github.com/webchain-network/webchaind/wiki/Serpent) and [LLL](https://github.com/ethereumproject/cpp-ethereum/wiki/LLL). Legacy Mutan (an early c-like language) is no longer officially maintained.
 
 ## Language Resources 
 
 ### Solidity
 
 #### Docs and tutorials 
-* [Webchain wiki tutorial](https://github.com/ethereumproject/wiki/wiki/Solidity-Tutorial)
+* [Webchain wiki tutorial](https://github.com/webchain-network/webchaind/wiki/Solidity-Tutorial)
 * [Solidity FAQ - Webchain forum](https://forum.ethereum.org/discussion/1460/solidity-faq)
-* [The Solidity Programming Language · ethereum/wiki](https://github.com/ethereumproject/wiki/wiki/The-Solidity-Programming-Language)
+* [The Solidity Programming Language · ethereum/wiki](https://github.com/webchain-network/webchaind/wiki/The-Solidity-Programming-Language)
 * [Webchain ÐΞVcon-0: Solidity, Vision and Roadmap - YouTube Video](https://www.youtube.com/watch?v=DIqGDNPO5YM)
 * [Dapps for beginners](https://dappsforbeginners.wordpress.com/)
 * [Tutorial 1](https://forum.ethereum.org/discussion/1634/tutorial-1-your-first-contract/p1)
@@ -49,39 +49,39 @@ Note that other languages also exist, notably [serpent](https://github.com/ether
 
 
 #### Examples
-* [a dapp listing](https://github.com/ethereumproject/wiki/wiki/FAQ#where-can-i-find-example-%C3%90apps)
+* [a dapp listing](https://github.com/webchain-network/webchaind/wiki/FAQ#where-can-i-find-example-%C3%90apps)
 * [Solidity Contracts on Webchain - Ether.Fund](https://ether.fund/contracts/solidity)
 * [Webchain dapp bin](https://github.com/ethereumproject/dapp-bin/)
-* [Solidity Standard Library](https://github.com/ethereumproject/wiki/wiki/Solidity-standard-library)
+* [Solidity Standard Library](https://github.com/webchain-network/webchaind/wiki/Solidity-standard-library)
 * [Whisper chat Dapp](https://github.com/ethereumproject/meteor-dapp-whisper-chat-client/tree/master/dist/deploy) written in meteor
 * [order statistic tree](https://github.com/drcode/ethereum-order-statistic-tree) by Conrad Bars
 
 #### Compilers
 
-* [Solidity realtime compiler](https://chriseth.github.io/browser-solidity/)
+* [Solidity realtime compiler](https://chriswebchain.github.io/browser-solidity/)
 
 ### Serpent 
 
 * [source on github](https://github.com/ethereumproject/serpent)
-* [serpent language spec](https://github.com/ethereumproject/wiki/wiki/Serpent)
+* [serpent language spec](https://github.com/webchain-network/webchaind/wiki/Serpent)
 
 ## Contract/Dapp development environments and frameworks
 
-* [Mix standalone IDE](https://github.com/ethereumproject/wiki/wiki/Mix:-The-DApp-IDE) by ETHDEV
+* [Mix standalone IDE](https://github.com/webchain-network/webchaind/wiki/Mix:-The-DApp-IDE) by ETHDEV
 * in-browser [Cosmo](http://meteor-dapp-cosmo.meteor.com) that connects to `webchaind` via RPC. By Nick Dodson
 * [embark framework](https://github.com/iurimatias/embark-framework/) by Iuri Mathias
 * [truffle](https://github.com/ConsenSys/truffle) by  Tim Coulter
 
 # Compiling a contract
 
-Contracts live on the blockchain in an Webchain-specific binary format (Webchain Virtual Machine (=EVM) bytecode). However, contracts are typically written in some high level language such as [solidity](https://github.com/ethereumproject/wiki/wiki/Solidity-Tutorial) and then compiled into byte code to be uploaded on the blockchain.
+Contracts live on the blockchain in an Webchain-specific binary format (Webchain Virtual Machine (=EVM) bytecode). However, contracts are typically written in some high level language such as [solidity](https://github.com/webchain-network/webchaind/wiki/Solidity-Tutorial) and then compiled into byte code to be uploaded on the blockchain.
 
-For the frontier release, `webchaind` supports solidity compilation through system call to `solc`, the command line [solidity compiler](https://github.com/ethereumproject/cpp-ethereum/tree/develop/solc) by Christian R. and Lefteris K. You can try [Solidity realtime compiler](https://chriseth.github.io/cpp-ethereum/) (by Christian R) or [Cosmo](http://meteor-dapp-cosmo.meteor.com) or [Mix](https://github.com/ethereumproject/wiki/wiki/Mix:-The-DApp-IDE). 
+For the frontier release, `webchaind` supports solidity compilation through system call to `solc`, the command line [solidity compiler](https://github.com/ethereumproject/cpp-ethereum/tree/develop/solc) by Christian R. and Lefteris K. You can try [Solidity realtime compiler](https://chriswebchain.github.io/cpp-ethereum/) (by Christian R) or [Cosmo](http://meteor-dapp-cosmo.meteor.com) or [Mix](https://github.com/webchain-network/webchaind/wiki/Mix:-The-DApp-IDE). 
 
 If you start up your `webchaind` node, you can check if the solidity compiler is available. This is what happens, if it is not:
 
 ```js
-> eth.compile.solidity("")
+> webchain.compile.solidity("")
 eth_compileSolidity method not available: solc (solidity compiler) not found
     at InvalidResponse (<anonymous>:-57465:-25)
     at send (<anonymous>:-115373:-25)
@@ -89,7 +89,7 @@ eth_compileSolidity method not available: solc (solidity compiler) not found
     at <anonymous>:1:1
 ```
 
-After you found a way to install `solc`, you make sure it's in the path. If [`eth.getCompilers()`](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethgetcompilers) still does not find it (returns an empty array), you can set a custom path to the `solc` executable on the command line using th `solc` flag.
+After you found a way to install `solc`, you make sure it's in the path. If [`webchain.getCompilers()`](https://github.com/webchain-network/webchaind/wiki/JavaScript-API#web3ethgetcompilers) still does not find it (returns an empty array), you can set a custom path to the `solc` executable on the command line using th `solc` flag.
 
 ```
 webchaind --datadir ~/frontier/00 --solc /usr/local/bin/solc --natspec
@@ -113,10 +113,10 @@ Let us take this simple contract source:
 
 This contract offers a unary method: called with a positive integer `a`, it returns `a * 7`. 
 
-You are ready to compile solidity code in the `webchaind` JS console using [`eth.compile.solidity`](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethcompilesolidity):
+You are ready to compile solidity code in the `webchaind` JS console using [`webchain.compile.solidity`](https://github.com/webchain-network/webchaind/wiki/JavaScript-API#web3ethcompilesolidity):
 
 ```js
-> contract = eth.compile.solidity(source).test
+> contract = webchain.compile.solidity(source).test
 {
   code: '605280600c6000396000f3006000357c010000000000000000000000000000000000000000000000000000000090048063c6888fa114602e57005b60376004356041565b8060005260206000f35b6000600782029050604d565b91905056',
   info: {
@@ -149,16 +149,16 @@ You are ready to compile solidity code in the `webchaind` JS console using [`eth
 }
 ```
 
-The compiler is also available via [RPC](https://github.com/ethereumproject/wiki/wiki/JSON-RPC) and therefore via [web3.js](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethcompilesolidity) to any in-browser Ðapp connecting to `webchaind` via RPC/IPC.
+The compiler is also available via [RPC](https://github.com/webchain-network/webchaind/wiki/JSON-RPC) and therefore via [web3.js](https://github.com/webchain-network/webchaind/wiki/JavaScript-API#web3ethcompilesolidity) to any in-browser Ðapp connecting to `webchaind` via RPC/IPC.
 
 The following example shows how you interface `webchaind` via JSON-RPC to use the compiler.
 
 ```
-./webchaind --datadir ~/eth/ --loglevel 6 --logtostderr=true --rpc --rpcport 8100 --rpccorsdomain '*' --mine console  2>> ~/eth/eth.log
+./webchaind --datadir ~/eth/ --loglevel 6 --logtostderr=true --rpc --rpcport 8100 --rpccorsdomain '*' --mine console  2>> ~/eth/webchain.log
 curl -X POST --data '{"jsonrpc":"2.0","method":"eth_compileSolidity","params":["contract test { function multiply(uint a) returns(uint d) { return a * 7; } }"],"id":1}' http://127.0.0.1:8100
 ```
 
-The compiler output for one source will give you contract objects each representing a single contract. The actual return value of `eth.compile.solidity` is a map of contract name -- contract object pairs. Since our contract's name is `test`, `eth.compile.solidity(source).test` will give you the contract object for the test contract containing the following fields:
+The compiler output for one source will give you contract objects each representing a single contract. The actual return value of `webchain.compile.solidity` is a map of contract name -- contract object pairs. Since our contract's name is `test`, `webchain.compile.solidity(source).test` will give you the contract object for the test contract containing the following fields:
 
 * `code`: the compiled EVM code
 * `info`: the rest of the metainfo the compiler outputs
@@ -166,9 +166,9 @@ The compiler output for one source will give you contract objects each represent
   * `language`: contract language (Solidity, Serpent, LLL)
   * `languageVersion`: contract language version
   * `compilerVersion`: compiler version 
-  * `abiDefinition`: [Application Binary Interface Definition](https://github.com/ethereumproject/wiki/wiki/Webchain-Contract-ABI)
-  * `userDoc`: [NatSpec user Doc](https://github.com/ethereumproject/wiki/wiki/Webchain-Natural-Specification- Format)
-  * `developerDoc`: [NatSpec developer Doc](https://github.com/ethereumproject/wiki/wiki/Webchain-Natural-Specification-Format)
+  * `abiDefinition`: [Application Binary Interface Definition](https://github.com/webchain-network/webchaind/wiki/Webchain-Contract-ABI)
+  * `userDoc`: [NatSpec user Doc](https://github.com/webchain-network/webchaind/wiki/Webchain-Natural-Specification- Format)
+  * `developerDoc`: [NatSpec developer Doc](https://github.com/webchain-network/webchaind/wiki/Webchain-Natural-Specification-Format)
 
 The immediate structuring of the compiler output (into `code` and `info`) reflects the two very different **paths of deployment**. 
 The compiled EVM code is sent off to the blockchain with a contract creation transaction while the rest (info) will ideally live on the decentralised cloud as publicly verifiable metadata complementing the code on the blockchain.
@@ -177,16 +177,16 @@ If your source contains multiple contracts, the output will contain an entry for
 You can try this by inspecting the most current GlobalRegistrar code:
 
 ```js
-contracts = eth.compile.solidity(globalRegistrarSrc)
+contracts = webchain.compile.solidity(globalRegistrarSrc)
 ```
 
 # Creating and deploying a contract
 
-Now that you got both an unlocked account as well as some funds, you can create a contract on the blockchain by [sending a transaction](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethsendtransaction) to the empty address with the evm code as data. Simple, eh?
+Now that you got both an unlocked account as well as some funds, you can create a contract on the blockchain by [sending a transaction](https://github.com/webchain-network/webchaind/wiki/JavaScript-API#web3ethsendtransaction) to the empty address with the evm code as data. Simple, eh?
 
 ```js
-primaryAddress = eth.accounts[0]
-MyContract = eth.contract(abi);
+primaryAddress = webchain.accounts[0]
+MyContract = webchain.contract(abi);
 contact = MyContract.new(arg1, arg2, ...,{from: primaryAddress, data: evmCode})
 ```
 
@@ -211,27 +211,27 @@ So how did you pay for all this? Under the hood, the transaction specified a gas
 
 Gas limit is there to protect you from buggy code running until your funds are depleted. The product of `gasPrice` and `gas` represents the maximum amount of Wei that you are willing to pay for executing the transaction. What you specify as `gasPrice` is used by miners to rank transactions for inclusion in the blockchain. It is the price in Wei of one unit of gas, in which VM operations are priced.
 
-The gas expenditure incurred by running your contract will be bought by the ether you have in your account at a price you specified in the transaction with `gasPrice`. If you do not have the ether to cover all the gas requirements to complete running your code, the processing aborts and all intermediate state changes roll back to the pre-transaction snapshot. The gas used up to the point where execution stopped were used after all, so the ether balance of your account will be reduced. These parameters can be adjusted on the transaction object fields `gas` and `gasPrice`. The `value` field is used the same as in ether transfer transactions between normal accounts. In other words transferring funds is available between any two accounts, either normal (i.e. externally controlled) or contract. If your contract runs out of funds, you should see an insufficient funds error.
+The gas expenditure incurred by running your contract will be bought by the WEB you have in your account at a price you specified in the transaction with `gasPrice`. If you do not have the WEB to cover all the gas requirements to complete running your code, the processing aborts and all intermediate state changes roll back to the pre-transaction snapshot. The gas used up to the point where execution stopped were used after all, so the WEB balance of your account will be reduced. These parameters can be adjusted on the transaction object fields `gas` and `gasPrice`. The `value` field is used the same as in WEB transfer transactions between normal accounts. In other words transferring funds is available between any two accounts, either normal (i.e. externally controlled) or contract. If your contract runs out of funds, you should see an insufficient funds error.
 
 For testing and playing with contracts you can use the test network or [set up a private node (or cluster)](./Setting-up-private-network-or-local-cluster) potentially isolated from all the other nodes. If you then mine, you can make sure that your transaction will be included in the next block. You can see the pending transactions with:
 
 ```js
-eth.getBlock("pending", true).transactions
+webchain.getBlock("pending", true).transactions
 ```
 
 You can retrieve blocks by number (height) or by their hash:
 
 ```js
-genesis = eth.getBlock(0)
-eth.getBlock(genesis.hash).hash == genesis.hash
+genesis = webchain.getBlock(0)
+webchain.getBlock(genesis.hash).hash == genesis.hash
 true
 ```
 
-Use `eth.blockNumber` to get the current blockchain height and the "latest" magic parameter to access the current head (newest block).
+Use `webchain.blockNumber` to get the current blockchain height and the "latest" magic parameter to access the current head (newest block).
 
 ```js
-currentHeight = eth.blockNumber()
-eth.getBlock("latest").hash == eth.getBlock(eth.blockNumber).hash
+currentHeight = webchain.blockNumber()
+webchain.getBlock("latest").hash == webchain.getBlock(webchain.blockNumber).hash
 true
 ```
 
@@ -244,7 +244,7 @@ The idea is that
 * anyone can find out what the `url` is only knowing the contracts address
 
 These requirements are achieved very simply by using a 2 step blockchain registry. The first step registers the contract code (hash) with a content hash in a contract called `HashReg`. The second step registers a url with the content hash in the `UrlHint` contract. 
-These [simple registry contracts](https://github.com/ethereumproject/go-ethereum/blob/develop/common/registrar/contracts.go) will be part of the frontier proposition.
+These [simple registry contracts](https://github.com/webchain-network/webchaind/blob/master/common/registrar/contracts.go) will be part of the frontier proposition.
 
 By using this scheme, it is sufficient to know a contract's address to look up the url and fetch the actual contract metadata info bundle. Read on to learn why this is good.
 
@@ -261,9 +261,9 @@ Once you deployed that file to any url, you can use [`admin.registerUrl`]() to r
 ```js
 source = "contract test { function multiply(uint a) returns(uint d) { return a * 7; } }"
 // compile with solc
-contract = eth.compile.solidity(source).test
+contract = webchain.compile.solidity(source).test
 // create contract object
-var MyContract = eth.contract(contract.info.abiDefinition)
+var MyContract = webchain.contract(contract.info.abiDefinition)
 // extracts info from contract, save the json serialisation in the given file, 
 contenthash = admin.saveInfo(contract.info, "~/dapps/shared/contracts/test/info.json")
 // send off the contract to the blockchain
@@ -281,10 +281,10 @@ MyContract.new({from: primaryAccount, data: contract.code}, function(error, cont
 
 # Interacting with contracts
 
-[`eth.contract`](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethcontract) can be used to define a contract _class_ that will comply with the contract interface as described in its [ABI definition](https://github.com/ethereumproject/wiki/wiki/Webchain-Contract-ABI).
+[`webchain.contract`](https://github.com/webchain-network/webchaind/wiki/JavaScript-API#web3ethcontract) can be used to define a contract _class_ that will comply with the contract interface as described in its [ABI definition](https://github.com/webchain-network/webchaind/wiki/Webchain-Contract-ABI).
 
 ```js
-var Multiply7 = eth.contract(contract.info.abiDefinition);
+var Multiply7 = webchain.contract(contract.info.abiDefinition);
 var myMultiply7 = Multiply7.at(address);
 ```
 
@@ -300,7 +300,7 @@ myMultiply7.multiply.call(6)
 Now suppose this contract is not yours, and you would like documentation or look at the source code. 
 This is made possible by making available the contract info bundle and register it in the blockchain.
 The `admin` API provides convenience methods to fetch this bundle for any contract that chose to register.
-To see how it works, read about [Contract Metadata](https://github.com/ethereumproject/wiki/wiki/Contract-metadata) or read the contract info deployment section of this document. 
+To see how it works, read about [Contract Metadata](https://github.com/webchain-network/webchaind/wiki/Contract-metadata) or read the contract info deployment section of this document. 
 
 ```js
 // get the contract info for contract address to do manual verification
@@ -335,8 +335,8 @@ source = "contract test {
        return a * 7;
    }
 }"
-contract = eth.compile.solidity(source).test
-MyContract = eth.contract(contract.info.abiDefinition)
+contract = webchain.compile.solidity(source).test
+MyContract = webchain.contract(contract.info.abiDefinition)
 contenthash = admin.saveInfo(contract.info, "~/dapps/shared/contracts/test/info.json")
 MyContract.new({from: primary, data: contract.code}, function(error, contract){
   if(!error && contract.address) {
@@ -360,7 +360,7 @@ Now you are done as a dev, so swap seats as it were and pretend that you are a u
 You need to start the client with the `--natspec` flag to enable smart confirmations and contractInfo fetching. You can also set it on the console with `admin.startNatSpec()` and `admin.stopNatSpec()`.
 
 ```
-webchaind --natspec --unlock primary console 2>> /tmp/eth.log
+webchaind --natspec --unlock primary console 2>> /tmp/webchain.log
 ```
 
 Now at the console type:
@@ -370,14 +370,14 @@ Now at the console type:
 var info = admin.getContractInfo(address)
 var abiDef = info.abiDefinition
 // instantiate a contract for transactions
-var Multiply7 = eth.contract(abiDef);
+var Multiply7 = webchain.contract(abiDef);
 var myMultiply7 = Multiply7.at(address);
 ```
 
 And now try to send an actual transaction:
 
 ```js
-> myMultiply7.multiply.sendTransaction(6, {from: eth.accounts[0]})
+> myMultiply7.multiply.sendTransaction(6, {from: webchain.accounts[0]})
 NatSpec: Will multiply 6 by 7. 
 Confirm? [y/n] y
 >
@@ -388,20 +388,20 @@ When this transaction gets included in a block, somewhere on a lucky miner's com
 If the transaction is not picked up, we can see it with:
 
 ```js
-eth.pendingTransactions
+webchain.pendingTransactions
 ```
 
 This accumulates all the transactions sent, even the ones that were rejected and are not included in the current mined block (trans state). These latter can be shown by:
 
 ```js
-eth.getBlock("pending", true).transactions()
+webchain.getBlock("pending", true).transactions()
 ```
 
 if you identify the index of your rejected transaction, you can resend it with modified gas limit and gas price (both optional parameters):
 
 ```js
-tx = eth.pendingTransactions[1]
-eth.resend(tx, newGasPrice, newGasLimit)
+tx = webchain.pendingTransactions[1]
+webchain.resend(tx, newGasPrice, newGasLimit)
 ```
 
 # Testing contracts and transactions
@@ -415,20 +415,20 @@ Starting your `webchaind` with in VM debug mode with profiling and highest loggi
 webchaind --datadir ~/dapps/testing/00/ --port 30310 --rpcport 8110 --networkid 4567890 --nodiscover --maxpeers 0 --vmdebug --verbosity 6 --pprof --pprofport 6110 console 2>> ~/dapp/testint/00/00.log
 ```
 
-Before you can submit any transactions, you need mine some ether on your private chain and for that you need an account. See the sections on [Mining](./Mining) and [Accounts](./Managing-Your-Accounts)
+Before you can submit any transactions, you need mine some WEBs on your private chain and for that you need an account. See the sections on [Mining](./Mining) and [Accounts](./Managing-Your-Accounts)
 
 ```js
 // create account. will prompt for password
 personal.newAccount("mypassword");
 // name your primary account, will often use it
-primary = eth.accounts[0];
-// check your balance (denominated in ether)
-balance = web3.fromWei(eth.getBalance(primary), "ether");
+primary = webchain.accounts[0];
+// check your balance (denominated in WEBs)
+balance = web3.fromWei(webchain.getBalance(primary), "ether");
 ```
 
 ```js
 // assume an existing unlocked primary account
-primary = eth.accounts[0];
+primary = webchain.accounts[0];
 
 // mine 10 blocks to generate ether 
 
@@ -438,7 +438,7 @@ miner.start(8);
 admin.sleepBlocks(10);
 // then stop mining (just not to burn heat in vain)
 miner.stop()  ;
-balance = web3.fromWei(eth.getBalance(primary), "ether");
+balance = web3.fromWei(webchain.getBalance(primary), "ether");
 ```
 
 After you create transactions, you can force process them with the following lines:
@@ -455,18 +455,18 @@ you can check your pending transactions with
 // shows transaction pool
 txpool.status
 // number of pending txs
-eth.getBlockTransactionCount("pending");
+webchain.getBlockTransactionCount("pending");
 // print all pending txs
-eth.getBlock("pending", true).transactions
+webchain.getBlock("pending", true).transactions
 ```
 
 If you submitted contract creation transaction, you can check if the desired code actually got inserted in the current blockchain:
 
 ```js
-txhash = eth.sendTansaction({from:primary, data: code})
+txhash = webchain.sendTansaction({from:primary, data: code})
 //... mining
-contractaddress = eth.getTransactionReceipt(txhash);
-eth.getCode(contractaddress)
+contractaddress = webchain.getTransactionReceipt(txhash);
+webchain.getCode(contractaddress)
 ```
 
 # Registrar services 
@@ -487,7 +487,7 @@ If you are on *the main live chain*, the address of the main global registrar is
 the latest clients and therefore *you do not need to do anything*. If you want to change this or you are on a private chain you need to deploy these contracts at least once:
 
 ```js
-primary = eth.accounts[0];
+primary = webchain.accounts[0];
 
 globalRegistrarAddr = admin.setGlobalRegistrar("", primary);
 hashRegAddr = admin.setHashReg("", primary);
@@ -508,15 +508,15 @@ urlHintAddr registrar.addr("UrlHint");
 and the following ones return correct code:
 
 ```js
-eth.getCode(registrar.address);
-eth.getCode(registrar.addr("HashReg"));
-eth.getCode(registrar.addr("UrlHint"));
+webchain.getCode(registrar.address);
+webchain.getCode(registrar.addr("HashReg"));
+webchain.getCode(registrar.addr("UrlHint"));
 ```
 
 From the second time onwards on the same chain as well as on other nodes, you simply seed with the GlobalRegistrars address, the rest is handled through it.
 
 ```js
-primary = eth.accounts[0];
+primary = webchain.accounts[0];
 globalRegistrarAddr = "0x225178b4829bbe7c9f8a6d2e3d9d87b66ed57d4f"
 
 // set the global registrar address
@@ -542,9 +542,9 @@ registrar.addr("UrlHint");
 and the following ones return correct code:
 
 ```js
-eth.getCode(registrar.address);
-eth.getCode(registrar.addr("HashReg"));
-eth.getCode(registrar.addr("UrlHint"));
+webchain.getCode(registrar.address);
+webchain.getCode(registrar.addr("HashReg"));
+webchain.getCode(registrar.addr("UrlHint"));
 ```
 
 ## Using the registrar services
@@ -579,8 +579,8 @@ urlHintAbi = '[{"constant":false,"inputs":[{"name":"_hash","type":"uint256"},{"n
 setting up the contract instances: 
 
 ```js
-hashReg = eth.contract(hashRegAbi).at(registrar.addr("HashReg")));
-urlHint = eth.contract(UrlHintAbi).at(registrar.addr("UrlHint")));
+hashReg = webchain.contract(hashRegAbi).at(registrar.addr("HashReg")));
+urlHint = webchain.contract(UrlHintAbi).at(registrar.addr("UrlHint")));
 ```
 
 Associate a content hash to a key hash:
@@ -615,16 +615,16 @@ Note that `networkid` can be any arbitrary non-negative integer, 0 is always the
 ```
 personal.newAccount("")
 
-primary = eth.accounts[0];
-balance = web3.fromWei(eth.getBalance(primary), "ether");
+primary = webchain.accounts[0];
+balance = web3.fromWei(webchain.getBalance(primary), "ether");
 personal.unlockAccount(primary, "00");
 // miner.setEtherbase(primary)
 
 miner.start(8); admin.sleepBlocks(10); miner.stop()  ;
 
 // 0xc6d9d2cd449a754c494264e1809c50e34d64562b
-primary = eth.accounts[0];
-balance = web3.fromWei(eth.getBalance(primary), "ether");
+primary = webchain.accounts[0];
+balance = web3.fromWei(webchain.getBalance(primary), "ether");
 
 globalRegistrarTxHash = admin.setGlobalRegistrar("0x0");
 //'0x0'
@@ -632,9 +632,9 @@ globalRegistrarTxHash = admin.setGlobalRegistrar("", primary);
 //'0xa69690d2b1a1dcda78bc7645732bb6eefcd6b188eaa37abc47a0ab0bd87a02e8'
 miner.start(1); admin.sleepBlocks(1); miner.stop();
 //true
-globalRegistrarAddr = eth.getTransactionReceipt(globalRegistrarTxHash).contractAddress;
+globalRegistrarAddr = webchain.getTransactionReceipt(globalRegistrarTxHash).contractAddress;
 //'0x3d255836f5f8c9976ec861b1065f953b96908b07'
-eth.getCode(globalRegistrarAddr);
+webchain.getCode(globalRegistrarAddr);
 //...
 admin.setGlobalRegistrar(globalRegistrarAddr);
 registrar = GlobalRegistrar.at(globalRegistrarAddr);
@@ -643,8 +643,8 @@ hashRegTxHash = admin.setHashReg("0x0");
 hashRegTxHash = admin.setHashReg("", primary);
 txpool.status
 miner.start(1); admin.sleepBlocks(1); miner.stop();
-hashRegAddr = eth.getTransactionReceipt(hashRegTxHash).contractAddress;
-eth.getCode(hashRegAddr);
+hashRegAddr = webchain.getTransactionReceipt(hashRegTxHash).contractAddress;
+webchain.getCode(hashRegAddr);
 
 registrar.reserve.sendTransaction("HashReg", {from:primary});
 registrar.setAddress.sendTransaction("HashReg",hashRegAddr,true, {from:primary});
@@ -654,8 +654,8 @@ registrar.addr("HashReg");
 
 urlHintTxHash = admin.setUrlHint("", primary);
 miner.start(1); admin.sleepBlocks(1); miner.stop();
-urlHintAddr = eth.getTransactionReceipt(urlHintTxHash).contractAddress;
-eth.getCode(urlHintAddr);
+urlHintAddr = webchain.getTransactionReceipt(urlHintTxHash).contractAddress;
+webchain.getCode(urlHintAddr);
 
 registrar.reserve.sendTransaction("UrlHint", {from:primary});
 registrar.setAddress.sendTransaction("UrlHint",urlHintAddr,true, {from:primary});
@@ -672,7 +672,7 @@ admin.setUrlHint("");
 ///// ///////////////////////////////
 
 admin.stopNatSpec();
-primary = eth.accounts[0];
+primary = webchain.accounts[0];
 personal.unlockAccount(primary, "00")
 
 globalRegistrarAddr = "0xfd719187089030b33a1463609b7dfea0e5de25f0";
@@ -691,7 +691,7 @@ registrar.addr("UrlHint");
 
 
 /////////////////////////////////////
-eth.getBlockTransactionCount("pending");
+webchain.getBlockTransactionCount("pending");
 miner.start(1); admin.sleepBlocks(1); miner.stop();
 
 source = "contract test {\n" +
@@ -700,16 +700,16 @@ source = "contract test {\n" +
 "      return a * 7;\n" +
 "   }\n" +
 "} ";
-contract = eth.compile.solidity(source).test;
-txhash = eth.sendTransaction({from: primary, data: contract.code});
+contract = webchain.compile.solidity(source).test;
+txhash = webchain.sendTransaction({from: primary, data: contract.code});
 
-eth.getBlock("pending", true).transactions;
+webchain.getBlock("pending", true).transactions;
 
 miner.start(1); admin.sleepBlocks(1); miner.stop();
-contractaddress = eth.getTransactionReceipt(txhash).contractAddress;
-eth.getCode(contractaddress);
+contractaddress = webchain.getTransactionReceipt(txhash).contractAddress;
+webchain.getCode(contractaddress);
 
-multiply7 = eth.contract(contract.info.abiDefinition).at(contractaddress);
+multiply7 = webchain.contract(contract.info.abiDefinition).at(contractaddress);
 fortytwo = multiply7.multiply.call(6);
 
 /////////////////////////////////
@@ -723,11 +723,11 @@ admin.stopNatSpec();
 filename = "/info.json";
 contenthash = admin.saveInfo(contract.info, "/tmp" + filename);
 admin.register(primary, contractaddress, contenthash);
-eth.getBlock("pending", true).transactions;
+webchain.getBlock("pending", true).transactions;
 miner.start(1); admin.sleepBlocks(1); miner.stop();
 
 admin.registerUrl(primary, contenthash, "file://" + filename);
-eth.getBlock("pending", true).transactions;
+webchain.getBlock("pending", true).transactions;
 miner.start(1); admin.sleepBlocks(1); miner.stop();
 
 ////////////////////
@@ -736,7 +736,7 @@ miner.start(1); admin.sleepBlocks(1); miner.stop();
 contractaddress = registrar.addr("multiply7);
 // retrieve the info using the url 
 info = admin.getContractInfo(contractaddress);
-multiply7 = eth.contract(info.abiDefinition).at(contractaddress);
+multiply7 = webchain.contract(info.abiDefinition).at(contractaddress);
 // try Natspec
 admin.startNatSpec();
 fortytwo = multiply7.multiply.sendTransaction(6, { from: primary });
