@@ -37,7 +37,7 @@ Note that other languages also exist, notably [serpent](https://github.com/webch
 #### Docs and tutorials 
 * [Webchain wiki tutorial](https://github.com/webchain-network/webchaind/wiki/Solidity-Tutorial)
 * [Solidity FAQ - Webchain forum](https://forum.ethereum.org/discussion/1460/solidity-faq)
-* [The Solidity Programming Language · ethereum/wiki](https://github.com/webchain-network/webchaind/wiki/The-Solidity-Programming-Language)
+* [The Solidity Programming Language · webchain/wiki](https://github.com/webchain-network/webchaind/wiki/The-Solidity-Programming-Language)
 * [Webchain ÐΞVcon-0: Solidity, Vision and Roadmap - YouTube Video](https://www.youtube.com/watch?v=DIqGDNPO5YM)
 * [Dapps for beginners](https://dappsforbeginners.wordpress.com/)
 * [Tutorial 1](https://forum.ethereum.org/discussion/1634/tutorial-1-your-first-contract/p1)
