@@ -6,9 +6,7 @@ Currently, mining reward is the full amount of 5 ether per block, with a small b
 
 At Frontier, the first release of Webchain, you'll just need a) a GPU and b) an Webchain client, Webchaind. CPU mining will be possible but too inefficient to hold any value.
 
-At the moment, Webchaind only includes a CPU miner, and the team is testing a [GPU miner branch](https://github.com/ethereumproject/go-ethereum/tree/gpu_miner), but this won't be part of Frontier.
-
-The C++ implementation of Webchain also offers a GPU miner, both as part of Eth (its CLI), AlethZero (its GUI) and EthMiner (the standalone miner). 
+Webchaind only includes a CPU miner
 
 _**NOTE:** Ensure your blockchain is fully synchronised with the main chain before starting to mine, otherwise you will not be mining on the main chain._
 
@@ -25,7 +23,7 @@ true
 true
 ```
 
-Note that mining for real ether only makes sense if you are in sync with the network (since you mine on top of the consensus block). Therefore the eth blockchain downloader/synchroniser will delay mining until syncing is complete, and after that mining automatically starts unless you cancel your intention with `miner.stop()`.
+Note that mining for WEB only makes sense if you are in sync with the network (since you mine on top of the consensus block). Therefore the webchain blockchain downloader/synchroniser will delay mining until syncing is complete, and after that mining automatically starts unless you cancel your intention with `miner.stop()`.
 
 In order to earn ether you must have your **etherbase** (or **coinbase**) address set. This etherbase defaults to your [primary account](./Managing-Accounts). If you don't have an etherbase address, then `webchaind --mine` will not start up.
 
@@ -61,7 +59,7 @@ Header:
 }
 ```
 
-See also [this proposal](https://github.com/ethereumproject/wiki/wiki/Extra-Data)
+See also [this proposal](https://github.com/webchain-network/webchaind/wiki/Extra-Data)
 
 You can check your hashrate with [miner.hashrate](./JavaScript-Console#adminminerhashrate), the result is in H/s (Hash operations per second). 
 
@@ -122,126 +120,6 @@ Math.floor(etm / 3600.) + "h " + Math.floor((etm % 3600)/60) + "m " +  Math.floo
 
 Given a difficulty of 3 billion, a typical CPU with 800KH/s is expected to find a block every ....?
 
-
-# GPU mining
-
-***
-
-## Hardware
-
-
-ASICs and FPGAs are relatively inefficient and therefore discouraged. 
-
-To get openCL for your chipset and platform, try:
-* [AMD SDK openCL](http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk)
-* [NVIDIA CUDA openCL](https://developer.nvidia.com/cuda-downloads)
-
-## On Ubuntu
-### AMD
-
-* http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing
-* http://developer.amd.com/tools-and-sdks/graphics-development/display-library-adl-sdk/
-
-download: `ADL_SDK8.zip ` and `AMD-APP-SDK-v2.9-1.599.381-GA-linux64.sh`
-
-```
-./AMD-APP-SDK-v2.9-1.599.381-GA-linux64.sh
-ln -s /opt/AMDAPPSDK-2.9-1 /opt/AMDAPP
-ln -s /opt/AMDAPP/include/CL /usr/include
-ln -s /opt/AMDAPP/lib/x86_64/* /usr/lib/
-ldconfig
-reboot
-```
-
-```
-apt-get install fglrx-updates
-// wget, tar, opencl
-sudo aticonfig --adapter=all --initial
-sudo aticonfig --list-adapters
-* 0. 01:00.0 AMD Radeon R9 200 Series
-
-* - Default adapter
-```
-
-### Nvidia
-The following instructions are, for the most part, relevant to any system with Ubuntu 14.04 and a Nvidia GPU.
-[Setting up an EC2 instance for mining](https://forum.ethereum.org/discussion/comment/8889/#Comment_8889)
-
-## On MacOSx
-
-```
-wget http://developer.download.nvidia.com/compute/cuda/7_0/Prod/local_installers/cuda_7.0.29_mac.pkg
-sudo installer -pkg ~/Desktop/cuda_7.0.29_mac.pkg -target /
-brew update
-brew tap ethereum/ethereum
-brew reinstall cpp-ethereum --with-gpu-mining --devel --headless --build-from-source
-```
-
-You check your cooling status:
-
-    aticonfig --adapter=0 --od-gettemperature
-
-## Mining Software
-
-The official Frontier release of `webchaind` only supports a CPU miner natively. We are working on a [GPU miner](https://github.com/ethereumproject/go-ethereum/tree/gpuminer), but it may not be available for the Frontier release. Webchaind however can be used in conjunction with `ethminer`, using the standalone miner as workers and `webchaind` as scheduler communicating via [JSON-RPC](https://github.com/ethereumproject/wiki/wiki/JSON-RPC). 
-
-The [C++ implementation of Webchain](https://github.com/ethereumproject/cpp-ethereum/) (not officially released) however has a GPU miner. It can be used from `eth`, `AlethZero` (GUI) and `ethMiner` (the standalone miner). 
-
-[You can install this](https://github.com/ethereumproject/cpp-ethereum/wiki/Installing-clients) via ppa on linux, brew tap on MacOS or from source. 
-
-On MacOS:
-```
-brew install cpp-ethereum --with-gpu-mining --devel --build-from-source
-```
-
-On Linux:
-```
-apt-get install cpp-ethereum 
-```
-
-On Windows: 
-https://github.com/ethereumproject/cpp-ethereum/wiki/Building-on-Windows
-
-## GPU mining with ethminer 
-To mine with `eth`:
-
-```
-eth -m on -G -a <coinbase> -i -v 8 //
-```
-
-To install `ethminer` from source:
-
-```
-cd cpp-ethereum
-cmake -DETHASHCL=1 -DGUI=0
-make -j4
-make install
-```
-
-To set up GPU mining you need a coinbase account. It can be an account created locally or remotely. 
-
-### Using ethminer with webchaind
-
-```
-webchaind account new
-webchaind --rpc --rpccorsdomain localhost 2>> webchaind.log &
-ethminer -G  // -G for GPU, -M for benchmark
-tail -f webchaind.log
-```
-
-`ethminer` communicates with webchaind on port 8545 (the default RPC port in webchaind). You can change this by giving the [`--rpcport` option](https://github.com/ethereumproject/go-ethereum/Command-Line-Options) to `webchaind`.
-Ethminer will find get on any port. Note that you need to set the CORS header with `--rpccorsdomain localhost`. You can also set port on `ethminer` with `-F http://127.0.0.1:3301`. Setting the ports is necessary if you want several instances mining on the same computer,  although this is somewhat pointless. If you are testing on a private cluster, we recommend you use CPU mining instead. 
-
-Also note that you do **not** need to give `webchaind` the `--mine` option or start the miner in the console unless you want to do CPU mining on TOP of GPU mining. 
-
-If the default for `ethminer` does not work try to specify the OpenCL device with: `--opencl-device X` where X is 0, 1, 2, etc.
-When running `ethminer` with `-M` (benchmark), you should see something like:
-
-    Benchmarking on platform: { "platform": "NVIDIA CUDA", "device": "GeForce GTX 750 Ti", "version": "OpenCL 1.1 CUDA" }
-
-
-    Benchmarking on platform: { "platform": "Apple", "device": "Intel(R) Xeon(R) CPU E5-1620 v2 @ 3.70GHz", "version": "OpenCL 1.2 " }
-
 To debug `webchaind`:
 
 ```
@@ -257,22 +135,6 @@ gdb --args ethminer -G -M
 
 **Note** hashrate info is not available in `webchaind` when GPU mining. Check your hashrate with `ethminer`, `miner.hashrate` will always report 0. 
 
-
-### ethminer and eth
-
-`ethminer` can be used in conjunction with `eth` via rpc
-
-```
-eth -i -v 8 -j // -j for rpc
-ethminer -G -M // -G for GPU, -M for benchmark
-tail -f webchaind.log
-```
-
-or you can use `eth` to GPU mine by itself:
-
-```
-eth -m on -G -a <coinbase> -i -v 8 //
-```
 
 # Further Resources:
 
