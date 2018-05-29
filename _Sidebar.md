@@ -11,6 +11,8 @@ W [Home](./Home)
 
 [Managing Accounts](./Managing-Accounts)
 
+[Mining](./Mining)
+
 [Indexing Accounts](./Indexing-Accounts)
 
 [Transfers](./Transfers)
