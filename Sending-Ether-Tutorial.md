@@ -1,24 +1,24 @@
-# Sending ether
+# Sending WEBs
 
 ### Interative JS console
 
 The basic way of sending a simple transaction of ether with the Javascript console is as follows:
 ```js
-> eth.sendTransaction({from:sender, to:receiver, value: amount})
+> webchain.sendTransaction({from:sender, to:receiver, value: amount})
 ```
 
 Using the built-in JavaScript interpreter, you can easily set variables to hold these values. For example:
 
 ```js
-> var sender = eth.accounts[0];
-> var receiver = eth.accounts[1];
+> var sender = webchain.accounts[0];
+> var receiver = webchain.accounts[1];
 > var amount = web3.toWei(0.01, "ether")
 ```
 
 Alternatively, you can compose a transaction in a single line with:
 
 ```js
-> eth.sendTransaction({from:eth.coinbase, to:eth.accounts[1], value: web3.toWei(0.05, "ether")})
+> webchain.sendTransaction({from:webchain.coinbase, to:webchain.accounts[1], value: web3.toWei(0.05, "ether")})
 Please unlock account d1ade25ccd3d550a7eb532ac759cac7be09c2719.
 Passphrase: 
 Account is now unlocked for this session.
@@ -39,5 +39,5 @@ error: could not unlock sender account
 The Javascript commands from above can be executed _without_ entering the interactive Javascript console by using the `--exec` command line option:
 
 ```shell
-$ webchaind --exec='eth.sendTransaction({from:sender, to:receiver, value: amount})' [console|attach]
+$ webchaind --exec='webchain.sendTransaction({from:sender, to:receiver, value: amount})' [console|attach]
 ```
