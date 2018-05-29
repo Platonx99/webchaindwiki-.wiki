@@ -82,6 +82,6 @@ Please browse our [FAQ Wiki page](./FAQ) to see if there's already an answer to 
 
 #### Reporting
 
-Security issues are best sent to splix@etcdevteam.org, isaac.ardis@gmail.com, or shared in PM with devs on one of the Slack channels.
+Security issues are best sent to 99servers@gmail.com, or shared in PM with devs on one of the Discord channels.
 
 Non-sensitive bug reports are welcome on Github. Please always state the version (on master) or commit of your build (if on develop), give as much detail as possible about the situation and the anomaly that occurred. Provide logs or stacktrace if you can.
