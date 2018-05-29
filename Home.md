@@ -78,7 +78,7 @@ You can also use `webchaind attach` to begin a Javascript console session with a
 
 ### Issues and Support
 
-Please browse our [FAQ Wiki page](./FAQ) to see if there's already an answer to your question. If there isn't, please file an issue or get [in touch with us on Slack](http://ethereumclassic.herokuapp.com/) (#help or #development channels, preferably).
+Please browse our [FAQ Wiki page](./FAQ) to see if there's already an answer to your question. If there isn't, please file an issue or get [in touch with us on Discord](https://discordapp.com/channels/443461070133133333/)
 
 #### Reporting
 
