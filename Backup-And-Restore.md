@@ -4,7 +4,7 @@
 
 ## Data directory
 
-Everything `webchaind` persists gets written inside its data directory (except for the PoW Ethash DAG, see note below).
+Everything `webchaind` persists gets written inside its data directory
 The default data directory locations are platform specific:
 
 * Linux: `~/.webchain
@@ -16,7 +16,7 @@ To configure the location of the data directory, the `--datadir` parameter can b
 
 ## Upgrades
 
-Sometimes the internal database formats need updating (for example, when upgrade from before 0.9.20). This can be run with the following command (webchaind should not be otherwise running):
+Sometimes the internal database formats need updating . This can be run with the following command (webchaind should not be otherwise running):
 
 ```
 webchaind upgradedb
