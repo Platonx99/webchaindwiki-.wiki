@@ -26,3 +26,5 @@ W [Home](./Home)
 [Contracts and Transactions](./Contracts-and-Transactions)
 
 [FAQ](./FAQ)
+
+[Discord Channel](https://discordapp.com/channels/443461070133133333/)
