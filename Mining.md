@@ -170,8 +170,8 @@ First of all you will get coins in *Immature Balance*, it means you got coins fr
 So when you will see some amount in Total paid, you can go back to your webchaind console and write command again:
 
 `web3.fromWei(webchain.getBalance(webchain.coinbase), "ether")`
-`5`
 
+`5`
 
 You will see other amount then 5 but it will be different from 0
 
@@ -179,7 +179,7 @@ If not, there can be some reason.
 First - your webchaind not synchronizing with network. So you need some time to wait (maybe about 1 hour)
 Also you can try to run 
 `
-webchaind --fast console
+`webchaind --fast console`
 ` 
 and retry to get balance, or wait some time and try again
 
