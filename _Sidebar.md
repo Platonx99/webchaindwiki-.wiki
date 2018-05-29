@@ -24,3 +24,5 @@ W [Home](./Home)
 [Releases Page](https://github.com/webchain-network/webchaind/releases)
 
 [Contracts and Transactions](./Contracts-and-Transactions)
+
+[FAQ](./FAQ)
