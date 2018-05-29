@@ -13,6 +13,8 @@ W [Home](./Home)
 
 [Mining](./Mining)
 
+[Sending WEB Tutorial](./Sending-WEB-Tutorial)
+
 [Indexing Accounts](./Indexing-Accounts)
 
 [Transfers](./Transfers)
