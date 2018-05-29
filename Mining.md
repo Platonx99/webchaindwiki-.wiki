@@ -99,8 +99,11 @@ When you start up your webchain node with geth it is not mining by default. To s
 You can also start and stop CPU mining at runtime using the console. miner.start takes an optional parameter for the number of miner threads.
 
 `> miner.start(8)
+
 true`
+
 `> miner.stop()
+
 true`
 
 Note that mining for real ether only makes sense if you are in sync with the network (since you mine on top of the consensus block). Therefore the eth blockchain downloader/synchroniser will delay mining until syncing is complete, and after that mining automatically starts unless you cancel your intention with miner.stop().
