@@ -1,5 +1,3 @@
-We have 2 binaries, webchaind and webchain-miner
-
 *Webchaind* is three-in-one : node of global webchain network, wallet and miner
 
 You can make solo block mining with webchaind or download [Miner binaries](https://github.com/webchain-network/webchain-miner/releases) and [Wallet binaries](https://github.com/webchain-network/webchain-wallet/releases)
