@@ -33,6 +33,8 @@ W [Home](./Home)
 
 [Contract Tutorial](./Contract-Tutorial)
 
+[Native DApps in Go](./Native-DApps-in-Go)
+
 [FAQ](./FAQ)
 
 [Discord Channel](https://discordapp.com/channels/443461070133133333/)
