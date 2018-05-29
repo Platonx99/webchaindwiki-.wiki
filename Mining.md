@@ -112,12 +112,12 @@ In order to earn ether you must have your etherbase (or coinbase) address set. T
 
 You can set your etherbase on the command line:
 
-`webchain --etherbase 1 --mine  2>> geth.log // 1 is index: second account by creation order OR
-webchain --etherbase '0xa4d8e9cae4d04b093aac82e6cd355b6b963fb7ff' --mine 2>> geth.log`
+`webchain --etherbase 1 --mine  2>> webchain.log // 1 is index: second account by creation order OR
+webchain --etherbase '0xa4d8e9cae4d04b093aac82e6cd355b6b963fb7ff' --mine 2>> webchain.log`
 
 You can reset your etherbase on the console too:
 
-`miner.setEtherbase(eth.accounts[2])`
+`miner.setEtherbase(webchain.accounts[2])`
 
 Note that your etherbase does not need to be an address of a local account, just an existing one.
 
@@ -146,12 +146,12 @@ You can check your hashrate with miner.hashrate, the result is in H/s (Hash oper
 
 After you successfully mined some blocks, you can check the ether balance of your etherbase account. Now assuming your etherbase is a local account:
 
-`> eth.getBalance(eth.coinbase).toNumber();
+`> webchain.getBalance(webchain.coinbase).toNumber();
 '34698870000000' `
 
 In order to spend your earnings on gas to transact, you will need to have this account unlocked.
 
-`> personal.unlockAccount(eth.coinbase)
+`> personal.unlockAccount(webchain.coinbase)
 Password
 true`
 
@@ -160,11 +160,11 @@ You can check which blocks are mined by a particular miner (address) with the fo
 `function minedBlocks(lastn, addr) {
   addrs = [];
   if (!addr) {
-    addr = eth.coinbase
+    addr = webchain.coinbase
   }
-  limit = eth.blockNumber - lastn
-  for (i = eth.blockNumber; i >= limit; i--) {
-    if (eth.getBlock(i).miner == addr) {
+  limit = webchain.blockNumber - lastn
+  for (i = webchain.blockNumber; i >= limit; i--) {
+    if (webchain.getBlock(i).miner == addr) {
       addrs.push(i)
     }
   }
@@ -172,7 +172,7 @@ You can check which blocks are mined by a particular miner (address) with the fo
 }
 // scans the last 1000 blocks and returns the blocknumbers of blocks mined by your coinbase 
 // (more precisely blocks the mining reward for which is sent to your coinbase).   
-minedBlocks(1000, eth.coinbase);
+minedBlocks(1000, webchain.coinbase);
 //[352708, 352655, 352559]`
 
 Note that it will happen often that you find a block yet it never makes it to the canonical chain. This means when you locally include your mined block, the current state will show the mining reward credited to your account, however, after a while, the better chain is discovered and we switch to a chain in which your block is not included and therefore no mining reward is credited. Therefore it is quite possible that as a miner monitoring their coinbase balance will find that it may fluctuate quite a bit.
