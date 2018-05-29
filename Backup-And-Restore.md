@@ -50,7 +50,7 @@ Import binary-format blockchain exports with:
 webchaind import <filename>
 ```
 
-_See https://github.com/webchain-network/webchaind/wiki/Blockchain-import-export for more info_
+_See (./Blockchain-import-export) for more info_
 
 
 And finally: **DO NOT FORGET YOUR PASSWORD** and **BACKUP YOUR KEYSTORE**
