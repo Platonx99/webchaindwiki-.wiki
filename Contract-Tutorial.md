@@ -74,16 +74,6 @@ Press control+c to exit the console (or type _exit_)  and go back to the command
 
 Take note of the path given by the last line, you'll need it soon.
 
-#### Install SolC on Mac OSX
-
-You need [brew](http://brew.sh) in order to install on your mac
-
-    brew install cpp-ethereum
-    brew linkapps cpp-ethereum
-    which solc
-
-Take note of the path given by the last line, you'll need it soon.
-
 #### Install SolC on Windows
 
 You need [chocolatey](http://chocolatey.org) in order to install solc.
