@@ -1,5 +1,3 @@
-h1. Webchain mining procedure
-
 We have 2 binaries, webchaind and webchain-miner
 
 *Webchaind* is two-in-one : node of global webchain network and wallet
@@ -82,8 +80,8 @@ For example:
 will show you your based wallet number in system
 
 `
-> web3.fromWei(webchain.getBalance(webchain.coinbase), "ether")
-0
+` web3.fromWei(webchain.getBalance(webchain.coinbase), "ether")`
+`0`
 `
 
 Will show your actual balance of your wallet, currently its 0 , but we will mine and it will grow up
@@ -107,17 +105,17 @@ Now we can save config.json , start mining and get rewards
 
 We ready to start miner, it done by command: 
 `
-./webchain-miner 
+`./webchain-miner `
 ` (Linux)
 or
 `
-webchain-miner.exe
+`webchain-miner.exe`
 ` (Windows)
 
 Now we will see screen like that:
 
 `
-./webchain-miner 
+./webchain-miner `
  * VERSIONS:     webchain-miner/2.6.2 libuv/1.20.3-dev gcc/6.3.0
  * CPU:          Intel(R) Xeon(R) CPU D-1521 @ 2.40GHz (1) x64 AES-NI
  * CPU L2/L3:    1.0 MB/6.0 MB
@@ -128,7 +126,7 @@ Now we will see screen like that:
 [2018-05-10 16:54:36] new job from pool2.webchain.network:2222 diff 5000 algo cn-web/1
 [2018-05-10 16:54:36] READY (CPU) threads 5(5) huge pages 0/5 0% memory 10.0 MB
 [2018-05-10 23:26:02] speed 2.5s/60s/15m 14.6 14.8 13.6 H/s max: 20.3 H/s
-[2018-05-10 23:26:23] accepted (1/0) diff 5000 (170 ms)
+[2018-05-10 23:26:23] accepted (1/0) diff 5000 (170 ms)`
 `
 
 *_Short description:_*
@@ -171,8 +169,8 @@ First of all you will get coins in *Immature Balance*, it means you got coins fr
 
 So when you will see some amount in Total paid, you can go back to your webchaind console and write command again:
 `
-> web3.fromWei(webchain.getBalance(webchain.coinbase), "ether")
-5
+`web3.fromWei(webchain.getBalance(webchain.coinbase), "ether")`
+`5`
 `
 
 You will see other amount then 5 but it will be different from 0
