@@ -62,8 +62,8 @@ You will see initial screen from webchain.network and console prompt like
 coinbase: 0x918e173c8426593bd37d5bc7d03f17dcc154cd5b
 at block: 13041 (Thu, 10 May 2018 12:19:30 EEST)
  datadir: /root/.webchain/mainnet
- modules: admin:1.0 debug:1.0 eth:1.0 miner:1.0 net:1.0 personal:1.0 rpc:1.0 txpool:1.0 web3:1.0
-> ` 
+ modules: admin:1.0 debug:1.0 eth:1.0 miner:1.0 net:1.0 personal:1.0 rpc:1.0 txpool:1.0 web3:1.0`
+`> ` 
 
 So in this console you can run all commands to communicate with webchain network.
 
