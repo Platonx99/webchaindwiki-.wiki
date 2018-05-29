@@ -22,3 +22,5 @@ W [Home](./Home)
 [JavaScript Console](./JavaScript-Console)
 
 [Releases Page](https://github.com/webchain-network/webchaind/releases)
+
+[Contracts and Transactions](./Contracts-and-Transactions)
