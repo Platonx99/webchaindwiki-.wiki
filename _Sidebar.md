@@ -16,3 +16,9 @@ W [Home](./Home)
 [Transfers](./Transfers)
 
 [Backup And Restore](./Backup-And-Restore)
+
+[JSON-RPC] (./JSON-RPC)
+
+[JavaScript Console](./JavaScript-Console)
+
+[Releases Page](https://github.com/webchain-network/webchaind/releases)
