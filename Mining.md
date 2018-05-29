@@ -26,17 +26,17 @@ For example you unpack it to /opt/webchaind/
 
  in linux shell go to this folder by command cd  /opt/webchaind/ 
  run command from linux shell in this folder:
-`
+
 `./webchaind account new`
-`
+
 
 Result of command same for windows and linux , you will be prompted for password (enter it and save it in safe place!) and you will see you account wallet number:
-`
-Your new account is locked with a password. Please give a password. Do not forget this password.
+
+`Your new account is locked with a password. Please give a password. Do not forget this password.
 Passphrase: 
 Repeat passphrase: 
-Address: {918e173c8426593bd37d5bc7d03f17dcc154cd5b}
-`
+Address: {918e173c8426593bd37d5bc7d03f17dcc154cd5b}`
+
 
 So 918e173c8426593bd37d5bc7d03f17dcc154cd5b is your wallet number. 
 
@@ -44,20 +44,18 @@ So 918e173c8426593bd37d5bc7d03f17dcc154cd5b is your wallet number.
 
 Run command 
 
-`
-webchain console (on Linux)
-`
+`webchain console (on Linux)`
+
 or
-`
-webchaind.exe console (Windows )
-`
+
+`webchaind.exe console (Windows )`
+
 
 From same dir you stored webchaind binary
 
 You will see initial screen from webchain.network and console prompt
 
-`
-2018-05-10 21:40:54 webchaind version: v0.1.0
+`2018-05-10 21:40:54 webchaind version: v0.1.0
 2018-05-10 21:40:54 Blockchain: Webchain Mainnet
 2018-05-10 21:40:54 Chain database: /root/.webchain/mainnet/chaindata
 .....
@@ -65,24 +63,23 @@ coinbase: 0x918e173c8426593bd37d5bc7d03f17dcc154cd5b
 at block: 13041 (Thu, 10 May 2018 12:19:30 EEST)
  datadir: /root/.webchain/mainnet
  modules: admin:1.0 debug:1.0 eth:1.0 miner:1.0 net:1.0 personal:1.0 rpc:1.0 txpool:1.0 web3:1.0
-> 
-` 
+>` 
 
 So in this console you can run all commands to communicate with webchain network.
 
 For example:
 
-`
-> webchain.coinbase 
-"0x918e173c8426593bd37d5bc7d03f17dcc154cd5b"
-`
+
+`> webchain.coinbase 
+"0x918e173c8426593bd37d5bc7d03f17dcc154cd5b"`
 
 will show you your based wallet number in system
 
-`
+
 ` web3.fromWei(webchain.getBalance(webchain.coinbase), "ether")`
+
 `0`
-`
+
 
 Will show your actual balance of your wallet, currently its 0 , but we will mine and it will grow up
 
