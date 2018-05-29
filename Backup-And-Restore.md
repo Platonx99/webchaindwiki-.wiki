@@ -7,15 +7,12 @@
 Everything `webchaind` persists gets written inside its data directory (except for the PoW Ethash DAG, see note below).
 The default data directory locations are platform specific:
 
-* Mac: `~/Library/Webchain`
-* Linux: `~/.ethereum`
+* Linux: `~/.webchain
 * Windows: `%APPDATA%\Webchain`
 
-Accounts are stored in the `keystore` subdirectory. The contents of this directories should be transportable between nodes, platforms, implementations (C++, Go, Python).
+Accounts are stored in the `keystore` subdirectory
 
 To configure the location of the data directory, the `--datadir` parameter can be specified. See [CLI Options](./Command-Line-Options) for more details.
-
-_**Note:** The [Ethash DAG](./Mining#ethash-dag) is stored at `~/.ethash` (Mac/Linux) or `%APPDATA%\Ethash` (Windows) so that it can be reused by all clients. You can store this in a different location by using a symbolic link._
 
 ## Upgrades
 
@@ -24,15 +21,13 @@ Sometimes the internal database formats need updating (for example, when upgrade
 ```
 webchaind upgradedb
 ```
-
 ## Cleanup
 
-Geth's blockchain and state databases can be removed with:
+Webchaind blockchain and state databases can be removed with:
 
 ```
 webchaind removedb
 ```
-
 This is useful for deleting an old chain and sync'ing to a new one. It only affects data directories that can be re-created on synchronisation and does not touch the keystore.
 
 ## Blockchain import/export
@@ -55,7 +50,7 @@ Import binary-format blockchain exports with:
 webchaind import <filename>
 ```
 
-_See https://github.com/ethereumproject/wiki/wiki/Blockchain-import-export for more info_
+_See https://github.com/webchain-network/webchaind/wiki/Blockchain-import-export for more info_
 
 
 And finally: **DO NOT FORGET YOUR PASSWORD** and **BACKUP YOUR KEYSTORE**
