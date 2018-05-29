@@ -1,7 +1,8 @@
 We have 2 binaries, webchaind and webchain-miner
 
-*Webchaind* is two-in-one : node of global webchain network and wallet
-*Webchain-miner* is software for making math calculation to create new block in webchain network blockchain and get reward from network to wallet number, which we specify in config.json in dir of webchain-miner
+*Webchaind* is three-in-one : node of global webchain network, wallet and miner
+
+You can make solo block mining with webchaind or download [Miner binaries](https://github.com/webchain-network/webchain-miner/releases) and [Wallet binaries](https://github.com/webchain-network/webchain-wallet/releases)
 
 At first we need to run webchaind and create our wallet  on which we will get mining rewards
 
