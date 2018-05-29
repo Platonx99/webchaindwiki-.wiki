@@ -185,14 +185,4 @@ Check please your OS for how to resync your clock (example sudo ntpdate -s time.
 
 Also you can see your real time balance of coins at https://explorer.webchain.network, enter you wallet number at the right top of page and you will how much coins you have for now
 
-
-*Step 5. Transfers*
-
-You can send coins to others by run command in webchaind console 
-`
-> webchain.sendTransaction({from:'0x918e173c8426593bd37d5bc7d03f17dcc154cd5b',to:'OTHERWALLETNUMBER', value: web3.toWei(0.05, "ether"), gas:21000});
-`
-
-where +0x918e173c8426593bd37d5bc7d03f17dcc154cd5b+ is your wallet number
-_OTHERWALLETNUMBER_ - put here recipient wallet number
-+0.05+ is amount of WEB's you want to send. You should get this amount on balance
+How to transer funds you can see at [Transfers](./Transfers)
