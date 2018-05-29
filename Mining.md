@@ -1,6 +1,6 @@
 *Webchaind* is three-in-one : node of global webchain network, wallet and miner
 
-You can make solo block mining with webchaind or download [Miner binaries](https://github.com/webchain-network/webchain-miner/releases) and [Wallet binaries](https://github.com/webchain-network/webchain-wallet/releases)
+You can make solo block mining with webchaind node or download [Miner binaries](https://github.com/webchain-network/webchain-miner/releases) and mine by pool . Also you can download [Wallet binaries](https://github.com/webchain-network/webchain-wallet/releases) with GUI version
 
 At first we need to run webchaind and create our wallet  on which we will get mining rewards
 
