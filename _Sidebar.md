@@ -1,4 +1,4 @@
-⟠ [Home](./Home)
+W [Home](./Home)
 
 :telescope: [Webchain Project Wiki](https://github.com/webchain-network/webchaind/wiki)
 
