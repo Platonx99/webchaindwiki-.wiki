@@ -25,6 +25,8 @@ W [Home](./Home)
 
 [Peer-to-Peer](./Peer-to-Peer)
 
+[Metrics and Monitoring](./Metrics-and-Monitoring)
+
 [Releases Page](https://github.com/webchain-network/webchaind/releases)
 
 [Contracts and Transactions](./Contracts-and-Transactions)
