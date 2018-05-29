@@ -3,8 +3,8 @@ The peer to peer package ([go-ethereum/p2p](https://github.com/ethereumproject/g
 Starting the p2p service only requires you setup a `p2p.Server{}` with a few settings:
 
 ```go
-import "github.com/ethereumproject/go-ethereum/crypto"
-import "github.com/ethereumproject/go-ethereum/p2p"
+import "github.com/webchain-network/webchaind/crypto"
+import "github.com/webchain-network/webchaind/go-ethereum/p2p"
 
 nodekey, _ := crypto.GenerateKey()
 srv := p2p.Server{
@@ -92,8 +92,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/ethereumproject/go-ethereum/crypto"
-	"github.com/ethereumproject/go-ethereum/p2p"
+	"github.com/webchain-network/webchaind/crypto"
+	"github.com/webchain-network/webchaind/p2p"
 )
 
 const messageId = 0
