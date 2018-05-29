@@ -17,7 +17,7 @@ W [Home](./Home)
 
 [Backup And Restore](./Backup-And-Restore)
 
-[JSON-RPC] (./JSON-RPC)
+[JSON-RPC](./JSON-RPC)
 
 [JavaScript Console](./JavaScript-Console)
 
