@@ -1,6 +1,6 @@
 h1. Webchain mining procedure
 
-We have 2 binaries, +webchaind+ and +webchain-miner+
+We have 2 binaries, webchaind and webchain-miner
 
 *Webchaind* is two-in-one : node of global webchain network and wallet
 *Webchain-miner* is software for making math calculation to create new block in webchain network blockchain and get reward from network to wallet number, which we specify in config.json in dir of webchain-miner
@@ -11,25 +11,25 @@ At first we need to run webchaind and create our wallet  on which we will get mi
 
 Download webchaind according to your operating system from here - https://github.com/webchain-network/webchaind/releases and unpack it
 
-+Windows version:+
+# Windows version:
 
-# From CMD, PowerShell or your preferred console, go to the route where you stored webchaind.exe. 
-Let’s say you stored webchain.exe in the recommended directory > *$HOME\AppData\Roaming\Webchain/* <~ where $home is your “C:\Users\UserName” path
-# Input the following command: *cd c:\users\UserName\AppData\Roaming\Webchain* and hit enter
-# Once you’re there, you can write all the commands that webchaind.exe can execute!
-# Now we need to run console command, which create wallet in webchain network. Run from console:
+From CMD, PowerShell or your preferred console, go to the route where you stored webchaind.exe. 
+Let’s say you stored webchain.exe in the recommended directory  `*$HOME\AppData\Roaming\Webchain/*` <~ where $home is your `C:\Users\UserName` path
+Input the following command: `cd c:\users\UserName\AppData\Roaming\Webchain` and hit enter
+ Once you’re there, you can write all the commands that webchaind.exe can execute!
+ Now we need to run console command, which create wallet in webchain network. Run from console:
 `
 webchaind.exe account new
 `
 
-+Linux version:+
+# Linux version:
 
 For example you unpack it to /opt/webchaind/ 
 
-# in linux shell go to this folder by command cd  /opt/webchaind/ 
-# run command from linux shell in this folder:
+ in linux shell go to this folder by command cd  /opt/webchaind/ 
+ run command from linux shell in this folder:
 `
-./webchaind account new
+`./webchaind account new`
 `
 
 Result of command same for windows and linux , you will be prompted for password (enter it and save it in safe place!) and you will see you account wallet number:
