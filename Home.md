@@ -2,7 +2,7 @@
   <img src="https://webchain.network/favicon.png?8af6d267d757c99783f5d076d325b257" width="150"/>
 </p>
 
-__Webchaind__ Webchain is a transparent, egalitarian, ASIC-resistant and smart contract compatible blockchain protocol, built to be mined via websites and developed with the support of the community. 
+__Webchain__ is a transparent, egalitarian, ASIC-resistant and smart contract compatible blockchain protocol, built to be mined via websites and developed with the support of the community. 
 
 :telescope: For __general information__ related to Webchain including:
 
