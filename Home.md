@@ -2,7 +2,7 @@
   <img src="https://webchain.network/favicon.png?8af6d267d757c99783f5d076d325b257" width="150"/>
 </p>
 
-__Webchaind__ is a Go language implementation of Webchain, supporting the _original_ blockchain and its philosophy of immutability,  censorship-resistance, and resilient distributed applications.
+__Webchaind__ Webchain is a transparent, egalitarian, ASIC-resistant and smart contract compatible blockchain protocol, built to be mined via websites and developed with the support of the community. 
 
 :telescope: For __general information__ related to Webchain including:
 
