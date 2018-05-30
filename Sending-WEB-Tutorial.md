@@ -18,7 +18,7 @@ Using the built-in JavaScript interpreter, you can easily set variables to hold 
 Alternatively, you can compose a transaction in a single line with:
 
 ```js
-> webchain.sendTransaction({from:webchain.coinbase, to:webchain.accounts[1], value: web3.toWei(0.05, "ether")})
+> webchain.sendTransaction({from:webchain.coinbase, to:webchain.accounts[1], value: web3.toWei(0.05, "ether"), gas:21000});})
 Please unlock account d1ade25ccd3d550a7eb532ac759cac7be09c2719.
 Passphrase: 
 Account is now unlocked for this session.
