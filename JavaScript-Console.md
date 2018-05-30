@@ -2,11 +2,11 @@
 
 Webchain implements a **javascript runtime environment** (JSRE) that can be used in either interactive (console) or non-interactive (script) mode.
 
-Webchain's Javascript console exposes the full [web3 JavaScript Dapp API](https://github.com/ethereumproject/wiki/wiki/JavaScript-API) and the [admin API](./JavaScript-Console#javascript-console-api).
+Webchain's Javascript console exposes the full [web3 JavaScript Dapp API](./JavaScript-API) and the [admin API](./JavaScript-Console#javascript-console-api).
 
 ## Interactive use: the JSRE REPL  Console
 
-The `ethereum CLI` executable `webchaind` has a JavaScript console (a **Read, Evaluate & Print Loop** = REPL exposing the JSRE), which can be started with the `console` or `attach` subcommand. The `console` subcommands starts the webchaind node and then opens the console. The `attach` subcommand will not start the webchaind node but instead tries to open the console on a running webchaind instance.
+The `webchain CLI` executable `webchaind` has a JavaScript console (a **Read, Evaluate & Print Loop** = REPL exposing the JSRE), which can be started with the `console` or `attach` subcommand. The `console` subcommands starts the webchaind node and then opens the console. The `attach` subcommand will not start the webchaind node but instead tries to open the console on a running webchaind instance.
 
 ```shell
 $ webchaind 2>>out.log console # redirect logs to a file and begin interactive console session
@@ -64,7 +64,7 @@ You can exit the console cleanly by typing `exit` or simply with `CTRL-C`.
 
 ## Caveat
 
-The go-ethereum JSRE uses the [Otto JS VM](https://github.com/robertkrimen/otto) which has some limitations:
+The webchaind JSRE uses the [Otto JS VM](https://github.com/robertkrimen/otto) which has some limitations:
 
 * "use strict" will parse, but does nothing.
 * The regular expression engine (re2/regexp) is not fully compatible with the ECMA5 specification.
@@ -75,25 +75,25 @@ Since `web3.js` uses the [`bignumber.js`](https://github.com/MikeMcl/bignumber.j
 
 ## Timers
 
-In addition to the full functionality of JS (as per ECMA5), the ethereum JSRE is augmented with various timers. It implements `setInterval`, `clearInterval`, `setTimeout`, `clearTimeout` you may be used to using in browser windows. It also provides implementation for `admin.sleep(seconds)` and a block based timer, `admin.sleepBlocks(n)` which sleeps till the number of new blocks added is equal to or greater than `n`, think "wait for n confirmations".
+In addition to the full functionality of JS (as per ECMA5), the webchain JSRE is augmented with various timers. It implements `setInterval`, `clearInterval`, `setTimeout`, `clearTimeout` you may be used to using in browser windows. It also provides implementation for `admin.sleep(seconds)` and a block based timer, `admin.sleepBlocks(n)` which sleeps till the number of new blocks added is equal to or greater than `n`, think "wait for n confirmations".
 
 # Management APIs
 
-Beside the official [DApp API](https://github.com/ethereumproject/wiki/wiki/JSON-RPC) interface the go ethereum node has support for additional management API's. These API's are offered using [JSON-RPC](http://www.jsonrpc.org/specification) and follow the same conventions as used in the DApp API. The go ethereum package comes with a console client which has support for all additional API's.
+Beside the official [DApp API](./JSON-RPC) interface the go webchain node has support for additional management API's. These API's are offered using [JSON-RPC](http://www.jsonrpc.org/specification) and follow the same conventions as used in the DApp API. The go webchain package comes with a console client which has support for all additional API's.
 
 # How to
-It is possible to specify the set of API's which are offered over an interface with the `--${interface}api` command line argument for the go ethereum daemon. Where `${interface}` can be `rpc` for the `http` interface or `ipc` for an unix socket on unix or named pipe on Windows.
+It is possible to specify the set of API's which are offered over an interface with the `--${interface}api` command line argument for the go webchain daemon. Where `${interface}` can be `rpc` for the `http` interface or `ipc` for an unix socket on unix or named pipe on Windows.
 
-For example, `webchaind --ipcapi "admin,eth,miner" --rpcapi "eth,web3"` will
+For example, `webchaind --ipcapi "admin,webchainh,miner" --rpcapi "webchain,web3"` will
 * enable the admin, official DApp and miner API over the IPC interface
 * enable the webchain and web3 API over the RPC interface
 
-Please note that offering an API over the `rpc` interface will give everyone access to the API who can access this interface (e.g. DApp's). So be careful which API's you enable. By default webchaind enables all API's over the `ipc` interface and only the eth,net and web3 API's over the `rpc` and `ws` interface.
+Please note that offering an API over the `rpc` interface will give everyone access to the API who can access this interface (e.g. DApp's). So be careful which API's you enable. By default webchaind enables all API's over the `ipc` interface and only the webchain,net and web3 API's over the `rpc` and `ws` interface.
 
 To determine which API's an interface provides the `modules` transaction can be used, e.g. over an `ipc` interface on unix systems:
 
 ```
-echo '{"jsonrpc":"2.0","method":"rpc_modules","params":[],"id":1}' | socat -,ignoreeof  UNIX-CONNECT:$HOME/.ethereum/webchaind.ipc
+echo '{"jsonrpc":"2.0","method":"rpc_modules","params":[],"id":1}' | socat -,ignoreeof  UNIX-CONNECT:$HOME/.webchain/webchaind.ipc
 ```
 will give all enabled modules including the version number:
 ```
@@ -117,7 +117,7 @@ will give all enabled modules including the version number:
 ```
 
 ## Integration
-These additional API's follow the same conventions as the official DApp API. Web3 can be [extended](https://github.com/ethereumproject/web3.js/pull/229) and used to consume these additional API's.
+These additional API's follow the same conventions as the official DApp API. Web3 can be [extended](https://github.com/webchainproject/web3.js/pull/229) and used to consume these additional API's.
 
 The different functions are split into multiple smaller logically grouped API's. Examples are given for the [Javascript console](./JavaScript-Console) but can easily be converted to a rpc request.
 
@@ -125,7 +125,7 @@ The different functions are split into multiple smaller logically grouped API's.
 
 * Console: `miner.start()`
 
-* IPC: `echo '{"jsonrpc":"2.0","method":"miner_start","params":[],"id":1}' | socat -,ignoreeof  UNIX-CONNECT:$HOME/.ethereum/webchaind.ipc`
+* IPC: `echo '{"jsonrpc":"2.0","method":"miner_start","params":[],"id":1}' | socat -,ignoreeof  UNIX-CONNECT:$HOME/.webchain/webchaind.ipc`
 
 * RPC: `curl -X POST --data '{"jsonrpc":"2.0","method":"miner_start","params":[],"id":74}' localhost:39573`
 
@@ -133,16 +133,16 @@ With the number of THREADS as an arguments:
 
 * Console: `miner.start(4)`
 
-* IPC: `echo '{"jsonrpc":"2.0","method":"miner_start","params":["0x04"],"id":1}' | socat -,ignoreeof  UNIX-CONNECT:$HOME/.ethereum/webchaind.ipc`
+* IPC: `echo '{"jsonrpc":"2.0","method":"miner_start","params":["0x04"],"id":1}' | socat -,ignoreeof  UNIX-CONNECT:$HOME/.webchain/webchaind.ipc`
 
 * RPC: `curl -X POST --data '{"jsonrpc":"2.0","method":"miner_start","params":["0x04"],"id":74}' localhost:39573`
 
 ## Management API Reference
 
-* [eth](#eth)
-  * [sign](#eth-sign)
-  * [pendingTransactions](#eth-pendingtransactions)
-  * [resend](#eth-resend)
+* [webchain](#webchain)
+  * [sign](#webchain-sign)
+  * [pendingTransactions](#webchain-pendingtransactions)
+  * [resend](#webchain-resend)
 * [webchaind](#webchaind)
   * [getAddressTransactions](#webchaind-getAddressTransactions)
 * [admin](#admin)
@@ -196,7 +196,7 @@ With the number of THREADS as an arguments:
 * [clearTimeout](#clearTimeout)
 * [web3](#web3)
 * [net](#net)
-* [eth](#eth)
+* [webchain](#webchain)
 * [shh](#shh)
 * [inspect](#inspect)
 
@@ -343,7 +343,7 @@ information on the node.
 }
 ```
 
-To connect to a node, use the [enode-format](https://github.com/ethereumproject/wiki/wiki/enode-url-format) nodeUrl as an argument to [addPeer](#adminaddpeer) or with CLI param `bootnodes`.
+To connect to a node, use the [enode-format](https://github.com/webchainproject/wiki/wiki/enode-url-format) nodeUrl as an argument to [addPeer](#adminaddpeer) or with CLI param `bootnodes`.
 
 ***
 
@@ -351,7 +351,7 @@ To connect to a node, use the [enode-format](https://github.com/ethereumproject/
 
     admin.addPeer(nodeURL)
 
-Pass a `nodeURL` to connect a to a peer on the network. The `nodeURL` needs to be in [enode URL format](https://github.com/ethereumproject/wiki/wiki/enode-url-format). webchaind will maintain the connection until it
+Pass a `nodeURL` to connect a to a peer on the network. The `nodeURL` needs to be in [enode URL format](https://github.com/webchainproject/wiki/wiki/enode-url-format). webchaind will maintain the connection until it
 shuts down and attempt to reconnect if the connection drops intermittently.
 
 You can find out your own node URL by using [nodeInfo](#adminnodeinfo) or looking at the logs when the node boots up e.g.:
@@ -384,7 +384,7 @@ an array of objects with information about connected peers.
 
 ```
 > admin.peers
-[ { ID: '0x6cdd090303f394a1cac34ecc9f7cda18127eafa2a3a06de39f6d920b0e583e062a7362097c7c65ee490a758b442acd5c80c6fce4b148c6a391e946b45131365b', Name: 'Webchain(G)/v0.9.0/linux/go1.4.1', Caps: 'eth/56, shh/2', RemoteAddress: '54.169.166.226:30303', LocalAddress: '10.1.4.216:58888' } { ID: '0x4f06e802d994aaea9b9623308729cf7e4da61090ffb3615bc7124c5abbf46694c4334e304be4314392fafcee46779e506c6e00f2d31371498db35d28adf85f35', Name: 'Mist/v0.9.0/linux/go1.4.2', Caps: 'eth/58, shh/2', RemoteAddress: '37.142.103.9:30303', LocalAddress: '10.1.4.216:62393' } ]
+[ { ID: '0x6cdd090303f394a1cac34ecc9f7cda18127eafa2a3a06de39f6d920b0e583e062a7362097c7c65ee490a758b442acd5c80c6fce4b148c6a391e946b45131365b', Name: 'Webchain(G)/v0.9.0/linux/go1.4.1', Caps: 'webchain/56, shh/2', RemoteAddress: '54.169.166.226:30303', LocalAddress: '10.1.4.216:58888' } { ID: '0x4f06e802d994aaea9b9623308729cf7e4da61090ffb3615bc7124c5abbf46694c4334e304be4314392fafcee46779e506c6e00f2d31371498db35d28adf85f35', Name: 'Mist/v0.9.0/linux/go1.4.2', Caps: 'webchain/58, shh/2', RemoteAddress: '37.142.103.9:30303', LocalAddress: '10.1.4.216:62393' } ]
 ```
 ***
 
@@ -431,7 +431,7 @@ admin.exportChain('path/to/file')
 
      admin.startRPC(host, portNumber, corsheader, modules)
 
-Starts the HTTP server for the [JSON-RPC](https://github.com/ethereumproject/wiki/wiki/JSON-RPC).
+Starts the HTTP server for the [JSON-RPC](https://github.com/webchainproject/wiki/wiki/JSON-RPC).
 
 ##### Returns
 
@@ -440,7 +440,7 @@ Starts the HTTP server for the [JSON-RPC](https://github.com/ethereumproject/wik
 ##### Example
 
 ```javascript
-admin.startRPC("127.0.0.1", 39573, "*", "web3,net,eth")
+admin.startRPC("127.0.0.1", 39573, "*", "web3,net,webchain")
 // true
 ```
 
@@ -450,7 +450,7 @@ admin.startRPC("127.0.0.1", 39573, "*", "web3,net,eth")
 
     admin.stopRPC()
 
-Stops the HTTP server for the [JSON-RPC](https://github.com/ethereumproject/wiki/wiki/JSON-RPC).
+Stops the HTTP server for the [JSON-RPC](https://github.com/webchainproject/wiki/wiki/JSON-RPC).
 
 ##### Returns
 
@@ -469,7 +469,7 @@ admin.stopRPC()
 
      admin.startWS(host, portNumber, allowedOrigins, modules)
 
-Starts the websocket server for the [JSON-RPC](https://github.com/ethereumproject/wiki/wiki/JSON-RPC).
+Starts the websocket server for the [JSON-RPC](https://github.com/webchainproject/wiki/wiki/JSON-RPC).
 
 ##### Returns
 
@@ -478,7 +478,7 @@ Starts the websocket server for the [JSON-RPC](https://github.com/ethereumprojec
 ##### Example
 
 ```javascript
-admin.startWS("127.0.0.1", 39573, "*", "web3,net,eth")
+admin.startWS("127.0.0.1", 39573, "*", "web3,net,webchain")
 // true
 ```
 
@@ -488,7 +488,7 @@ admin.startWS("127.0.0.1", 39573, "*", "web3,net,eth")
 
     admin.stopWS()
 
-Stops the websocket server for the [JSON-RPC](https://github.com/ethereumproject/wiki/wiki/JSON-RPC).
+Stops the websocket server for the [JSON-RPC](https://github.com/webchainproject/wiki/wiki/JSON-RPC).
 
 ##### Returns
 
@@ -730,7 +730,7 @@ miner.stop()
 
     miner.startAutoDAG()
 
-Starts automatic pregeneration of the [ethash DAG](https://github.com/ethereumproject/wiki/wiki/Ethash-DAG). This process make sure that the DAG for the subsequent epoch is available allowing mining right after the new epoch starts. If this is used by most network nodes, then blocktimes are expected to be normal at epoch transition. Auto DAG is switched on automatically when mining is started and switched off when the miner stops.
+Starts automatic pregeneration of the [ethash DAG](./Ethash-DAG). This process make sure that the DAG for the subsequent epoch is available allowing mining right after the new epoch starts. If this is used by most network nodes, then blocktimes are expected to be normal at epoch transition. Auto DAG is switched on automatically when mining is started and switched off when the miner stops.
 
 ##### Returns
 
@@ -742,7 +742,7 @@ Starts automatic pregeneration of the [ethash DAG](https://github.com/ethereumpr
 
     miner.stopAutoDAG()
 
-Stops automatic pregeneration of the [ethash DAG](https://github.com/ethereumproject/wiki/wiki/Ethash-DAG). Auto DAG is switched off automatically when mining is stops.
+Stops automatic pregeneration of the [ethash DAG](./Ethash-DAG). Auto DAG is switched off automatically when mining is stops.
 
 ##### Returns
 
@@ -832,7 +832,7 @@ hash in hex format
     debug.getBlockRlp(blockNumber)
 
 Returns the hexadecimal representation of the RLP encoding of the block.
-See [web3.webchain.getBlock](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3ethgetblock) for more details on block fields and lookup by number or hash.
+See [web3.webchain.getBlock](https://github.com/webchainproject/wiki/wiki/JavaScript-API#web3ethgetblock) for more details on block fields and lookup by number or hash.
 
 ##### Returns
 
@@ -972,17 +972,17 @@ Loads a JavaScript file and executes it. Relative paths are interpreted as relat
 ***
 
 #### web3
-The `web3` exposes all methods of the [JavaScript API](https://github.com/ethereumproject/wiki/wiki/JavaScript-API).
+The `web3` exposes all methods of the [JavaScript API](https://github.com/webchainproject/wiki/wiki/JavaScript-API).
 
 ***
 
 #### net
-The `net` is a shortcut for [web3.net](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3net).
+The `net` is a shortcut for [web3.net](https://github.com/webchainproject/wiki/wiki/JavaScript-API#web3net).
 
 ***
 
-#### eth
-The `eth` is a shortcut for [web3.eth](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3eth). In addition to the `web3` and `eth` interfaces exposed by [web3.js](https://github.com/ethereumproject/web3.js) a few additional calls are exposed.
+#### webchain
+The `webchain` is a shortcut for [web3.webchain](./JavaScript-API#web3eth). In addition to the `web3` and `webchain` interfaces exposed by [web3.js](https://github.com/webchainproject/web3.js) a few additional calls are exposed.
 
 ***
 
@@ -1016,7 +1016,7 @@ webchain.resend(tx, web3.toWei(10, "szabo"))
 
 
 #### shh
-The `shh` is a shortcut for [web3.shh](https://github.com/ethereumproject/wiki/wiki/JavaScript-API#web3shh).
+The `shh` is a shortcut for [web3.shh](https://github.com/webchainproject/wiki/wiki/JavaScript-API#web3shh).
 
 ***
 
