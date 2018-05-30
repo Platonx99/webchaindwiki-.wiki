@@ -23,7 +23,7 @@ The attach node accepts an endpoint in case the webchaind node is running with a
     $ webchaind attach http://191.168.1.1:39573
     $ webchaind attach ws://191.168.1.1:39573
 
-Note that by default the webchaind node doesn't start the http and weboscket service and not all functionality is provided over these interfaces due to security reasons. These defaults can be overridden when the `--rpcapi` and `--wsapi` arguments when the webchaind node is started, or with [admin.startRPC](admin_startRPC) and [admin.startWS](admin_startWS).
+Note that by default the webchaind node doesn't start the http and weboscket service and not all functionality is provided over these interfaces due to security reasons. These defaults can be overridden when the `--rpcapi` and `--wsapi` arguments when the webchaind node is started, or with admin.startRPC and admin.startWS
 
 If you need log information, start with:
 
