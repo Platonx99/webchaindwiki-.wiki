@@ -5,8 +5,6 @@
 
 If you lose the password you use to encrypt your account, you will not be able to access that account. _Repeat_: It is NOT possible to access your account without a password and there is no _forgot my password_ option here. __Do not forget it.__
 
-**Note**: the key file name naming convention changed as of `0.9.36`. This document is meant to reflect accurate information on accounts as used by the [Frontier release](./Frontier). 
-
 **Note**: If you're interested in managing a large number (~100k+) accounts, please check out the [Indexing Accounts Wiki page](./Indexing-Accounts).
 
 Webchaind provides account management via the `account` subcommand:
