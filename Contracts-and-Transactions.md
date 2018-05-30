@@ -67,7 +67,7 @@ Note that other languages also exist, notably [serpent](./Serpent) and [LLL](htt
 
 ## Contract/Dapp development environments and frameworks
 
-* [Mix standalone IDE](https://github.com/webchain-network/webchaind/wiki/Mix:-The-DApp-IDE) by ETHDEV
+* [Mix standalone IDE](./Mix:-The-DApp-IDE) by ETHDEV
 * in-browser [Cosmo](http://meteor-dapp-cosmo.meteor.com) that connects to `webchaind` via RPC. By Nick Dodson
 * [embark framework](https://github.com/iurimatias/embark-framework/) by Iuri Mathias
 * [truffle](https://github.com/ConsenSys/truffle) by  Tim Coulter
