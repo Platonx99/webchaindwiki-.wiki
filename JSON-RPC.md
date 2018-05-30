@@ -17,7 +17,6 @@ Default JSON-RPC endpoints:
 |---|---|
 | C++ | http://localhost:39573 |
 | Go | http://localhost:39573 |
-| Py | http://localhost:4000 |
 
 ### Go
 
@@ -60,22 +59,14 @@ You can also specify JSON-RPC port (default is 39573):
 ```bash
 ./eth -j --json-rpc-port 8079
 ```
-
-### Python
-In python the JSONRPC server is currently started by default and listens on `127.0.0.1:4000`
-
-You can change the port and listen address by giving a config option.
-
-`pyethapp -c jsonrpc.listen_port=4002 -c jsonrpc.listen_host=127.0.0.2 run`
-
 ## JSON-RPC support
 
-| | cpp-webchain | go-webchain | py-webchain |
-|-------|:------------:|:-----------:|:-----------:|
+| | cpp-webchain | go-webchain | 
+|-------|:------------:|:-----------:|
 | JSON-RPC 1.0 | &#x2713; | | |
-| JSON-RPC 2.0 | &#x2713; | &#x2713; | &#x2713; |
-| Batch requests | &#x2713; |  &#x2713; |  &#x2713; |
-| HTTP | &#x2713; | &#x2713; | &#x2713; |
+| JSON-RPC 2.0 | &#x2713; | &#x2713; | 
+| Batch requests | &#x2713; |  
+| HTTP | &#x2713; | &#x2713; |
 
 ## Output HEX values
 
