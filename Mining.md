@@ -273,13 +273,18 @@ You will see other amount then 5 but it will be different from 0
 If not, there can be some reason.
 First - your webchaind not synchronizing with network. So you need some time to wait (maybe about 1 hour)
 Also you can try to run 
-`
+
 `webchaind --fast console`
-` 
+
+or you can download blockchain file here: https://webchain.network/blockchain.raw and import it by executing:
+
+`$ webchaind --fakepow import <path where you downloaded the blockchain>/blockchain.raw`
+
+
 and retry to get balance, or wait some time and try again
 
 Second - your local time is not correct
-Check please your OS for how to resync your clock (example sudo ntpdate -s time.nist.gov) because even 12 seconds too fast can lead to 0 peers.
+Check please your OS for how to resync your clock (example `sudo ntpdate -s time.nist.gov`) because even 12 seconds too fast can lead to 0 peers.
 
 Also you can see your real time balance of coins at https://explorer.webchain.network, enter you wallet number at the right top of page and you will how much coins you have for now
 
