@@ -79,7 +79,6 @@ will show you your based wallet number in system
 
 `0`
 
-
 Will show your actual balance of your wallet, currently its 0 , but we will mine and it will grow up
 
 *Step 3. Mining*
@@ -92,7 +91,7 @@ CPU Mining with Webchains
 
 NOTE: Ensure your blockchain is fully synchronised with the main chain before starting to mine, otherwise you will not be mining on the main chain.
 
-When you start up your webchain node with geth it is not mining by default. To start it in mining mode, you use the --mine command line option. The -minerthreads parameter can be used to set the number parallel mining threads (defaulting to the total number of processor cores).
+When you start up your webchain node with webchaind it is not mining by default. To start it in mining mode, you use the --mine command line option. The -minerthreads parameter can be used to set the number parallel mining threads (defaulting to the total number of processor cores).
 
 `webchaind --mine --minerthreads=4`
 
@@ -179,7 +178,7 @@ Note that it will happen often that you find a block yet it never makes it to th
 
 The logs show locally mined blocks confirmed after 5 blocks. At the moment you may find it easier and faster to generate the list of your mined blocks from these logs.
 
-Mining success depends on the set block difficulty. Block difficulty dynamically adjusts each block in order to regulate the network hashing power to produce a 12 second blocktime. Your chances of finding a block therefore follows from your hashrate relative to difficulty. The time you need to wait you are expected to find a block can be estimated with the following code:
+Mining success depends on the set block difficulty. Block difficulty dynamically adjusts each block in order to regulate the network hashing power to produce a 10 second blocktime. Your chances of finding a block therefore follows from your hashrate relative to difficulty. The time you need to wait you are expected to find a block can be estimated with the following code:
 
 INCORRECT...CHECKING
 
@@ -244,13 +243,7 @@ So all you need is to run miner and wait some time (maybe 5 min, maybe 1 hour) w
 
 *Step 4. Pool and payments*
 
-Currently we have 2 pools - *pool.webchain.network:3333* and *pool2.webchain.network:2222*
-
-The difference is in difficulty of block solution job
-First pool has 20000 difficulty, second pool has 5000 difficulty
-
-If you have slow CPU so you should set your pool in config.json of miner to second pool - pool2.webchain.network:2222 
-because if you will not send accepted shares to pool you even cannot see your presence on mining pool
+Currently we have official pool - *pool.webchain.network:3333*
 
 So we start mining and then open https://pool.webchain.network/
 in search string below "Your Stats & Payment History" we put our wallet number:
