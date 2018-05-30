@@ -4,8 +4,9 @@
 
 The basic way of sending a simple transaction of ether with the Javascript console is as follows:
 ```js
-> webchain.sendTransaction({from:sender, to:receiver, value: amount})
+> webchain.sendTransaction({from:sender, to:receiver, value: amount, gas: gasamount})
 ```
+Gas is the internal pricing for running a transaction or contract in Webchain. You can send transaction also without specifying it 
 
 Using the built-in JavaScript interpreter, you can easily set variables to hold these values. For example:
 
@@ -39,5 +40,5 @@ error: could not unlock sender account
 The Javascript commands from above can be executed _without_ entering the interactive Javascript console by using the `--exec` command line option:
 
 ```shell
-$ webchaind --exec='webchain.sendTransaction({from:sender, to:receiver, value: amount})' [console|attach]
+$ webchaind --exec='webchain.sendTransaction({from:sender, to:receiver, value: amount, gas: gasamount})' [console|attach]
 ```
