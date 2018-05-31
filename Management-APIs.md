@@ -556,26 +556,27 @@ storage and code).
 #### Example
 
 ```javascript
-> debug.dumpBlock(10)
+> debug.dumpBlock(100)
 {
-    fff7ac99c8e4feb60c9750054bdc14ce1857f181: {
-      balance: "49358640978154672",
+  accounts: {
+    8cc415d55815d092d59d1ff66bd751bae519c9ec: {
+      balance: "350000000000000000000000000",
       code: "",
       codeHash: "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
-      nonce: 2,
+      nonce: 0,
       root: "56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
       storage: {}
     },
-    fffbca3a38c3c5fcb3adbb8e63c04c3e629aafce: {
-      balance: "3460945928",
+    9bb1faef5dbb862af015d83c2c473182fb8fb5da: {
+      balance: "5003125000000000000000",
       code: "",
       codeHash: "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
-      nonce: 657,
+      nonce: 0,
       root: "56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
       storage: {}
     }
   },
-  root: "19f4ed94e188dd9c7eb04226bd240fa6b449401a6c656d6d2816a87ccaf206f1"
+  root: "799858eef322c63a62bf4f4ae61ae569f55a4d2cd4b65f3c106d3f0b233e1261"
 }
 ```
 
