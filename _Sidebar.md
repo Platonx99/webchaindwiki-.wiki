@@ -35,6 +35,8 @@ W [Home](./Home)
 
 [Contract Tutorial](./Contract-Tutorial)
 
+[Private Networking Tutorial](./Private-Networking-Tutorial)
+
 [Native DApps in Go](./Native-DApps-in-Go)
 
 [FAQ](./FAQ)
