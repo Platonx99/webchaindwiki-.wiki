@@ -157,7 +157,7 @@ currently uses to store all its databases.
 
 ```javascript
 > admin.datadir
-"/home/karalabe/.ethereum"
+"/home/karalabe/.webchain"
 ```
 
 ### admin_nodeInfo
@@ -166,7 +166,7 @@ The `nodeInfo` administrative property can be queried for all the information kn
 Webchaind node at the networking granularity. These include general information about the node itself as a
 participant of the [ÐΞVp2p](https://github.com/ethereumproject/wiki/wiki/%C3%90%CE%9EVp2p-Wire-Protocol) P2P
 overlay protocol, as well as specialized information added by each of the running application protocols
-(e.g. `eth`, `les`, `shh`, `bzz`).
+(e.g. `webchain`, `les`, `shh`, `bzz`).
 
 | Client  | Method invocation                         |
 |:-------:|-------------------------------------------|
@@ -179,24 +179,25 @@ overlay protocol, as well as specialized information added by each of the runnin
 ```javascript
 > admin.nodeInfo
 {
-  enode: "enode://44826a5d6a55f88a18298bca4773fca5749cdc3a5c9f308aa7d810e9b31123f3e7c5fba0b1d70aac5308426f47df2a128a6747040a3815cc7dd7167d03be320d@[::]:30303",
-  id: "44826a5d6a55f88a18298bca4773fca5749cdc3a5c9f308aa7d810e9b31123f3e7c5fba0b1d70aac5308426f47df2a128a6747040a3815cc7dd7167d03be320d",
+  enode: "enode://24bf4e5d671141c93c7d139b1b9774bc6c8b41a69ceff60dbcd1463bca1ad47ed2dbd07cf08b3bcf1d3c9b357d6268bce3c426716daecf97b2d82d6a2c9722d3@[::]:31440",
+  id: "24bf4e5d671141c93c7d139b1b9774bc6c8b41a69ceff60dbcd1463bca1ad47ed2dbd07cf08b3bcf1d3c9b357d6268bce3c426716daecf97b2d82d6a2c9722d3",
   ip: "::",
-  listenAddr: "[::]:30303",
-  name: "Webchaind/v1.5.0-unstable/linux/go1.6",
+  listenAddr: "[::]:31440",
+  name: "webchaind/v0.1.0/linux/go1.10rc2",
   ports: {
-    discovery: 30303,
-    listener: 30303
+    discovery: 31440,
+    listener: 31440
   },
   protocols: {
-    eth: {
-      difficulty: 17334254859343145000,
-      genesis: "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
-      head: "0xb83f73fbe6220c111136aefd27b160bf4a34085c65ba89f24246b3162257c36a",
-      network: 1
+    web: {
+      difficulty: 978825875552,
+      genesis: "0x78e066e78f30695e6c4218db4af16a670085b58e592378e864b40156b87a4c19",
+      head: "0xa8a51971b7aed4608ac28ee886add7810593892d9fa4c343523846d4aaf07966",
+      network: 37129
     }
   }
 }
+
 ```
 
 ### admin_peers
@@ -205,7 +206,7 @@ The `peers` administrative property can be queried for all the information known
 remote nodes at the networking granularity. These include general information about the nodes themselves
 as participants of the [ÐΞVp2p](https://github.com/ethereumproject/wiki/wiki/%C3%90%CE%9EVp2p-Wire-Protocol)
 P2P overlay protocol, as well as specialized information added by each of the running application
-protocols (e.g. `eth`, `les`, `shh`, `bzz`).
+protocols (e.g. `webchain`, `les`, `shh`, `bzz`).
 
 | Client  | Method invocation                        |
 |:-------:|------------------------------------------|
