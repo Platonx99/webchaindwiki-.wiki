@@ -105,9 +105,9 @@ You can also start and stop CPU mining at runtime using the console. miner.start
 
 `true`
 
-Note that mining for real ether only makes sense if you are in sync with the network (since you mine on top of the consensus block). Therefore the eth blockchain downloader/synchroniser will delay mining until syncing is complete, and after that mining automatically starts unless you cancel your intention with miner.stop().
+Note that mining for real WEBs only makes sense if you are in sync with the network (since you mine on top of the consensus block). Therefore the wechain blockchain downloader/synchroniser will delay mining until syncing is complete, and after that mining automatically starts unless you cancel your intention with miner.stop().
 
-In order to earn ether you must have your etherbase (or coinbase) address set. This etherbase defaults to your primary account. If you don't have an etherbase address, then geth --mine will not start up.
+In order to earn WEBs you must have your etherbase (or coinbase) address set. This etherbase defaults to your primary account. If you don't have an etherbase address, then webchain--mine will not start up.
 
 You can set your etherbase on the command line:
 
@@ -143,7 +143,7 @@ You can check your hashrate with miner.hashrate, the result is in H/s (Hash oper
 `> miner.hashrate
 712000`
 
-After you successfully mined some blocks, you can check the ether balance of your etherbase account. Now assuming your etherbase is a local account:
+After you successfully mined some blocks, you can check the WEBs balance of your etherbase account. Now assuming your etherbase is a local account:
 
 `> webchain.getBalance(webchain.coinbase).toNumber();
 '34698870000000' `
