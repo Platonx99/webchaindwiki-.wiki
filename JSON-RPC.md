@@ -13,10 +13,7 @@ See the [JavaScript API](./JavaScript-API) for more.
 
 Default JSON-RPC endpoints:
 
-| Client | URL |
-|---|---|
-
-| Go | http://localhost:39573 |
+http://localhost:39573 
 
 ### Go
 
@@ -47,11 +44,10 @@ webchaind --rpc --rpc-api="admin,debug,webchain,miner"
 
 For a list of available APIs, use `webchaind help | grep rpc-api`.
 
-
-
 ```
 ## JSON-RPC support
- go-webchain : JSON-RPC 2.0 , Batch requests , HTTP
+
+JSON-RPC 2.0 , Batch requests , HTTP
 
 ## Output HEX values
 
