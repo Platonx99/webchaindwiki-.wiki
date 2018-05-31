@@ -1,4 +1,4 @@
-Beside the official [DApp APIs](https://github.com/ethereumproject/wiki/wiki/JSON-RPC) interface go-ethereum
+Beside the official [DApp APIs](./JSON-RPC) interface webchaind
 has support for additional management APIs. Similar to the DApp APIs, these are also provided using
 [JSON-RPC](http://www.jsonrpc.org/specification) and follow exactly the same conventions. Webchaind comes
 with a console client which has support for all additional APIs described here.
@@ -9,7 +9,7 @@ To offer these APIs over the Webchaind RPC endpoints, please specify them with t
 command line argument (where `${interface}` can be `rpc` for the HTTP endpoint, `ws` for the WebSocket
 endpoint and `ipc` for the unix socket (Unix) or named pipe (Windows) endpoint).
 
-For example: `webchaind --ipcapi admin,eth,miner --rpcapi eth,web3 --rpc`
+For example: `webchaind --ipcapi admin,webchain,miner --rpcapi webchain,web3 --rpc`
 
 * Enables the admin, official DApp and miner API over the IPC interface
 * Enables the official DApp and web3 API over the HTTP interface
@@ -76,7 +76,7 @@ With the number of THREADS as an arguments:
 
 ## List of management APIs
 
-Beside the officially exposed DApp API namespaces (`eth`, `shh`, `web3`), Webchaind provides the following
+Beside the officially exposed DApp API namespaces (`webchain`, `shh`, `web3`), Webchaind provides the following
 extra management API namespaces:
 
 * `admin`: Webchaind node management
