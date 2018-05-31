@@ -84,7 +84,7 @@ eth_compileSolidity method not available: solc (solidity compiler) not found
     at <anonymous>:1:1
 ```
 
-After you found a way to install `solc`, you make sure it's in the path. If [`webchain.getCompilers()`](./JavaScript-API#web3ethgetcompilers) still does not find it (returns an empty array), you can set a custom path to the `solc` executable on the command line using th `solc` flag.
+After you found a way to install `solc`, you make sure it's in the path. If webchain.getCompilers() still does not find it (returns an empty array), you can set a custom path to the `solc` executable on the command line using th `solc` flag.
 
 ```
 webchaind --datadir ~/frontier/00 --solc /usr/local/bin/solc --natspec
@@ -144,7 +144,7 @@ You are ready to compile solidity code in the `webchaind` JS console using webch
 }
 ```
 
-The compiler is also available via [RPC](./JSON-RPC) and therefore via [web3.js](./JavaScript-API#web3ethcompilesolidity) to any in-browser Ðapp connecting to `webchaind` via RPC/IPC.
+The compiler is also available via [RPC](./JSON-RPC) and therefore via web3.js to any in-browser Ðapp connecting to `webchaind` via RPC/IPC.
 
 The following example shows how you interface `webchaind` via JSON-RPC to use the compiler.
 
@@ -276,7 +276,7 @@ MyContract.new({from: primaryAccount, data: contract.code}, function(error, cont
 
 # Interacting with contracts
 
-[`webchain.contract`](./JavaScript-API#web3ethcontract) can be used to define a contract _class_ that will comply with the contract interface as described in its [ABI definition](./Webchain-Contract-ABI).
+webchain.contract can be used to define a contract _class_ that will comply with the contract interface as described in its ABI definition
 
 ```js
 var Multiply7 = webchain.contract(contract.info.abiDefinition);
