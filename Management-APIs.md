@@ -50,8 +50,7 @@ will give all enabled modules including the version number:
 
 ## Consuming the management APIs
 
-These additional APIs follow the same conventions as the official DApp APIs. Web3 can be
-[extended](https://github.com/ethereumproject/web3.js/pull/229) and used to consume these additional APIs. 
+These additional APIs follow the same conventions as the official DApp APIs.  
 
 The different functions are split into multiple smaller logically grouped APIs. Examples are given
 for the [JavaScript console](./JavaScript-Console) but
