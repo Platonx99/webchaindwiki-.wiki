@@ -53,7 +53,7 @@ To get more information about the connected peers, such as IP address and port n
     id: "05c4c8851e97195145d20af9454d49f4f4e6f9b0edb44e274833ba4b43034af1a4cbc84a6f87aae10947e3eeca9e3975292ef981ec8c0bc6e23939f0817f8d2c",
     name: "webchaind/v0.1.0/linux/go1.10rc2",
     network: {
-      localAddress: "54.37.208.4:60254",
+      localAddress: "54.37.208.44:60254",
       remoteAddress: "212.32.255.133:31440"
     },
     protocols: {
@@ -68,7 +68,7 @@ To get more information about the connected peers, such as IP address and port n
     id: "3f23e222ac0463133ce5310b9a1994e171c46a18504501fa4596a4690981472e7ca2b3bb3f90ceae348ac1b7c5e2186b1b35d9825950fbdfff0d3d47c2b6917d",
     name: "webchaind/source/windows/go1.10.1",
     network: {
-      localAddress: "54.37.208.4:59666",
+      localAddress: "54.37.208.44:59666",
       remoteAddress: "220.233.171.11:31440"
     },
     protocols: {
@@ -83,7 +83,7 @@ To get more information about the connected peers, such as IP address and port n
     id: "8b0aea00c6570f8c4409ddbdd5e5f8ea1b29f5c7ebb3b215da25241f09163ed633be411f419b9efc943c490070a0167980546415d965477cf9b8827cc71e9e50",
     name: "webchaind/source/windows/go1.10.1",
     network: {
-      localAddress: "54.37.208.4:49132",
+      localAddress: "54.37.208.44:49132",
       remoteAddress: "220.92.195.124:31440"
     },
     protocols: {
@@ -98,7 +98,7 @@ To get more information about the connected peers, such as IP address and port n
     id: "f649ef9b7430846a817c1f20304197159d0f3c714cc6105870164696983fc1cb44f46a8d32808dc96b018c8ec54f0e37d5499a8d24f0c7c10f84f861d9c9fbaa",
     name: "webchaind/v0.1.0/linux/go1.10rc2",
     network: {
-      localAddress: "54.37.208.4:43742",
+      localAddress: "54.37.208.44:43742",
       remoteAddress: "212.32.255.18:31440"
     },
     protocols: {
