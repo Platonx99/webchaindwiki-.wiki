@@ -101,15 +101,3 @@ true
 > admin.peers
 ...
 ```
-
-## Local cluster
-
-As an extention of the above, you can spawn a local cluster of nodes easily. It can also be scripted including account creation which is needed for mining. 
-See [`webchaindcluster.sh`](https://github.com/ethersphere/eth-utils) script, and the README there for usage and examples.
-
-## Monitoring your nodes
-
-[This page](./Network-Status) describes how to use the [The Webchain (centralised) network status monitor (known sometimes as "eth-netstats")](http://stats.ethdev.com) to monitor your nodes.
-
-[This page](./Setting-up-monitoring-on-local-cluster) or [this README](https://github.com/ethersphere/eth-utils) 
-describes how you set up your own monitoring service for a (private or public) local cluster.
