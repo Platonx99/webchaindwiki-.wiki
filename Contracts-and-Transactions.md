@@ -108,7 +108,7 @@ Let us take this simple contract source:
 
 This contract offers a unary method: called with a positive integer `a`, it returns `a * 7`. 
 
-You are ready to compile solidity code in the `webchaind` JS console using [`webchain.compile.solidity`](./JavaScript-API#web3ethcompilesolidity):
+You are ready to compile solidity code in the `webchaind` JS console using webchain.compile.solidity
 
 ```js
 > contract = webchain.compile.solidity(source).test
