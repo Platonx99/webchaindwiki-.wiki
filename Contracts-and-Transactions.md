@@ -300,7 +300,7 @@ myMultiply7.multiply.call(6)
 Now suppose this contract is not yours, and you would like documentation or look at the source code. 
 This is made possible by making available the contract info bundle and register it in the blockchain.
 The `admin` API provides convenience methods to fetch this bundle for any contract that chose to register.
-To see how it works, read about [Contract Metadata](./Contract-metadata) or read the contract info deployment section of this document. 
+
 
 ```js
 // get the contract info for contract address to do manual verification
