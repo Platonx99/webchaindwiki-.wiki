@@ -51,13 +51,7 @@ For a list of available APIs, use `webchaind help | grep rpc-api`.
 
 ```
 ## JSON-RPC support
-
-| | cpp-webchain | go-webchain | 
-|-------|:------------:|:-----------:|
-| JSON-RPC 1.0 | &#x2713; | | |
-| JSON-RPC 2.0 | &#x2713; | &#x2713; | 
-| Batch requests | &#x2713; |  
-| HTTP | &#x2713; | &#x2713; |
+ go-webchain : JSON-RPC 2.0 , Batch requests , HTTP
 
 ## Output HEX values
 
