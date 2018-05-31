@@ -37,7 +37,6 @@ Note that other languages also exist, notably serpent and [LLL](https://github.c
 #### Docs and tutorials 
 * [Webchain wiki tutorial](./Solidity-Tutorial)
 * [Solidity FAQ - Webchain forum](https://forum.ethereum.org/discussion/1460/solidity-faq)
-* [The Solidity Programming Language · webchain/wiki](./The-Solidity-Programming-Language)
 * [Webchain ÐΞVcon-0: Solidity, Vision and Roadmap - YouTube Video](https://www.youtube.com/watch?v=DIqGDNPO5YM)
 * [Dapps for beginners](https://dappsforbeginners.wordpress.com/)
 * [Tutorial 1](https://forum.ethereum.org/discussion/1634/tutorial-1-your-first-contract/p1)
@@ -52,7 +51,6 @@ Note that other languages also exist, notably serpent and [LLL](https://github.c
 * [a dapp listing](https://github.com/webchain-network/webchaind/wiki/FAQ#where-can-i-find-example-%C3%90apps)
 * [Solidity Contracts on Webchain - Ether.Fund](https://ether.fund/contracts/solidity)
 * [Webchain dapp bin](https://github.com/ethereumproject/dapp-bin/)
-* [Solidity Standard Library](./Solidity-standard-library)
 * [Whisper chat Dapp](https://github.com/ethereumproject/meteor-dapp-whisper-chat-client/tree/master/dist/deploy) written in meteor
 * [order statistic tree](https://github.com/drcode/ethereum-order-statistic-tree) by Conrad Bars
 
@@ -66,16 +64,15 @@ Note that other languages also exist, notably serpent and [LLL](https://github.c
 
 ## Contract/Dapp development environments and frameworks
 
-* [Mix standalone IDE](./Mix:-The-DApp-IDE) by ETHDEV
 * in-browser [Cosmo](http://meteor-dapp-cosmo.meteor.com) that connects to `webchaind` via RPC. By Nick Dodson
 * [embark framework](https://github.com/iurimatias/embark-framework/) by Iuri Mathias
 * [truffle](https://github.com/ConsenSys/truffle) by  Tim Coulter
 
 # Compiling a contract
 
-Contracts live on the blockchain in an Webchain-specific binary format (Webchain Virtual Machine (=EVM) bytecode). However, contracts are typically written in some high level language such as [solidity](https://github.com/webchain-network/webchaind/wiki/Solidity-Tutorial) and then compiled into byte code to be uploaded on the blockchain.
+Contracts live on the blockchain in an Webchain-specific binary format (Webchain Virtual Machine (=EVM) bytecode). However, contracts are typically written in some high level language such as solidity and then compiled into byte code to be uploaded on the blockchain.
 
-For the frontier release, `webchaind` supports solidity compilation through system call to `solc`, the command line [solidity compiler](https://github.com/ethereumproject/cpp-ethereum/tree/develop/solc) by Christian R. and Lefteris K. You can try [Solidity realtime compiler](https://chriswebchain.github.io/cpp-ethereum/) (by Christian R) or [Cosmo](http://meteor-dapp-cosmo.meteor.com) or [Mix](./Mix:-The-DApp-IDE). 
+For the frontier release, `webchaind` supports solidity compilation through system call to `solc`, the command line [solidity compiler](https://github.com/ethereumproject/cpp-ethereum/tree/develop/solc) by Christian R. and Lefteris K. You can try [Solidity realtime compiler](https://chriswebchain.github.io/cpp-ethereum/) (by Christian R) or [Cosmo](http://meteor-dapp-cosmo.meteor.com) 
 
 If you start up your `webchaind` node, you can check if the solidity compiler is available. This is what happens, if it is not:
 
