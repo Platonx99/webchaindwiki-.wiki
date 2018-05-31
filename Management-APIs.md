@@ -204,8 +204,7 @@ overlay protocol, as well as specialized information added by each of the runnin
 
 The `peers` administrative property can be queried for all the information known about the connected
 remote nodes at the networking granularity. These include general information about the nodes themselves
-as participants of the [ÐΞVp2p](https://github.com/ethereumproject/wiki/wiki/%C3%90%CE%9EVp2p-Wire-Protocol)
-P2P overlay protocol, as well as specialized information added by each of the running application
+as participants of the P2P overlay protocol, as well as specialized information added by each of the running application
 protocols (e.g. `webchain`, `les`, `shh`, `bzz`).
 
 | Client  | Method invocation                        |
