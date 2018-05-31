@@ -12,7 +12,7 @@ __Webchain__ is a transparent, egalitarian, ASIC-resistant and smart contract co
 - DAPP development guides
 
 ### Webchaind
-The main Webchain client is called webchaind (the old english third person singular conjugation of "to go". Quite appropriate given webchaind is written in [Go](https://golang.org/). Webchaind is a multipurpose command line tool that runs a full Webchain node. It offers three interfaces:
+The main Webchain client is called webchaind . Quite appropriate given webchaind is written in [Go](https://golang.org/). Webchaind is a multipurpose command line tool that runs a full Webchain node. It offers three interfaces:
 
 - the [command line subcommands and options](./Command-Line-Options),
 - a [JSON-RPC](./JSON-RPC) server, and
