@@ -2,12 +2,12 @@
 
 ## How Peers Are Found
 
-Geth continuously attempts to connect to other nodes on the network
+Webchaind continuously attempts to connect to other nodes on the network
 until it has peers. If you have UPnP enabled on your router or run
 ethereum on an Internet-facing server, it will also accept connections
 from other nodes.
 
-Geth finds peers through something called the discovery protocol. In
+Webchaind finds peers through something called the discovery protocol. In
 the discovery protocol, nodes are gossipping with each other to find
 out about other nodes on the network. In order to get going initially,
 webchaind uses a set of bootstrap nodes whose endpoints are recorded in the
@@ -125,7 +125,7 @@ miners and will easily generate a lot of test ether to play around
 
 ## Static nodes
 
-Geth also supports a feature called static nodes if you have certain
+Webchaind also supports a feature called static nodes if you have certain
 peers you always want to connect to. Static nodes are re-connected
 on disconnects. You can configure permanent static nodes by putting something like
 the following into `<datadir>/static-nodes.json`:
