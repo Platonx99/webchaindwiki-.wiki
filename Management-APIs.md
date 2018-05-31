@@ -219,36 +219,172 @@ protocols (e.g. `webchain`, `les`, `shh`, `bzz`).
 ```javascript
 > admin.peers
 [{
-    caps: ["eth/61", "eth/62", "eth/63"],
-    id: "08a6b39263470c78d3e4f58e3c997cd2e7af623afce64656cfc56480babcea7a9138f3d09d7b9879344c2d2e457679e3655d4b56eaff5fd4fd7f147bdb045124",
-    name: "Webchaind/v1.5.0-unstable/linux/go1.5.1",
+    caps: ["web/62", "web/63"],
+    id: "31459b0af6eb3c92323190527c1ef91e4d17976a0ba089619c4a6d1eba5bb17fafc939a906544a03e2eb3ca1f07249edd4905bfc6e3cf63cc31f7deeac6d7f65",
+    name: "webchaind/source/linux/go1.10.1",
     network: {
-      localAddress: "192.168.0.104:51068",
-      remoteAddress: "71.62.31.72:30303"
+      localAddress: "54.37.208.44:59446",
+      remoteAddress: "185.143.172.155:31440"
     },
     protocols: {
-      eth: {
-        difficulty: 17334052235346465000,
-        head: "5794b768dae6c6ee5366e6ca7662bdff2882576e09609bf778633e470e0e7852",
+      web: {
+        difficulty: 981064069538,
+        head: "0x3f031a49ff37e8f0c2e4b5ee68f94ded3e95ed10e4a1acdabd25da0937673629",
         version: 63
       }
     }
-}, /* ... */ {
-    caps: ["eth/61", "eth/62", "eth/63"],
-    id: "fcad9f6d3faf89a0908a11ddae9d4be3a1039108263b06c96171eb3b0f3ba85a7095a03bb65198c35a04829032d198759edfca9b63a8b69dc47a205d94fce7cc",
-    name: "Webchaind/v1.3.5-506c9277/linux/go1.4.2",
+}, {
+    caps: ["web/62", "web/63"],
+    id: "33f1c6a9fc7e32070b8dfa654ddd18fd3cc8c11f9f21d371414634e8caca758a4166c5caca7f555c0d8481e80452492d1b4fb6b5cc71024858492f35c63737d4",
+    name: "webchaind/v0.1.0/linux/go1.10rc2",
     network: {
-      localAddress: "192.168.0.104:55968",
-      remoteAddress: "121.196.232.205:30303"
+      localAddress: "54.37.208.44:33636",
+      remoteAddress: "212.32.255.195:31440"
     },
     protocols: {
-      eth: {
-        difficulty: 17335165914080772000,
-        head: "5794b768dae6c6ee5366e6ca7662bdff2882576e09609bf778633e470e0e7852",
+      web: {
+        difficulty: 981113412374,
+        head: "0x3f031a49ff37e8f0c2e4b5ee68f94ded3e95ed10e4a1acdabd25da0937673629",
+        version: 63
+      }
+    }
+}, {
+    caps: ["web/62", "web/63"],
+    id: "3900a24a0cadef37fcb28f55bcf566056946274e149e4aabec4885eccd30984ea33849e50803b88b5079255ff9de4c5716a136cd029c401d97f49755f68734b3",
+    name: "webchaind/v0.1.0/linux/go1.10rc2",
+    network: {
+      localAddress: "54.37.208.44:53302",
+      remoteAddress: "212.32.255.76:31440"
+    },
+    protocols: {
+      web: {
+        difficulty: 981150530458,
+        head: "0x3f031a49ff37e8f0c2e4b5ee68f94ded3e95ed10e4a1acdabd25da0937673629",
+        version: 63
+      }
+    }
+}, {
+    caps: ["web/62", "web/63"],
+    id: "3f23e222ac0463133ce5310b9a1994e171c46a18504501fa4596a4690981472e7ca2b3bb3f90ceae348ac1b7c5e2186b1b35d9825950fbdfff0d3d47c2b6917d",
+    name: "webchaind/source/windows/go1.10.1",
+    network: {
+      localAddress: "54.37.208.44:33110",
+      remoteAddress: "220.233.171.11:31440"
+    },
+    protocols: {
+      web: {
+        difficulty: 981131909708,
+        head: "0xbb8ca062159819cedcbce4a740dab670c3c8f519ba8490685df34d6631157856",
+        version: 63
+      }
+    }
+}, {
+    caps: ["web/62", "web/63"],
+    id: "686afd11a8ee62a9197627926a6a9f3e7a425300c33b38ccabd74872f2eeb80fc1e2b72d8bebac7fb74234d57857557e153e7607219d32df670094588ada837a",
+    name: "webchaind/v0.1.0/linux/go1.10rc2",
+    network: {
+      localAddress: "54.37.208.44:41410",
+      remoteAddress: "212.32.255.135:31440"
+    },
+    protocols: {
+      web: {
+        difficulty: 981194581840,
+        head: "0x4a431467ff8d60987d92fb365fadc030974af2e363be2dc73202fac6a1cebe3c",
+        version: 63
+      }
+    }
+}, {
+    caps: ["web/63"],
+    id: "7c80710a411923a62984890aca68e924e8503a30a212a4465e7a4ac8eae9c95773c2613c238726043b9ffa8426fd093ac4026369236332aa89301fbb6047490d",
+    name: "webchaind/source/windows/go1.10.1",
+    network: {
+      localAddress: "54.37.208.44:31440",
+      remoteAddress: "80.60.177.191:50648"
+    },
+    protocols: {
+      web: {
+        difficulty: 981163058325,
+        head: "0x3f031a49ff37e8f0c2e4b5ee68f94ded3e95ed10e4a1acdabd25da0937673629",
+        version: 63
+      }
+    }
+}, {
+    caps: ["web/62", "web/63"],
+    id: "9fa317a4f3d99ea537f7529953d1ffe6aa3377a7f534046716ac7de80c2b05a20880d7c7f28f7e31f82867ee7d1a0a7727a3af495327c0212b5fa9c73cd9f491",
+    name: "webchaind/source/linux/go1.9.4",
+    network: {
+      localAddress: "54.37.208.44:49404",
+      remoteAddress: "139.99.43.200:31440"
+    },
+    protocols: {
+      web: {
+        difficulty: 981207330274,
+        head: "0x856e2b75ebcca97cdc124f4edab83b5e201a3f1d8c03233607c94d074977d67c",
+        version: 63
+      }
+    }
+}, {
+    caps: ["web/62", "web/63"],
+    id: "b8ec709dfdd488697814e5a05d7e537cc104cbb576cdf93abfb19e13798e2372c6714a560ac3850cca3501d1a09e368e514f8a85bb306e575a86244ebc1f2665",
+    name: "webchaind/v0.1.0/linux/go1.10rc2",
+    network: {
+      localAddress: "54.37.208.44:58216",
+      remoteAddress: "212.32.255.14:31440"
+    },
+    protocols: {
+      web: {
+        difficulty: 981207330274,
+        head: "0x856e2b75ebcca97cdc124f4edab83b5e201a3f1d8c03233607c94d074977d67c",
+        version: 63
+      }
+    }
+}, {
+    caps: ["web/62", "web/63"],
+    id: "b93c169441427d882df885e67740187ff874d100fa137a61c1722079a4ff6fb16db0f096cb67117ef3cc66d4fe1829c491dd19c40a3da13beb668bf13518560b",
+    name: "webchaind/v0.1.0/linux/go1.10rc2",
+    network: {
+      localAddress: "54.37.208.44:43392",
+      remoteAddress: "212.32.255.130:31440"
+    },
+    protocols: {
+      web: {
+        difficulty: 981207330274,
+        head: "0x856e2b75ebcca97cdc124f4edab83b5e201a3f1d8c03233607c94d074977d67c",
+        version: 63
+      }
+    }
+}, {
+    caps: ["web/62", "web/63"],
+    id: "c1e26597eb5a2cb85a03a6e6a20fdd4f8a762ebb2d91754233413c0eab92da2f2c3c48650faf02e75b83e9e804f30c1ca42d2600aeae80f2147a79d002f430bc",
+    name: "webchaind/source/windows/go1.10.1",
+    network: {
+      localAddress: "54.37.208.44:31440",
+      remoteAddress: "60.175.196.234:59107"
+    },
+    protocols: {
+      web: {
+        difficulty: 981175617433,
+        head: "0xbb8ca062159819cedcbce4a740dab670c3c8f519ba8490685df34d6631157856",
+        version: 63
+      }
+    }
+}, {
+    caps: ["web/62", "web/63"],
+    id: "c6ec9af50be804e32b73f0a24f145b55035d48da4497f9f1cdfd8dfe669288dd0ad39918bfd59a32e4a068daaec146e23381c10c7f55b45f586e6ad14b2071bc",
+    name: "webchaind/v0.1.0/linux/go1.10rc2",
+    network: {
+      localAddress: "54.37.208.44:31440",
+      remoteAddress: "212.32.255.80:42314"
+    },
+    protocols: {
+      web: {
+        difficulty: 981188239335,
+        head: "0x3f031a49ff37e8f0c2e4b5ee68f94ded3e95ed10e4a1acdabd25da0937673629",
         version: 63
       }
     }
 }]
+
 ```
 
 ### admin_setSolc
@@ -305,9 +441,9 @@ The `startWS` administrative method starts an WebSocket based [JSON RPC](http://
 API webserver to handle client requests. All the parameters are optional:
 
 * `host`: network interface to open the listener socket on (defaults to `"localhost"`)
-* `port`: network port to open the listener socket on (defaults to `8546`)
+* `port`: network port to open the listener socket on (defaults to `39573`)
 * `cors`: [cross-origin resource sharing](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) header to use (defaults to `""`)
-* `apis`: API modules to offer over this interface (defaults to `"eth,net,web3"`)
+* `apis`: API modules to offer over this interface (defaults to `"webchain,net,web3"`)
 
 The method returns a boolean flag specifying whether the WebSocket RPC listener was opened or not. Please note, only one WebSocket endpoint is allowed to be active at any time.
 
@@ -320,7 +456,7 @@ The method returns a boolean flag specifying whether the WebSocket RPC listener 
 #### Example
 
 ```javascript
-> admin.startWS("127.0.0.1", 8546)
+> admin.startWS("127.0.0.1", 39573)
 true
 ```
 
