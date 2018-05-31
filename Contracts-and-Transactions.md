@@ -26,9 +26,9 @@ Contracts can receive transfers just like externally controlled accounts, but th
 
 # Writing a contract
 
-Contracts live on the blockchain in an Webchain-specific binary format (Webchain Virtual Machine (=EVM) bytecode). However, contracts are typically written in some high level language such as [solidity](./Solidity-Tutorial) and then compiled into byte code to be uploaded on the blockchain.
+Contracts live on the blockchain in an Webchain-specific binary format (Webchain Virtual Machine (=EVM) bytecode). However, contracts are typically written in some high level language such as solidity and then compiled into byte code to be uploaded on the blockchain.
 
-Note that other languages also exist, notably [serpent](./Serpent) and [LLL](https://github.com/ethereumproject/cpp-ethereum/wiki/LLL). Legacy Mutan (an early c-like language) is no longer officially maintained.
+Note that other languages also exist, notably serpent and [LLL](https://github.com/ethereumproject/cpp-ethereum/wiki/LLL). 
 
 ## Language Resources 
 
@@ -63,7 +63,6 @@ Note that other languages also exist, notably [serpent](./Serpent) and [LLL](htt
 ### Serpent 
 
 * [source on github](https://github.com/ethereumproject/serpent)
-* [serpent language spec](./Serpent)
 
 ## Contract/Dapp development environments and frameworks
 
