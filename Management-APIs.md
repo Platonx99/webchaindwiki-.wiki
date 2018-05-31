@@ -81,7 +81,7 @@ extra management API namespaces:
 
 * `admin`: Webchaind node management
 * `debug`: Webchaind node debugging
-* `miner`: Miner and [DAG](https://github.com/ethereumproject/wiki/wiki/Ethash-DAG) management
+* `miner`: Miner management
 * `personal`: Account management
 * `txpool`: Transaction pool inspection
 
