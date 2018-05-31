@@ -164,7 +164,7 @@ currently uses to store all its databases.
 
 The `nodeInfo` administrative property can be queried for all the information known about the running
 Webchaind node at the networking granularity. These include general information about the node itself as a
-participant of the [ÐΞVp2p](https://github.com/ethereumproject/wiki/wiki/%C3%90%CE%9EVp2p-Wire-Protocol) P2P
+participant of the  P2P
 overlay protocol, as well as specialized information added by each of the running application protocols
 (e.g. `webchain`, `les`, `shh`, `bzz`).
 
