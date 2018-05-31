@@ -15,7 +15,7 @@ Default JSON-RPC endpoints:
 
 | Client | URL |
 |---|---|
-| C++ | http://localhost:39573 |
+
 | Go | http://localhost:39573 |
 
 ### Go
@@ -48,16 +48,7 @@ webchaind --rpc --rpc-api="admin,debug,webchain,miner"
 For a list of available APIs, use `webchaind help | grep rpc-api`.
 
 
-### C++
 
-You can start it by running `eth` application with `-j` option:
-```bash
-./eth -j
-```
-
-You can also specify JSON-RPC port (default is 39573):
-```bash
-./eth -j --json-rpc-port 8079
 ```
 ## JSON-RPC support
 
