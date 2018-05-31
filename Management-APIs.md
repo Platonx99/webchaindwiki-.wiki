@@ -125,7 +125,7 @@ The `addPeer` administrative method requests adding a new remote node to the lis
 nodes. The node will try to maintain connectivity to these nodes at all times, reconnecting every
 once in a while if the remote connection goes down.
 
-The method accepts a single argument, the [`enode`](./enode-url-format)
+The method accepts a single argument, the enode
 URL of the remote peer to start tracking and returns a `BOOL` indicating whether the peer was accepted
 for tracking or some error occurred.
 
