@@ -209,7 +209,7 @@ Gas limit is there to protect you from buggy code running until your funds are d
 
 The gas expenditure incurred by running your contract will be bought by the WEB you have in your account at a price you specified in the transaction with `gasPrice`. If you do not have the WEB to cover all the gas requirements to complete running your code, the processing aborts and all intermediate state changes roll back to the pre-transaction snapshot. The gas used up to the point where execution stopped were used after all, so the WEB balance of your account will be reduced. These parameters can be adjusted on the transaction object fields `gas` and `gasPrice`. The `value` field is used the same as in WEB transfer transactions between normal accounts. In other words transferring funds is available between any two accounts, either normal (i.e. externally controlled) or contract. If your contract runs out of funds, you should see an insufficient funds error.
 
-For testing and playing with contracts you can use the test network or [set up a private node (or cluster)](./Setting-up-private-network-or-local-cluster) potentially isolated from all the other nodes. If you then mine, you can make sure that your transaction will be included in the next block. You can see the pending transactions with:
+For testing and playing with contracts you can use the test network potentially isolated from all the other nodes. If you then mine, you can make sure that your transaction will be included in the next block. You can see the pending transactions with:
 
 ```js
 webchain.getBlock("pending", true).transactions
