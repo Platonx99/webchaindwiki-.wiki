@@ -22,20 +22,20 @@ Chains can be configured and customized via a JSON file `datadir/privatenet/chai
 #### Customize `chain.json`
 If you run `webchaind --chain=privatenet` _without_ having set up a configuration file, webchaind will help you out a little:
 ```
-$ webchaind --data-dir $HOME/eth/privatenet1 --chain privatenet
+$ webchaind --data-dir $HOME/webchain/privatenet1 --chain privatenet
 
-F0611 20:44:25.302614 cmd/webchaind/flag.go:629] chain config not found: /Users/ia/eth/privatenet1/privatenet/chain.json
+F0611 20:44:25.302614 cmd/webchaind/flag.go:629] chain config not found: /Users/ia/webchain/privatenet1/privatenet/chain.json
         It looks like you haven't set up your custom chain yet...
         Here's a possible workflow for that:
 
-        $ webchaind --chain morden dump-chain-config /Users/ia/eth/privatenet1/privatenet/chain.json
-        $ sed -i.bak s/morden/privatenet/ /Users/ia/eth/privatenet1/privatenet/chain.json
-        $ vi /Users/ia/eth/privatenet1/privatenet/chain.json # <- make your customizations
+        $ webchaind --chain morden dump-chain-config /Users/ia/webchain/privatenet1/privatenet/chain.json
+        $ sed -i.bak s/morden/privatenet/ /Users/ia/webchain/privatenet1/privatenet/chain.json
+        $ vi /Users/ia/webchain/privatenet1/privatenet/chain.json # <- make your customizations
 ```
 
 Here, webchaind suggests to use `morden`'s chain dump; this is only because it's a _lot_ smaller than `mainnet` (with 4 genesis allocations instead of thousands).
 
-Please see the [README#Operating a private/custom network](https://github.com/ethereumproject/go-ethereum/blob/master/README.md#operating-a-privatecustom-network) for detailed information about each configurable JSON field.
+Please see the [README#Operating a private/custom network](https://webchain-network/webchaind/blob/master/README.md#operating-a-privatecustom-network) for detailed information about each configurable JSON field.
 
 
 ## Setting up multiple nodes
@@ -50,7 +50,7 @@ In order to run multiple ethereum nodes locally, you have to make sure:
 
 Start the first node. For this example, we'll make `port` explicit and disable the ipc interface:
 ```bash
-webchaind --datadir="$HOME/eth/privatenet1"\
+webchaind --datadir="$HOME/webchain/privatenet1"\
   --chain privatenet \
   --verbosity 6 \
   --ipc-disable \
@@ -78,7 +78,7 @@ If your peers are not on the local network, you need to know your external IP ad
 Now you can launch a second node with:
 
 ```bash
-cp -a $HOME/eth/privatenet1 $HOME/eth/privatenet2
+cp -a $HOME/webchain/privatenet1 $HOME/webchain/privatenet2
 
 webchaind --datadir="$HOME/eth/privatenet2" \
   --chain privatenet \
@@ -109,7 +109,7 @@ See [`webchaindcluster.sh`](https://github.com/ethersphere/eth-utils) script, an
 
 ## Monitoring your nodes
 
-[This page](https://github.com/ethereumproject/wiki/wiki/Network-Status) describes how to use the [The Webchain (centralised) network status monitor (known sometimes as "eth-netstats")](http://stats.ethdev.com) to monitor your nodes.
+[This page](./Network-Status) describes how to use the [The Webchain (centralised) network status monitor (known sometimes as "eth-netstats")](http://stats.ethdev.com) to monitor your nodes.
 
 [This page](./Setting-up-monitoring-on-local-cluster) or [this README](https://github.com/ethersphere/eth-utils) 
 describes how you set up your own monitoring service for a (private or public) local cluster.
