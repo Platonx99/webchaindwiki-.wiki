@@ -42,7 +42,7 @@ The JSON RPC can also be started from the [webchaind console](https://github.com
 Not all RPC API's are enabled by default. To enable specific APIs, use the `--rpc-api` flag:
 
 ```bash
-webchaind --rpc --rpc-api="admin,debug,eth,miner"
+webchaind --rpc --rpc-api="admin,debug,webchain,miner"
 ```
 
 For a list of available APIs, use `webchaind help | grep rpc-api`.
