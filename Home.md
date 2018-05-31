@@ -18,7 +18,7 @@ The main Webchain client is called webchaind. Webchaind is a multipurpose comman
 - a [JSON-RPC](./JSON-RPC) server, and
 - an interactive [Javascript console](./JavaScript-Console).
 
-__Platforms:__ Supported Platforms are Linux and Windows. In order to install Webchaind, please vist our [Releases Page](https://github.com/webchain-network/webchaind/releases). Please consider reviewing our [Disclaimer Notice](./Disclaimer) before use.
+__Platforms:__ Supported Platforms are Linux and Windows. In order to install Webchaind, please visit our [Releases Page](https://github.com/webchain-network/webchaind/releases). Please consider reviewing our [Disclaimer Notice](./Disclaimer) before use.
 
 __License:__ The Webchain Core Protocol licensed under the [GNU Lesser General Public License 3.0](https://www.gnu.org/licenses/lgpl.html). All frontend client software (under [cmd](https://github.com/webchain-network/webchaind/tree/master/cmd)) is licensed under the [GNU General Public License](https://www.gnu.org/copyleft/gpl.html).
 
