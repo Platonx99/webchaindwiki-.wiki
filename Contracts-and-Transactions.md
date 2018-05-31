@@ -604,7 +604,7 @@ url = urlHint._url(contenthash);
 
 # Example script
 
-The example script below demonstrates most features discussed in this tutorial. You can run it with the [JSRE](./JavaScript-Console) as `webchaind js script.js 2>>webchaind.log` . If you want to run this test on a local private chain, then start webchaind with:
+The example script below demonstrates most features discussed in this tutorial. You can run it with the [JSRE](./JavaScript-Console) as `webchaind js script.js 2>>webchaind.log`  If you want to run this test on a local private chain, then start webchaind with:
 
 ```
 webchaind --maxpeers 0 --networkid 123456 --nodiscover --unlock primary js script.js 2>> webchaind.log
