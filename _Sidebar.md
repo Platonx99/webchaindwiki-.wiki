@@ -9,6 +9,8 @@ W [Home](./Home)
 
 [CLI Commands & Options](./Command-Line-Options)
 
+[Connecting to the network](./Connecting-to-the-network)
+
 [Managing Accounts](./Managing-Accounts)
 
 [Mining](./Mining)
