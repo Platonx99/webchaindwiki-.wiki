@@ -161,9 +161,9 @@ The compiler output for one source will give you contract objects each represent
   * `language`: contract language (Solidity, Serpent, LLL)
   * `languageVersion`: contract language version
   * `compilerVersion`: compiler version 
-  * `abiDefinition`: [Application Binary Interface Definition](./Webchain-Contract-ABI)
-  * `userDoc`: [NatSpec user Doc](./Webchain-Natural-Specification-Format)
-  * `developerDoc`: [NatSpec developer Doc](./Webchain-Natural-Specification-Format)
+  * `abiDefinition`: Application Binary Interface Definition
+  * `userDoc`: NatSpec user Doc
+  * `developerDoc`: NatSpec developer Doc
 
 The immediate structuring of the compiler output (into `code` and `info`) reflects the two very different **paths of deployment**. 
 The compiled EVM code is sent off to the blockchain with a contract creation transaction while the rest (info) will ideally live on the decentralised cloud as publicly verifiable metadata complementing the code on the blockchain.
@@ -177,7 +177,7 @@ contracts = webchain.compile.solidity(globalRegistrarSrc)
 
 # Creating and deploying a contract
 
-Now that you got both an unlocked account as well as some funds, you can create a contract on the blockchain by [sending a transaction](./JavaScript-API#web3ethsendtransaction) to the empty address with the evm code as data. Simple, eh?
+Now that you got both an unlocked account as well as some funds, you can create a contract on the blockchain by sending a transaction to the empty address with the evm code as data. Simple, eh?
 
 ```js
 primaryAddress = webchain.accounts[0]
